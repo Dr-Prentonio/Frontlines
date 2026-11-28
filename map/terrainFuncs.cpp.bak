@@ -5,7 +5,7 @@
 #include <random>
 
 #include "../header/generalFuncs.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 // i just followed a random ass tutorial
 
@@ -252,7 +252,7 @@ void TERRAIN::SURFACE::generateTile(SDL_Renderer* rend) {
                     map[i].rect.x + a,
                     map[i].rect.y + a,
                     map[i].rect.w - (a * 2),
-                    map[i].rect.h - (a* 2),
+                    map[i].rect.h - (a * 2),
                 };
 
                 SDL_RenderDrawRect(rend, &drect);
@@ -361,9 +361,9 @@ void TERRAIN::SURFACE::generateTerrain() {
         }
     }
 
-    LOG::INFO("Running hydraulic erosion < STARTED >");
-    erosion(mapSize, heightMap, 70000);
-    LOG::INFO("Running hydraulic erosion < DONE >");
+//    LOG::INFO("Running hydraulic erosion < STARTED >");
+//    erosion(mapSize, heightMap, 70000);
+//    LOG::INFO("Running hydraulic erosion < DONE >");
 
     for (int y = {}; y < mapSize.y; y++) {
         for (int x = {}; x < mapSize.x; x++) {
@@ -376,7 +376,7 @@ void TERRAIN::SURFACE::generateTerrain() {
             if (terrainNoise < -0.35f) terrainTile.type = DEEP_SEA;
             else if (terrainNoise < -0.2f) terrainTile.type = SEA;
             else if (terrainNoise < -0.15f) terrainTile.type = SHORE;
-            else if (terrainNoise < 0.4f) terrainTile.type = GRASS;
+            if (terrainNoise < 0.4f) terrainTile.type = GRASS;
             else if (terrainNoise < 0.7 ) terrainTile.type = TAIGA;
             else if (terrainNoise < 0.85) terrainTile.type = MOUNTAIN;
             else terrainTile.type = SNOW;

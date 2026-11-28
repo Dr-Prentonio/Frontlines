@@ -8,7 +8,9 @@
 #include "../header/buildingsClasses.hpp"
 #include "../header/devModeClasses.hpp"
 #include "../header/debugLogging.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/generalFuncs.hpp"
+#include "../header/terrain/advTerrain.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 //
 // GRR FOR loops Very VERRY bad grr
@@ -63,8 +65,6 @@ int devmodeManager() {
 
     LOG::INFO("Devmode stoped, starting Game");
 
-    DEVMODE::readOutput();
-
     // set the window back to its original size
     SDL_SetWindowSize(SDL::WINDOW::win, SDL::WINDOW::scale.x, SDL::WINDOW::scale.y);
     SDL_SetWindowPosition(SDL::WINDOW::win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
@@ -103,22 +103,47 @@ int main() {
     // |    Map Setup    |
     // |=================|
 
-    // choose between random map and static map
-    if (!SDL::useStaticMaps) TERRAIN::SURFACE::generateTerrain();
-    else DEVMODE::useStaticMaps();
+    // terrain init (new)
+    []{
+        const uint32_t timeOld = SDL_GetTicks();
+
+        ADV_TERRAIN::BASE::createBaseLayer();
+        ADV_TERRAIN::DESERT::createDeserts();
+        ADV_TERRAIN::WATER::LAKE::createLake();
+        ADV_TERRAIN::WATER::OCEAN::createOceans();
+
+        const uint32_t time = SDL_GetTicks() - timeOld;
+        LOG::INFO("\033[1;31m" "milliseconds for terrain init: " + std::to_string(time));
+    }();
 
     // generate random forests etc
-    TERRAIN::FOLIAGE::GENERAL::init(); // load textures
+    []{
+        const uint32_t timeOld = SDL_GetTicks();
 
-    TERRAIN::FOLIAGE::FOREST::generate();
-    TERRAIN::FOLIAGE::COTTON::generate();
-    TERRAIN::FOLIAGE::OIL::generate();
-    TERRAIN::FOLIAGE::STONE::generate();
+        TERRAIN::FOLIAGE::GENERAL::init(); // load textures
 
-    TERRAIN::FOLIAGE::GENERAL::drawIcons();
+        TERRAIN::FOLIAGE::FOREST::generate();
+        TERRAIN::FOLIAGE::COTTON::generate();
+        TERRAIN::FOLIAGE::OIL::generate();
+        TERRAIN::FOLIAGE::STONE::generate();
 
-    // generate lods (needs foliage and surface to run before)
-    TERRAIN::LOD::generateLoDs();
+        TERRAIN::FOLIAGE::GENERAL::drawIcons();
+
+        const uint32_t time = SDL_GetTicks() - timeOld;
+        LOG::INFO("\033[1;31m" "milliseconds for area init: " + std::to_string(time));
+    }();
+
+    // generate lods
+    []{
+        const uint32_t timeOld = SDL_GetTicks();
+
+        TOOLBOX::lodMaker(2, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD1);
+        TOOLBOX::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
+        TOOLBOX::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
+
+        const uint32_t time = SDL_GetTicks() - timeOld;
+        LOG::INFO("\033[1;31m" "milliseconds for lod making: " + std::to_string(time));
+    }();
 
     TERRITORY::setupLayer(); // setup the player territory layer
 

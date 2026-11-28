@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "../header/generalFuncs.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 struct FetchNeighbours {
     int topIndex    {};
@@ -37,8 +37,8 @@ std::vector<PendingTiles> pendingTiles {};
 
 FetchNeighbours fetchNeighbour(int index) {
 
-    const int width {TERRAIN::SURFACE::mapSize.x};
-    const int height {TERRAIN::SURFACE::mapSize.y};
+    const int width {ADV_TERRAIN::mapSize.x};
+    const int height {ADV_TERRAIN::mapSize.y};
 
     const int x {index % width};
     const int y {index / width};
@@ -61,22 +61,28 @@ FetchNeighbours fetchNeighbour(int index) {
 TileData fetchData(int index) {
     TileData data {};
 
-    switch (TERRAIN::SURFACE::map.at(index).type) {
+    switch (ADV_TERRAIN::mapTiles.at(index).type) {
         // the bigger the number the longer it takes
-        case 2:
+        case ADV_TERRAIN::TerrainType::SHORE:
             data = {15, 6};         // Shore
             break;
-        case 3:
+        case ADV_TERRAIN::TerrainType::GRASS:
             data = {10,  3};        // Grass
             break;
-        case 4:
+        case ADV_TERRAIN::TerrainType::DESERT:
+            data = {20,12};         // desert
+            break;
+        case ADV_TERRAIN::TerrainType::TAIGA:
             data = {15, 6};         // Taiga
             break;
-        case 5:
-            data = {25, 12};        // Mountain
+        case ADV_TERRAIN::TerrainType::LOW_MOUNTAIN:
+            data = {25, 12};        // low Mountain
             break;
-        case 6:
-            data = {40, 24};        // Snow
+        case ADV_TERRAIN::TerrainType::HIGH_MOUNTAIN:
+            data = {35, 18};        // high mountain
+            break;
+        case ADV_TERRAIN::TerrainType::SNOW:
+            data = { 50, 24};        // Snow
             break;
         default: return {};
     }
@@ -206,7 +212,7 @@ void TERRITORY::expandTerritory() {
 
             checkTile(PLAYER::playerTiles[i]);
 
-            if (neg.topIndex == -1 or TERRAIN::SURFACE::map[topIndex].type <= 1) {
+            if (neg.topIndex == -1 or ADV_TERRAIN::mapTiles[topIndex].type <= ADV_TERRAIN::TerrainType::SEA) {
                 tile.topBlocked = true;
                 continue;
             }
@@ -233,7 +239,7 @@ void TERRITORY::expandTerritory() {
 
             checkTile(PLAYER::playerTiles[i]);
 
-            if (neg.bottomIndex == -1 or TERRAIN::SURFACE::map[bottomIndex].type <= 1) {
+            if (neg.bottomIndex == -1 or ADV_TERRAIN::mapTiles[bottomIndex].type <= ADV_TERRAIN::TerrainType::SEA) {
                 tile.bottomBlocked = true;
                 continue;
             }
@@ -260,7 +266,7 @@ void TERRITORY::expandTerritory() {
 
             checkTile(PLAYER::playerTiles[i]);
 
-            if (neg.leftIndex == -1 or TERRAIN::SURFACE::map[leftIndex].type <= 1) {
+            if (neg.leftIndex == -1 or ADV_TERRAIN::mapTiles[leftIndex].type <= ADV_TERRAIN::TerrainType::SEA) {
                 tile.leftBlocked = true;
                 continue;
             }
@@ -287,7 +293,7 @@ void TERRITORY::expandTerritory() {
 
             checkTile(PLAYER::playerTiles[i]);
 
-            if (neg.rightIndex == -1 or TERRAIN::SURFACE::map[rightIndex].type <= 1) {
+            if (neg.rightIndex == -1 or ADV_TERRAIN::mapTiles[rightIndex].type <= ADV_TERRAIN::TerrainType::SEA) {
                 tile.rightBlocked = true;
                 continue;
             }

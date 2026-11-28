@@ -24,62 +24,77 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 
-#include "terrainClasses.hpp"
+#include "terrain/terrainClasses.hpp"
+#include "terrain/advTerrain.hpp"
+
+// TODO: add sub namespaces and more features like a seprate ui toolbox
 
 // Funcs used all over the game
 namespace TOOLBOX {
 
     //
-    //
     //      This namespace is for funcs that are used all across the game
     //
-    //
+
+    // |===========================================|
+    // |    Helper func for mouse related stuff    |
+    // |===========================================|
+
+    inline glm::ivec2 findMouseTile() {
+        // constants
+        static constexpr float tileSize = ADV_TERRAIN::tileSize;
+        static constexpr float genericZoom = ADV_TERRAIN::genericZoom;
+
+        glm::ivec2 mousePos {};
+        SDL_GetMouseState(&mousePos.x, &mousePos.y);
+
+        const float zoom = PLAYER::zoom;
+
+        // calcs the mouse pos minus the world map offset
+        const glm::vec2 mouseWorldPos {
+            mousePos.x - PLAYER::camOffset.x * zoom,
+            mousePos.y - PLAYER::camOffset.y * zoom
+        };
+
+        // calcs the tile size of the current players zoom
+        // and the generic worlds scale (32 * 0.1f * 1f, for example)
+        const float playerTileSize = tileSize * genericZoom * zoom;
+
+        // calcs the tile cords that are under the mouse with std::floor
+        // (std::floor basicly rounds to the next biggest/smallest number)
+        const glm::ivec2 tilePos {
+            std::floor(mouseWorldPos.x / playerTileSize),
+            std::floor(mouseWorldPos.y / playerTileSize)
+        };
+
+        // checkup
+        if (tilePos.x < 0 or
+            tilePos.x >= ADV_TERRAIN::mapSize.x or
+            tilePos.y < 0 or
+            tilePos.y >= ADV_TERRAIN::mapSize.y) {
+
+            return {0, 0};
+        }
+
+        LOG::DEBUG("mouse click pos: " + std::to_string(tilePos.x) + ", " + std::to_string(tilePos.y));
+
+        return tilePos;
+    }
 
     // |============================================|
     // |    Find Mouse Position Relativ to Tiles    |
     // |============================================|
 
     inline glm::ivec2 findMousePos() {
-        // default size of the tiles
-        glm::vec2 defaultSize {
-            (static_cast<float>(SDL::WINDOW::scale.x) / TERRAIN::SURFACE::mapSize.x),
-            (static_cast<float>(SDL::WINDOW::scale.y) / TERRAIN::SURFACE::mapSize.y)
-        };
-        //        glm::vec2 currentSize = defaultSize * player.zoom;
-
-        glm::ivec2 mousePos {};
-        SDL_GetMouseState(&mousePos.x, &mousePos.y);
-
-        float zoom = PLAYER::zoom;
-
-        // mouse pos in world cords
-        glm::vec2 mouseWorldPos {
-            mousePos.x - (PLAYER::camOffset.x * zoom),
-            mousePos.y - (PLAYER::camOffset.y * zoom)
-        };
-
-        // tile size with the zoom
-        glm::vec2 tileSize {
-            defaultSize.x * zoom,
-            defaultSize.y * zoom
-        };
-
-        // tile pos
-        glm::ivec2 tilePos {
-            static_cast<int>(mouseWorldPos.x / tileSize.x),
-            static_cast<int>(mouseWorldPos.y / tileSize.y)
-        };
+        glm::ivec2 mousePos = findMouseTile();
 
         // check if tile is inside the world
-        if (tilePos.x >= 0 &&
-            tilePos.x < TERRAIN::SURFACE::mapSize.x &&
-            tilePos.y >= 0 &&
-            tilePos.y < TERRAIN::SURFACE::mapSize.y) {
-
-            return tilePos;
+        if (mousePos.x < 0) {
+            LOG::ERR("pos err");
+            return mousePos;
         }
 
-        return {};
+        return mousePos;
     }
 
     // |==================================================|
@@ -87,58 +102,32 @@ namespace TOOLBOX {
     // |==================================================|
 
     inline int findMouseIndex() {
-        // default size of the tiles
-        glm::vec2 defaultSize {
-            (static_cast<float>(SDL::WINDOW::scale.x) / TERRAIN::SURFACE::mapSize.x),
-            (static_cast<float>(SDL::WINDOW::scale.y) / TERRAIN::SURFACE::mapSize.y)
-        };
-        //        glm::vec2 currentSize = defaultSize * player.zoom;
-
-        glm::ivec2 mousePos;
-        SDL_GetMouseState(&mousePos.x, &mousePos.y);
-
-        int tileIndex {};
-        float zoom = PLAYER::zoom;
-
-        // mouse pos in world cords
-        glm::vec2 mouseWorldPos {
-            mousePos.x - (PLAYER::camOffset.x * zoom),
-            mousePos.y - (PLAYER::camOffset.y * zoom)
-        };
-
-        // tile size with the zoom
-        glm::vec2 tileSize {
-            defaultSize.x * zoom,
-            defaultSize.y * zoom
-        };
-
-        // tile pos
-        glm::ivec2 tilePos {
-            static_cast<int>(mouseWorldPos.x / tileSize.x),
-            static_cast<int>(mouseWorldPos.y / tileSize.y)
-        };
+        glm::ivec2 mousePos = findMouseTile();
 
         // check if tile is inside the world
-        if (tilePos.x >= 0 &&
-            tilePos.x < TERRAIN::SURFACE::mapSize.x &&
-            tilePos.y >= 0 &&
-            tilePos.y < TERRAIN::SURFACE::mapSize.y) {
-
-            tileIndex = tilePos.x + tilePos.y * TERRAIN::SURFACE::mapSize.x; // find out tile index (unused currently)
-
-            return tileIndex;
+        if (mousePos.x < 0) {
+            LOG::ERR("index err");
+            return -1;
         }
 
-        return -1;
+        return mousePos.x + mousePos.y * ADV_TERRAIN::mapSize.x;
     }
 
     // |===================================|
     // |    Add/Remove Player Resources    |
     // |===================================|
 
-    // +/- player resources (outdated)
-    inline void updatePlayerRes(int wood = 0, int stone = 0, int steel = 0, int clothes = 0, int oil = 0, int weapons = 0) {
-        auto& playerRes   {PLAYER::resources};
+    // +/- player resources
+    inline void updatePlayerRes(
+        const int wood = 0,
+        const int stone = 0,
+        const int steel = 0,
+        const int clothes = 0,
+        const int oil = 0,
+        const int weapons = 0
+        ) {
+
+        auto& playerRes {PLAYER::resources};
 
         playerRes.wood      += wood;
         playerRes.stone     += stone;
@@ -153,8 +142,8 @@ namespace TOOLBOX {
     // |============================================|
 
     inline bool checkMouseCollision(
-        glm::ivec2  mouse,   // mouse position
-        SDL_Rect    hitbox   // hitbox of a object
+        const glm::ivec2 mouse, // mouse position
+        const SDL_Rect &hitbox  // hitbox of a object
         ) {
         if (mouse.x >= hitbox.x &&
             mouse.x < hitbox.x + hitbox.w &&
@@ -171,8 +160,8 @@ namespace TOOLBOX {
     // |=========================================|
 
     inline bool checkHitboxCollision(
-        SDL_Rect boxA,    // AABB hitbox 1
-        SDL_Rect boxB     // AABB hitbox 2
+        const SDL_Rect &boxA,    // AABB hitbox 1
+        const SDL_Rect &boxB     // AABB hitbox 2
         ) {
         if (boxA.x + boxA.w > boxB.x &&
             boxA.x < boxB.x + boxB.w &&
@@ -184,15 +173,29 @@ namespace TOOLBOX {
         return false;
     }
 
+    // |=================================|
+    // |    Check out of Bounds (Tile)   |
+    // |=================================|
+
+    inline bool tileOutOfBounds(const glm::ivec2 tilePos) {
+        if (tilePos.x < 0 or
+            tilePos.x > ADV_TERRAIN::mapSize.x - 1 or
+            tilePos.y < 0 or
+            tilePos.y > ADV_TERRAIN::mapSize.y - 1)
+            return true;
+
+        return false; // returns false if the tile isnt out of bouns (related to mapSize)
+    }
+
     // |====================================================|
     // |    Setup for Buildings Level in the Bottom Left    |
     // |====================================================|
 
     inline void drawBuildingLevelCounter(
-        int         level,                  // level of building
-        SDL_Rect    hitbox,                 // hitbox of building
-        SDL_Rect    &levelCounterRect,      // drect of the level textbox
-        SDL_Texture *&levelCounterTexture   // tex of the level text
+        const int level,                    // level of building
+        const SDL_Rect& hitbox,             // hitbox of building
+        SDL_Rect& levelCounterRect,         // drect of the level textbox
+        SDL_Texture*& levelCounterTexture   // tex of the level text
         ) {
 
         // transform int level -> sdl Texture
@@ -241,10 +244,10 @@ namespace TOOLBOX {
     // |===========================================|
 
     inline void updateBuildingLevelCounter(
-        int             level,                  // level of the building
-        SDL_Rect        hitbox,                 // hitbox of building
-        SDL_Rect        &levelCounterRect,      // drect of the level textbox
-        SDL_Texture     *&levelCounterTexture   // tex of the level text
+        const int level,                    // level of the building
+        const SDL_Rect& hitbox,             // hitbox of building
+        SDL_Rect& levelCounterRect,         // drect of the level textbox
+        SDL_Texture*& levelCounterTexture   // tex of the level text
         ) {
         SDL_Texture *temp   {};
 
@@ -289,36 +292,24 @@ namespace TOOLBOX {
     // |    Translates the raw building position into screen space cords    |
     // |====================================================================|
 
-    inline void screenSpaceMapping(
-        const SDL_Rect old,             //  the raw position
-        const SDL_Rect currentOffset,   //  the current screen zoom and offset (drect in draw.cpp)
-        SDL_Rect& newRect               //  the new rect for the drawing
-        ) {
+    inline SDL_Rect screenSpaceMapping(const SDL_Rect& object, const SDL_Rect& mapOffset) {
 
-        // normalize cords of building (0.0f - 1.0f)
-        glm::vec4 normalized {
-            (float)old.x    / (TERRAIN::SURFACE::mapSize.x * TERRAIN::SURFACE::tileSize),
-            (float)old.y    / (TERRAIN::SURFACE::mapSize.y * TERRAIN::SURFACE::tileSize),
-            (float)old.w    / (TERRAIN::SURFACE::mapSize.x * TERRAIN::SURFACE::tileSize),
-            (float)old.h   / (TERRAIN::SURFACE::mapSize.y * TERRAIN::SURFACE::tileSize)
+        // local scale
+        const float scale {ADV_TERRAIN::genericZoom * PLAYER::zoom};
+
+        return {
+            static_cast<int>(object.x * scale + mapOffset.x),
+            static_cast<int>(object.y * scale + mapOffset.y),
+            static_cast<int>(object.w * scale),
+            static_cast<int>(object.h * scale)
         };
-
-        // screen position
-        SDL_Rect temp {
-            static_cast<int>(currentOffset.x + (normalized.x * currentOffset.w)),
-            static_cast<int>(currentOffset.y + (normalized.y * currentOffset.h)),
-            static_cast<int>(normalized.z * currentOffset.w),
-            static_cast<int>(normalized.w * currentOffset.h)
-        };
-
-        newRect = temp;
     }
 
     // |==============================|
     // |    Random float Generator    |
     // |==============================|
 
-    inline float randomFloat(float min, float max) {
+    inline float randomFloat(const float min, const float max) {
         static std::random_device dev {};
         static std::mt19937 gen(dev());
         std::uniform_real_distribution<float> dis(min, max);
@@ -329,7 +320,7 @@ namespace TOOLBOX {
     // |    Random int Generator    |
     // |============================|
 
-    inline int randomInt(int min, int max) {
+    inline int randomInt(const int min, const int max) {
         static std::random_device dev {};
         static std::mt19937 gen(dev());
         std::uniform_real_distribution<float> dis(static_cast<float>(min), static_cast<float>(max));
@@ -338,16 +329,28 @@ namespace TOOLBOX {
         return static_cast<int>(glm::round(dis(gen)));
     }
 
+    // | ===========================|
+    // |    Random long Generator   |
+    // |============================|
+
+    inline int64_t randomInt64(const int64_t min, const int64_t max) {
+        static std::random_device dev {};
+        static std::mt19937 gen(dev());
+        std::uniform_int_distribution<int64_t> dis(min, max);
+
+        return dis(gen);
+    }
+
     // |================================|
     // |    Random boolean Generator    |
     // |================================|
 
-    inline bool randomBool(float normalizedProbability) {
+    inline bool randomBool(const float normalizedProbability) {
         static std::random_device dev {};
         static std::mt19937 gen(dev());
-        std::uniform_real_distribution<float> dis(0.0f, 1.0f);
+        std::uniform_real_distribution dis(0.0f, 1.0f);
 
-        return dis(gen) > normalizedProbability;
+        return dis(gen) < normalizedProbability;
     }
 
     // |=====================|
@@ -355,8 +358,8 @@ namespace TOOLBOX {
     // |=====================|
 
     inline void lodMaker(
-        int downScaling,        // downscaling multiplier
-        SDL_Texture* refTex,    // original texture
+        const int downScaling,        // downscaling multiplier
+        SDL_Texture*& refTex,    // original texture
         SDL_Texture*& goalTex   // the lod texture
         ) {
 
@@ -411,9 +414,10 @@ namespace TOOLBOX {
     // |    Generated Random Heightmap    |
     // |==================================|
 
+    // TODO: outdated generateHeightMap
     inline std::vector<float> generateHeightMap(
-        glm::ivec2 size,                // size of the generated size
-        float noiseScale                // scale of the noise scale (0.02 - 0.06 recomended)
+        const glm::ivec2 size,                // size of the generated size
+        const float noiseScale                // scale of the noise scale (0.02 - 0.06 recomended)
         ) {
 
         float seed = {randomFloat(-1, 1)};
@@ -444,7 +448,7 @@ namespace TOOLBOX {
 
     // hitboxes of all ui elements
     inline std::vector<SDL_Rect> UIHitbox {};
-    inline bool checkMouseUICollision(glm::ivec2 mousePos) {
+    inline bool checkMouseUICollision(const glm::ivec2 mousePos) {
         for (const auto hitbox : UIHitbox) {
             if (checkMouseCollision(mousePos, hitbox)) return true;
         }

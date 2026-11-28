@@ -99,7 +99,7 @@ void UI::TOOLTIP::surfaceMode(SDL_Renderer* rend) {
 void UI::TOOLTIP::manager() {
     // we need to figure out if mouse is on terrain surface, flora, or buildings
 
-    glm::ivec2 mouseGridPos = TOOLBOX::findMousePos() * TERRAIN::SURFACE::tileSize;
+    glm::ivec2 mouseGridPos = TOOLBOX::findMousePos() * ADV_TERRAIN::tileSize;
 
     // global vars
     std::string name {};
@@ -116,35 +116,43 @@ void UI::TOOLTIP::manager() {
         int index = TOOLBOX::findMouseIndex();
         if (index == -1) return;
 
-        int type = TERRAIN::SURFACE::map.at(index).type;
+        const auto& type = ADV_TERRAIN::mapTiles.at(index).type;
 
         // choose type
         switch (type) {
-            case 0:
+            case ADV_TERRAIN::TerrainType::DEEP_SEA:
                 name = "Deep Sea Tile";
                 troopCost = "-";
                 break;
-            case 1:
+            case ADV_TERRAIN::TerrainType::SEA:
                 name = "Sea Tile";
                 troopCost = "-";
                 break;
-            case 2:
+            case ADV_TERRAIN::TerrainType::SHORE:
                 name = "Shore Tile";
                 troopCost = "100";
                 break;
-            case 3:
+            case ADV_TERRAIN::TerrainType::GRASS:
                 name = "Grass Tile";
                 troopCost = "75";
                 break;
-            case 4:
+            case ADV_TERRAIN::TerrainType::TAIGA:
                 name = "Taiga Tile";
                 troopCost = "100";
                 break;
-            case 5:
-                name = "Mountain Tile";
+            case ADV_TERRAIN::TerrainType::LOW_MOUNTAIN:
+                name = "Low Mountain Tile";
                 troopCost = "125";
                 break;
-            case 6:
+            case ADV_TERRAIN::TerrainType::HIGH_MOUNTAIN:
+                name = "High Mountain Tile";
+                troopCost = "175";
+                break;
+            case ADV_TERRAIN::TerrainType::DESERT:
+                name = "Desert Tile";
+                troopCost = "125";
+                break;
+            case ADV_TERRAIN::TerrainType::SNOW:
                 name = "Snow Tile";
                 troopCost = "250";
                 break;

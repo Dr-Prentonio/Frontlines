@@ -4,21 +4,24 @@
 #include <random>
 
 #include "../header/generalFuncs.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 void TERRITORY::setupLayer() {
     LOG::INFO("Setup for secondary layer < STARTED >");
 
+    constexpr glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
+    constexpr int tileSize {ADV_TERRAIN::tileSize};
+
     // assign new layer same pos and sizes
-    for (int y = {}; y < TERRAIN::SURFACE::mapSize.y; y++) {
-        for (int x = {}; x < TERRAIN::SURFACE::mapSize.x; x++) {
+    for (int y = {}; y < mapSize.y; y++) {
+        for (int x = {}; x < mapSize.x; x++) {
 
             territoryTile tile {};
             tile.rect = {
-                x * TERRAIN::SURFACE::tileSize,
-                y * TERRAIN::SURFACE::tileSize,
-                TERRAIN::SURFACE::tileSize,
-                TERRAIN::SURFACE::tileSize};
+                x * tileSize,
+                y * tileSize,
+                tileSize,
+                tileSize};
 
             layer.push_back(tile);
         }
@@ -30,8 +33,8 @@ void TERRITORY::setupLayer() {
         rend,
         SDL_PIXELFORMAT_RGBA8888,
         SDL_TEXTUREACCESS_TARGET,
-        TERRAIN::SURFACE::mapSize.x * TERRAIN::SURFACE::tileSize,
-        TERRAIN::SURFACE::mapSize.y * TERRAIN::SURFACE::tileSize
+        mapSize.x * tileSize,
+        mapSize.y * tileSize
     );
 
     SDL_SetTextureBlendMode(layerTexture, SDL_BLENDMODE_BLEND);
@@ -86,18 +89,18 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
 
             if (distance2 <= (size * size)) {
                 glm::ivec2 tilePos { pos.x + x, pos.y + y };
-                int tileIndex {tilePos.x + tilePos.y * TERRAIN::SURFACE::mapSize.x};
+                int tileIndex {tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x};
 
                 if (tilePos.x < 0 ||
-                    tilePos.x >= TERRAIN::SURFACE::mapSize.x ||
+                    tilePos.x >= ADV_TERRAIN::mapSize.x ||
                     tilePos.y < 0 ||
-                    tilePos.y >= TERRAIN::SURFACE::mapSize.y) {
+                    tilePos.y >= ADV_TERRAIN::mapSize.y) {
 
                     continue;
                 }
 
                 // is the territory on water?
-                if (TERRAIN::SURFACE::map[tileIndex].type > 1) {
+                if (ADV_TERRAIN::mapTiles[tileIndex].type > ADV_TERRAIN::TerrainType::SEA) {
 
                     // its now owned
                     layer[tileIndex].color = Red;
@@ -109,9 +112,9 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
 
                     PLAYER::OwnedTiles ownedTiles {};
 
-                    int width  {TERRAIN::SURFACE::mapSize.x};
-                    int height {TERRAIN::SURFACE::mapSize.y};
-                    int type {};
+                    int width  {ADV_TERRAIN::mapSize.x};
+                    int height {ADV_TERRAIN::mapSize.y};
+                    auto type {ADV_TERRAIN::TerrainType::GRASS};
                     int ownerID {};
 
                     int xx {tilePos.x};
@@ -120,10 +123,10 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
                     if (xx < width - 1) {
                         // RIGHT
                         int rightIndex {(xx + 1) + yy * width};
-                        type = TERRAIN::SURFACE::map.at(rightIndex).type;
+                        type = ADV_TERRAIN::mapTiles.at(rightIndex).type;
                         ownerID = layer.at(rightIndex).ownerID;
 
-                        if (type <= 1 or ownerID == 1) {
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
                             ownedTiles.rightBlocked = true;
                         }
                     }
@@ -131,10 +134,10 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
                     if (xx > 0) {
                         // LEFT
                         int leftIndex {(xx - 1) + yy * width};
-                        type = TERRAIN::SURFACE::map.at(leftIndex).type;
+                        type = ADV_TERRAIN::mapTiles.at(leftIndex).type;
                         ownerID = layer.at(leftIndex).ownerID;
 
-                        if (type <= 1 or ownerID == 1) {
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
                             ownedTiles.leftBlocked = true;
                         }
                     }
@@ -142,10 +145,10 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
                     if (yy > 0) {
                         // TOP
                         int topIndex {xx + (yy - 1) * width};
-                        type = TERRAIN::SURFACE::map.at(topIndex).type;
+                        type = ADV_TERRAIN::mapTiles.at(topIndex).type;
                         ownerID = layer.at(topIndex).ownerID;
 
-                        if (type <= 1 or ownerID == 1) {
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
                             ownedTiles.topBlocked = true;
                         }
                     }
@@ -153,10 +156,10 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
                     if (yy < height - 1) {
                         // BOTTOM
                         int bottomIndex {xx + (yy + 1) * width};
-                        type = TERRAIN::SURFACE::map.at(bottomIndex).type;
+                        type = ADV_TERRAIN::mapTiles.at(bottomIndex).type;
                         ownerID = layer.at(bottomIndex).ownerID;
 
-                        if (type <= 1 or ownerID == 1) {
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
                             ownedTiles.bottomBlocked = true;
                         }
                     }
@@ -206,50 +209,17 @@ void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
 void TERRITORY::updateLayer() {
     if (mouseClick) {
 
-        // default size of the tiles
-        glm::vec2 defaultSize {
-            (static_cast<float>(SDL::WINDOW::scale.x) / TERRAIN::SURFACE::mapSize.x),
-            (static_cast<float>(SDL::WINDOW::scale.y) / TERRAIN::SURFACE::mapSize.y)
-        };
-//        glm::vec2 currentSize = defaultSize * player.zoom;
-
-        glm::ivec2 mousePos {};
-        SDL_GetMouseState(&mousePos.x, &mousePos.y);
-
-        int tileIndex {};
-        float zoom {PLAYER::zoom};
-
-        // mouse pos in world cords
-        glm::vec2 mouseWorldPos {
-            mousePos.x - (PLAYER::camOffset.x * zoom),
-            mousePos.y - (PLAYER::camOffset.y * zoom)
-        };
-
-        // tile size with the zoom
-        glm::vec2 tileSize {
-            defaultSize.x * zoom,
-            defaultSize.y * zoom
-        };
-
-        // tile pos
-        glm::ivec2 tilePos {
-            static_cast<int>(mouseWorldPos.x / tileSize.x),
-            static_cast<int>(mouseWorldPos.y / tileSize.y)
-        };
-
-        // |=====================================|
-        // | MANAGER FOR TERRITORY RELATED FUNCS |
-        // |=====================================|
+        glm::ivec2 tilePos = TOOLBOX::findMousePos();
 
         // check if tile is inside the world
         if (tilePos.x >= 0 &&
-            tilePos.x < TERRAIN::SURFACE::mapSize.x &&
+            tilePos.x < ADV_TERRAIN::mapSize.x &&
             tilePos.y >= 0 &&
-            tilePos.y < TERRAIN::SURFACE::mapSize.y) {
+            tilePos.y < ADV_TERRAIN::mapSize.y) {
 
-            tileIndex = tilePos.x + tilePos.y * TERRAIN::SURFACE::mapSize.x;
+            int tileIndex = tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x;
 
-            if (PLAYER::playerOwnsAKingdom == false and TERRAIN::SURFACE::map.at(tileIndex).type > 1) {
+            if (PLAYER::playerOwnsAKingdom == false and ADV_TERRAIN::mapTiles.at(tileIndex).type > ADV_TERRAIN::TerrainType::SEA) {
                 spawnTerritory(tilePos, 6);
                 PLAYER::playerOwnsAKingdom = true;
             } else {

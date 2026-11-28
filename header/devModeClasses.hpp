@@ -20,8 +20,8 @@ namespace DEVMODE {
     void input(SDL_Event &e);
     int cleanup();
 
-    void readOutput();  // also deletes old textures
-    int useStaticMaps();
+//    void readOutput();  // also deletes old textures
+//    int useStaticMaps();
 
     // window
     struct Window {
@@ -33,7 +33,6 @@ namespace DEVMODE {
     };
 
     inline Window window {};
-
 }
 
 // some basic ui funcs

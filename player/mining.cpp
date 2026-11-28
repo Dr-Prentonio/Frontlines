@@ -4,11 +4,11 @@
 
 #include "../header/generalClasses.hpp"
 #include "../header/generalFuncs.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 void PLAYER::MINING::mouseClick() {
     glm::ivec2 mousePos     = TOOLBOX::findMousePos();
-    glm::ivec2 mouseGridPos {mousePos * TERRAIN::SURFACE::tileSize};
+    glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     bool finalBreak {};
 

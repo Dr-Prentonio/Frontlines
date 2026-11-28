@@ -5,7 +5,7 @@
 #include "../../header/debugLogging.hpp"
 #include "../../header/generalClasses.hpp"
 #include "../../header/generalFuncs.hpp"
-#include "../../header/terrainClasses.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
 
 void TERRAIN::FOLIAGE::GENERAL::init() {
     std::string oakAdr {}, spruceAdr {}, cottonAdr {}, oilAdr {}, stoneAdr {};
@@ -29,7 +29,7 @@ void TERRAIN::FOLIAGE::GENERAL::init() {
     if (TOOLBOX::loadTexture(textures.stone, stoneAdr) != 0)       LOG::WARN("Err in stoneFieldIcon");
 
     // init the whole vector (it now uses world cords)
-    worldTileUsage.assign(SURFACE::mapSize.x * SURFACE::mapSize.y, false);
+    worldTileUsage.assign(ADV_TERRAIN::mapSize.x * ADV_TERRAIN::mapSize.y, false);
 
     LOG::INIT_SUCCESS("Created Textures successfully");
 }

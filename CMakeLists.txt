@@ -18,33 +18,38 @@ add_executable(strategie_game
         gameloop/inputFuncs.cpp
         gameloop/userinterface/uiFuncs.cpp
         gameloop/userinterface/tooltip.cpp
+        gameloop/userinterface/toolSelect.cpp
 
         # MAIN HEADERS
         header/generalClasses.hpp
         header/UIClasses.hpp
         header/buildingsClasses.hpp
         header/generalFuncs.hpp
-        header/terrainClasses.hpp
+        header/terrain/terrainClasses.hpp
         header/devModeClasses.hpp
         header/debugLogging.hpp
+        header/terrain/advTerrain.hpp
 
         # MAP RELATED
         map/territoryFuncss.cpp
-        map/terrainFuncs.cpp
+        map/terrainFuncs.cpp.bak
         map/specializedFields/initSpecializedFields.cpp
         map/specializedFields/generateSpecializedFields.cpp
+        map/advGen/baseGen.cpp
+        map/advGen/waterGen.cpp
+        map/advGen/desertGen.cpp
+        map/advGen/mountainGen.cpp
 
         # PLAYER RELATED
         player/playerFuncs.cpp
         player/factorysFuncs.cpp
         player/civilizationFuncs.cpp
+        player/mining.cpp
 
         # DEV FUNCS
         dev/uiFuncsforDev.cpp
-        dev/readOutput.cpp
+        dev/readOutput.cpp.bak
         dev/developmentModeFuncs.cpp
-        gameloop/userinterface/toolSelect.cpp
-        player/mining.cpp
 )
 
 target_link_libraries(strategie_game PRIVATE

@@ -5,7 +5,7 @@
 #include "../header/devModeClasses.hpp"
 #include "../header/debugLogging.hpp"
 #include "../header/generalFuncs.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 void DEVMODE::readOutput() {
 
@@ -46,13 +46,13 @@ int DEVMODE::useStaticMaps() {
         return -1;
     }
 
-    TERRAIN::SURFACE::TerrainTile tile;
+    ADV_TERRAIN::TerrainTile_Def tile;
 
     LOG::INFO("Window size: " + std::to_string(SDL::WINDOW::scale.x) + " " + std::to_string(SDL::WINDOW::scale.y));
 
-    int totalTiles = SDL::WINDOW::scale.x / TERRAIN::SURFACE::tileSize * TERRAIN::SURFACE::scale * SDL::WINDOW::scale.y / TERRAIN::SURFACE::tileSize * TERRAIN::SURFACE::scale;
+    int totalTiles {ADV_TERRAIN::mapSize.x * ADV_TERRAIN::mapSize.y};
 
-    std::vector<TERRAIN::SURFACE::TerrainTile> map;
+    std::vector<ADV_TERRAIN::TerrainTile_Def> map;
     map.reserve(totalTiles);
 
     glm::ivec2 pos;
@@ -63,13 +63,13 @@ int DEVMODE::useStaticMaps() {
         tile.rect = {
             pos.x,
             pos.y,
-            TERRAIN::SURFACE::tileSize,
-            TERRAIN::SURFACE::tileSize
+            ADV_TERRAIN::tileSize,
+            ADV_TERRAIN::tileSize
         };
 
         switch (type) {
-            case 0: tile.type = TERRAIN::SURFACE::DEEP_SEA;  break;
-            case 1: tile.type = TERRAIN::SURFACE::SEA;       break;
+            case 0: tile.type = ADV_TERRAIN::TerrainType::DEEP_SEA; break;
+            case 1: tile.type = AD;       break;
             case 2: tile.type = TERRAIN::SURFACE::SHORE;     break;
             case 3: tile.type = TERRAIN::SURFACE::GRASS;     break;
             case 4: tile.type = TERRAIN::SURFACE::TAIGA;     break;

@@ -2,7 +2,7 @@
 #include "../header/generalFuncs.hpp"
 #include "../header/UIClasses.hpp"
 #include "../header/buildingsClasses.hpp"
-#include "../header/terrainClasses.hpp"
+#include "../header/terrain/terrainClasses.hpp"
 
 void SDL::MAIN::input(SDL_Event &e) {
 
@@ -26,6 +26,7 @@ void SDL::MAIN::input(SDL_Event &e) {
             shift = 0.5f;
         }
 
+        // TODO: make wasd related to zoom factor
         // wasd
         if (state[SDL_SCANCODE_W] && !PLAYER::touchesBorderTop) {
             movement.y += baseSpeed * shift * deltaTime;
@@ -139,6 +140,7 @@ void SDL::MAIN::input(SDL_Event &e) {
             static Uint32 diff {};
             constexpr Uint32 cooldown {200};
 
+            // temporarly commented
             if (e.button.button == SDL_BUTTON_RIGHT) {
 
                 // cooldown per click

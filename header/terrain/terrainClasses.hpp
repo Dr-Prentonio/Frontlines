@@ -25,7 +25,7 @@ namespace TERRAIN {
     }
 
     // surface (grass, taiga, stone teiles etc)
-    namespace SURFACE {
+/*    namespace SURFACE {
         enum TerrainType {
             DEEP_SEA,
             SEA,
@@ -52,16 +52,15 @@ namespace TERRAIN {
         constexpr int tileSize  {32}; // size of tiles in full res
         constexpr int scale     {14}; // scaling of the map
 
+        /// very important
         inline std::vector<TerrainTile> map {}; // map vector
-
         inline SDL_Texture* mapTexture {};
-
         inline glm::ivec2 mapSize {}; // size of the map
 
         void generateTerrain();
         void generateTile(SDL_Renderer* rend);
-
     }
+*/
 
     // foliage (trees, cotton, etc.)
     namespace FOLIAGE {

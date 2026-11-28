@@ -7,7 +7,7 @@
 #include "../../header/debugLogging.hpp"
 #include "../../header/generalClasses.hpp"
 #include "../../header/generalFuncs.hpp"
-#include "../../header/terrainClasses.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
 
 // |===============|
 // |    General    |
@@ -24,8 +24,8 @@ glm::ivec4 checkNeighbour(int index) {
     // top, bottom, left, right index
     glm::ivec4 neg {};
 
-    static const int width  = {TERRAIN::SURFACE::mapSize.x};
-    static const int height = {TERRAIN::SURFACE::mapSize.y};
+    static const int width  = {ADV_TERRAIN::mapSize.x};
+    static const int height = {ADV_TERRAIN::mapSize.y};
 
     // what the flying fuck
     const int x = index % width;
@@ -83,17 +83,21 @@ namespace LOCAL {
 
                     glm::ivec2 kniga {noiseCords};
 
-                    constexpr glm::ivec2& mapSize {TERRAIN::SURFACE::mapSize};
-                    static const int& tileSize {TERRAIN::SURFACE::tileSize};
+                    constexpr glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
+                    constexpr int tileSize {ADV_TERRAIN::tileSize};
 
                     // safety check
-                    if (kniga.x < 0 || kniga.x >= mapSize.x ||
-                        kniga.y < 0 || kniga.y >= mapSize.y)
+                    if (kniga.x < 0 ||
+                        kniga.x >= mapSize.x - 1 ||
+                        kniga.y < 0 ||
+                        kniga.y >= mapSize.y - 1)
                         continue;
 
                     // check terrain type underneath
-                    int index = kniga.x + kniga.y * mapSize.x;
-                    if (TERRAIN::SURFACE::map.at(index).type <= 2 || TERRAIN::SURFACE::map.at(index).type >= 5) continue;
+                    int index {kniga.x + kniga.y * mapSize.x};
+                    if (ADV_TERRAIN::mapTiles[index].type <= ADV_TERRAIN::TerrainType::SEA or
+                        ADV_TERRAIN::mapTiles[index].type >= ADV_TERRAIN::TerrainType::LOW_MOUNTAIN or
+                        ADV_TERRAIN::mapTiles[index].type == ADV_TERRAIN::TerrainType::DESERT) continue;
 
                     SDL_Rect drect {
                         kniga.x * tileSize,
@@ -191,8 +195,8 @@ void TERRAIN::FOLIAGE::FOREST::generate() {
         rend,
         SDL_PIXELFORMAT_RGBA8888,
         SDL_TEXTUREACCESS_TARGET,
-        SURFACE::mapSize.x * SURFACE::tileSize,
-        SURFACE::mapSize.y * SURFACE::tileSize);
+        ADV_TERRAIN::mapSize.x * ADV_TERRAIN::tileSize,
+        ADV_TERRAIN::mapSize.y * ADV_TERRAIN::tileSize);
 
     if (GENERAL::worldTex == nullptr) {
         std::string err = SDL_GetError();
@@ -215,14 +219,14 @@ void TERRAIN::FOLIAGE::FOREST::generate() {
     // clear all vectors
     forestTiles.clear();
     COTTON::cottonTiles.clear();
-    GENERAL::isUsed.assign(SURFACE::mapSize.x * SURFACE::mapSize.y, false);
+    GENERAL::isUsed.assign(ADV_TERRAIN::mapSize.x * ADV_TERRAIN::mapSize.y, false);
 
     // amount of forests
     for (int i = {}; i < spawnRate; i++) {
 
         // random position
-        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(SURFACE::mapSize.x)));
-        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(SURFACE::mapSize.y)));
+        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
+        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
 
         // draws floor
         LOCAL::drawTiles(20, glm::ivec2(x, y), (SDL_Color){ 0, 125, 0, 155 }, forestTiles);
@@ -291,43 +295,11 @@ void TERRAIN::FOLIAGE::COTTON::generate() {
 
     LOG::INFO("Starting cotton Generation");
 
-    SDL_Renderer* rend {SDL::WINDOW::rend};
-
-    // initializing world tex if not already happen
-    if (GENERAL::worldTex == nullptr) {
-        LOG::INFO("Initialising World Tex");
-
-        GENERAL::worldTex = SDL_CreateTexture(
-            rend,
-            SDL_PIXELFORMAT_RGBA8888,
-            SDL_TEXTUREACCESS_TARGET,
-            SURFACE::mapSize.x * SURFACE::tileSize,
-            SURFACE::mapSize.y * SURFACE::tileSize);
-
-        if (GENERAL::worldTex == nullptr) {
-            std::string err = SDL_GetError();
-            if (err.empty()) err = "Couldnt get error";
-
-            LOG::INIT_ERR("Couldnt init world Tex: " + err);
-            return;
-        }
-
-        // clear tex
-        SDL_SetTextureBlendMode(GENERAL::worldTex, SDL_BLENDMODE_BLEND);
-
-        SDL_SetRenderTarget(rend, GENERAL::worldTex);
-
-        SDL_SetRenderDrawColor(rend, 0, 0, 0, 0);
-        SDL_RenderClear(rend);
-
-        SDL_SetRenderTarget(rend, nullptr);
-    }
-
     for (int i = 0; i < spawnRate; i++) {
 
         // random position
-        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(SURFACE::mapSize.x)));
-        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(SURFACE::mapSize.y)));
+        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
+        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
 
         // draws floor
         LOCAL::drawTiles(14, glm::ivec2(x, y), (SDL_Color){ 220, 220, 220, 155 }, cottonTiles);
@@ -393,43 +365,11 @@ void TERRAIN::FOLIAGE::OIL::generate() {
 
     LOG::INFO("Starting oil Generation");
 
-    SDL_Renderer* rend {SDL::WINDOW::rend};
-
-    // initializing world tex if not already happen
-    if (GENERAL::worldTex == nullptr) {
-        LOG::INFO("Initialising World Tex");
-
-        GENERAL::worldTex = SDL_CreateTexture(
-            rend,
-            SDL_PIXELFORMAT_RGBA8888,
-            SDL_TEXTUREACCESS_TARGET,
-            SURFACE::mapSize.x * SURFACE::tileSize,
-            SURFACE::mapSize.y * SURFACE::tileSize);
-
-        if (GENERAL::worldTex == nullptr) {
-            std::string err = SDL_GetError();
-            if (err.empty()) err = "Couldnt get error";
-
-            LOG::INIT_ERR("Couldnt init world Tex: " + err);
-            return;
-        }
-
-        // clear tex
-        SDL_SetTextureBlendMode(GENERAL::worldTex, SDL_BLENDMODE_BLEND);
-
-        SDL_SetRenderTarget(rend, GENERAL::worldTex);
-
-        SDL_SetRenderDrawColor(rend, 0, 0, 0, 0);
-        SDL_RenderClear(rend);
-
-        SDL_SetRenderTarget(rend, nullptr);
-    }
-
     for (int i = 0; i < spawnRate; i++) {
 
         // random position
-        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(SURFACE::mapSize.x)));
-        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(SURFACE::mapSize.y)));
+        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
+        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
 
         // draws floor
         LOCAL::drawTiles(8, glm::ivec2(x, y), (SDL_Color){ 40, 40, 40, 155 }, oilTiles);
@@ -495,8 +435,8 @@ void TERRAIN::FOLIAGE::STONE::spawnStone(int stoneAmount) {
 }
 
 void TERRAIN::FOLIAGE::STONE::spawnOnMountain() {
-    for (const auto tiles : SURFACE::map) {
-        if (tiles.type != 5) continue;
+    for (const auto tiles : ADV_TERRAIN::mapTiles) {
+        if (tiles.type != ADV_TERRAIN::TerrainType::LOW_MOUNTAIN) continue;
         SDL_Rect temp {tiles.rect};
         stoneTiles.push_back(temp);
     }
@@ -506,45 +446,13 @@ void TERRAIN::FOLIAGE::STONE::generate() {
 
     LOG::INFO("Starting stone generation");
 
-    SDL_Renderer* rend {SDL::WINDOW::rend};
-
-    // initializing world tex if not already happen
-    if (GENERAL::worldTex == nullptr) {
-        LOG::INFO("Initialising World Tex");
-
-        GENERAL::worldTex = SDL_CreateTexture(
-            rend,
-            SDL_PIXELFORMAT_RGBA8888,
-            SDL_TEXTUREACCESS_TARGET,
-            SURFACE::mapSize.x * SURFACE::tileSize,
-            SURFACE::mapSize.y * SURFACE::tileSize);
-
-        if (GENERAL::worldTex == nullptr) {
-            std::string err = SDL_GetError();
-            if (err.empty()) err = "Couldnt get error";
-
-            LOG::INIT_ERR("Couldnt init world Tex: " + err);
-            return;
-        }
-
-        // clear tex
-        SDL_SetTextureBlendMode(GENERAL::worldTex, SDL_BLENDMODE_BLEND);
-
-        SDL_SetRenderTarget(rend, GENERAL::worldTex);
-
-        SDL_SetRenderDrawColor(rend, 0, 0, 0, 0);
-        SDL_RenderClear(rend);
-
-        SDL_SetRenderTarget(rend, nullptr);
-    }
-
     spawnOnMountain();
 
     for (int i = 0; i < spawnRate; i++) {
 
         glm::ivec2 pos {
-            TOOLBOX::randomInt(0, SURFACE::mapSize.x - 1),
-            TOOLBOX::randomInt(0, SURFACE::mapSize.y - 1),
+            TOOLBOX::randomInt(0, ADV_TERRAIN::mapSize.x - 1),
+            TOOLBOX::randomInt(0, ADV_TERRAIN::mapSize.y - 1),
         };
 
         LOCAL::drawTiles(14, pos, (SDL_Color){255,125,125,125}, stoneTiles);

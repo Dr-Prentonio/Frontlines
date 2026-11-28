@@ -26,8 +26,8 @@ void CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
 
     // find where to place the building
     glm::ivec2 tempPos {
-        (mousePos.x * TERRAIN::SURFACE::tileSize) - width / 2,
-        (mousePos.y * TERRAIN::SURFACE::tileSize) - height / 2,
+        (mousePos.x * ADV_TERRAIN::tileSize) - width / 2,
+        (mousePos.y * ADV_TERRAIN::tileSize) - height / 2,
     };
 
     // make factory hitbox
@@ -84,7 +84,7 @@ void CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
 
 void CITY::mouseClick() {
     glm::ivec2 mousePos = TOOLBOX::findMousePos();
-    glm::ivec2 mouseGridPos {mousePos * TERRAIN::SURFACE::tileSize};
+    glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     // if click is an buildings hitbox
     for (const auto factory : FACTORY::factorys) {
@@ -129,7 +129,7 @@ void CITY::mouseClick() {
 
     int index = TOOLBOX::findMouseIndex();
 
-    if (TERRAIN::SURFACE::map[index].type <= 1 or TERRITORY::layer[index].ownerID != 1) return;
+    if (ADV_TERRAIN::mapTiles[index].type <= ADV_TERRAIN::TerrainType::SEA or TERRITORY::layer[index].ownerID != 1) return;
 
     spawnNew(mousePos, false);
 }
@@ -200,8 +200,8 @@ void MILITARYCAMP::spawnNew() {
 
     // find where to place the building
     glm::ivec2 tempPos {
-        (mousePos.x * TERRAIN::SURFACE::tileSize) - width / 2,
-        (mousePos.y * TERRAIN::SURFACE::tileSize) - height / 2,
+        (mousePos.x * ADV_TERRAIN::tileSize) - width / 2,
+        (mousePos.y * ADV_TERRAIN::tileSize) - height / 2,
     };
 
     // make factory hitbox
@@ -260,7 +260,7 @@ void MILITARYCAMP::spawnNew() {
 void MILITARYCAMP::mouseClick() {
     // mouse pos and mouse pos based on grid size
     glm::ivec2 mousePos = TOOLBOX::findMousePos();
-    glm::ivec2 mouseGridPos {mousePos * TERRAIN::SURFACE::tileSize};
+    glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     // check for building collision
     for (const auto factory : FACTORY::factorys) {
@@ -280,7 +280,7 @@ void MILITARYCAMP::mouseClick() {
 
     int index = TOOLBOX::findMouseIndex();
 
-    if (TERRAIN::SURFACE::map.at(index).type <= 1 or TERRITORY::layer.at(index).ownerID != 1) return;
+    if (ADV_TERRAIN::mapTiles.at(index).type <= ADV_TERRAIN::TerrainType::SEA or TERRITORY::layer.at(index).ownerID != 1) return;
 
     spawnNew();
 }

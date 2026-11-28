@@ -1,5 +1,5 @@
 //
-// Created by tobias on 23.10.26.
+// Created by tobias on 23.10.26
 //
 
 #ifndef STRATEGIE_GAME_DEBUGLOGGING_HPP
@@ -27,16 +27,16 @@ namespace LOG {
 
     // template for the loggers
     inline void messageBuilder(
-        std::string color,
-        std::string prefix,
-        std::string &msg,
+        const std::string& color,
+        const std::string& prefix,
+        const std::string &msg,
         const std::source_location loc = std::source_location::current()) {
 
-        auto time = ch::floor<ch::seconds>(ch::system_clock::now());
+        auto time = ch::floor<ch::milliseconds>(ch::system_clock::now());
 
-        std::string rawFunc = loc.function_name();
-        size_t bracketPos = rawFunc.find('(');
-        std::string ploh = (bracketPos != std::string::npos) ? rawFunc.substr(0, bracketPos) : rawFunc;
+        const std::string rawFunc = loc.function_name();
+        const size_t bracketPos = rawFunc.find('(');
+        const std::string ploh = (bracketPos != std::string::npos) ? rawFunc.substr(0, bracketPos) : rawFunc;
 
         // cout templace
         std::cout   << color
@@ -52,24 +52,24 @@ namespace LOG {
 
     // Informative
     inline void INFO(std::string msg, const std::source_location& loc = std::source_location::current()) {
-        messageBuilder(GREEN, "INFO ", msg, loc);
+        messageBuilder(GREEN, "INFO  ", msg, loc);
     }
     inline void DEBUG(std::string msg, const std::source_location& loc = std::source_location::current()) {
         messageBuilder(BLUE, "DEBUG  ", msg, loc);
     }
     inline void INIT_SUCCESS(std::string msg, const std::source_location& loc = std::source_location::current()) {
-        messageBuilder(CYAN, "INIT SUCCESS 󰇚", msg, loc);
+        messageBuilder(CYAN, "INIT SUCCESS 󰇚 ", msg, loc);
     }
 
     // Warning
     inline void WARN(std::string msg, const std::source_location& loc = std::source_location::current()) {
-        messageBuilder(YELLOW, "WARNING ", msg, loc);
+        messageBuilder(YELLOW, "WARNING  ", msg, loc);
     }
     inline void ERR(std::string msg, const std::source_location& loc = std::source_location::current()) {
-        messageBuilder(RED, "ERROR ", msg, loc);
+        messageBuilder(RED, "ERROR  ", msg, loc);
     }
     inline void INIT_ERR(std::string msg, const std::source_location& loc = std::source_location::current()) {
-        messageBuilder(PINK, "INIT ERROR 󱂰", msg, loc);
+        messageBuilder(PINK, "INIT ERROR 󱂰 ", msg, loc);
     }
 
 }

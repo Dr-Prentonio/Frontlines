@@ -175,8 +175,8 @@ void FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug) {
 
     // find where to place the building
     glm::ivec2 tempPos {
-        (mousePos.x * TERRAIN::SURFACE::tileSize) - width / 2,
-        (mousePos.y * TERRAIN::SURFACE::tileSize) - height / 2,
+        (mousePos.x * ADV_TERRAIN::tileSize) - width / 2,
+        (mousePos.y * ADV_TERRAIN::tileSize) - height / 2,
     };
 
     // make factory hitbox
@@ -288,7 +288,7 @@ void FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug) {
 
 void FACTORY::mouseClick() {
     glm::ivec2 mousePos     = TOOLBOX::findMousePos();
-    glm::ivec2 mouseGridPos {mousePos * TERRAIN::SURFACE::tileSize};
+    glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     for (const auto city : CITY::citys) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, city.hitbox)) {
