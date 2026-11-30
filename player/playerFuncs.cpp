@@ -139,7 +139,7 @@ void PLAYER::update(float deltaTime) {
             TERRITORY::territoryTile& updatedTile = TERRITORY::layer[index];
 
             int multiplier {1};
-            if (!(TOOLBOX::randomInt(0, 4) >= 4)) multiplier = 4;
+            if (!(TOOLBOX::RANDOM::Int(0, 4) >= 4)) multiplier = 4;
 
             military.troops -= pendingTiles[i].troopCost / multiplier;
 

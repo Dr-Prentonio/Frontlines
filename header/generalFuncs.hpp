@@ -12,6 +12,8 @@
 
 // HEADER
 #include "buildingsClasses.hpp"
+#include "terrain/terrainClasses.hpp"
+#include "terrain/advTerrain.hpp"
 #include "generalClasses.hpp"
 #include "debugLogging.hpp"
 #include "UIClasses.hpp"
@@ -23,11 +25,6 @@
 // SDL
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
-
-#include "terrain/terrainClasses.hpp"
-#include "terrain/advTerrain.hpp"
-
-// TODO: add sub namespaces and more features like a seprate ui toolbox
 
 // Funcs used all over the game
 namespace TOOLBOX {
@@ -76,7 +73,7 @@ namespace TOOLBOX {
             return {0, 0};
         }
 
-        LOG::DEBUG("mouse click pos: " + std::to_string(tilePos.x) + ", " + std::to_string(tilePos.y));
+//        LOG::DEBUG("mouse click pos: " + std::to_string(tilePos.x) + ", " + std::to_string(tilePos.y));
 
         return tilePos;
     }
@@ -305,54 +302,6 @@ namespace TOOLBOX {
         };
     }
 
-    // |==============================|
-    // |    Random float Generator    |
-    // |==============================|
-
-    inline float randomFloat(const float min, const float max) {
-        static std::random_device dev {};
-        static std::mt19937 gen(dev());
-        std::uniform_real_distribution<float> dis(min, max);
-        return dis(gen);
-    }
-
-    // |============================|
-    // |    Random int Generator    |
-    // |============================|
-
-    inline int randomInt(const int min, const int max) {
-        static std::random_device dev {};
-        static std::mt19937 gen(dev());
-        std::uniform_real_distribution<float> dis(static_cast<float>(min), static_cast<float>(max));
-
-        // give out a random int (rounded and castet from float to int)
-        return static_cast<int>(glm::round(dis(gen)));
-    }
-
-    // | ===========================|
-    // |    Random long Generator   |
-    // |============================|
-
-    inline int64_t randomInt64(const int64_t min, const int64_t max) {
-        static std::random_device dev {};
-        static std::mt19937 gen(dev());
-        std::uniform_int_distribution<int64_t> dis(min, max);
-
-        return dis(gen);
-    }
-
-    // |================================|
-    // |    Random boolean Generator    |
-    // |================================|
-
-    inline bool randomBool(const float normalizedProbability) {
-        static std::random_device dev {};
-        static std::mt19937 gen(dev());
-        std::uniform_real_distribution dis(0.0f, 1.0f);
-
-        return dis(gen) < normalizedProbability;
-    }
-
     // |=====================|
     // |    LoD Generator    |
     // |=====================|
@@ -410,38 +359,6 @@ namespace TOOLBOX {
         LOG::INIT_SUCCESS("LoD: w " + std::to_string(width) + " h " + std::to_string(height));
     }
 
-    // |==================================|
-    // |    Generated Random Heightmap    |
-    // |==================================|
-
-    // TODO: outdated generateHeightMap
-    inline std::vector<float> generateHeightMap(
-        const glm::ivec2 size,                // size of the generated size
-        const float noiseScale                // scale of the noise scale (0.02 - 0.06 recomended)
-        ) {
-
-        float seed = {randomFloat(-1, 1)};
-        std::vector<float> heightMap {};
-
-        heightMap.clear();
-        heightMap.resize(size.x * size.y);
-
-        for (int y {}; y < size.y; y++) {
-            for (int x {}; x < size.x; x++) {
-
-                float noiseValue {};
-                noiseValue = glm::perlin(
-                    glm::vec2(
-                        x * noiseScale * seed,
-                        y * noiseScale * seed));
-
-                heightMap[x + y * size.x] = noiseValue;
-            }
-        }
-
-        return heightMap;
-    }
-
     // |===========================================|
     // |    Checks for collision for mouse X UI    |
     // |===========================================|
@@ -474,6 +391,61 @@ namespace TOOLBOX {
         SDL_FreeSurface(tempSurf);
         LOG::INIT_SUCCESS("Loaded " + path);
         return 0;
+    }
+
+    // |==================================|
+    // |    Random variable generators    |
+    // |==================================|
+
+    namespace RANDOM {
+
+        // |==============================|
+        // |    Random float Generator    |
+        // |==============================|
+
+        inline float Float(const float min, const float max) {
+            static std::random_device dev {};
+            static std::mt19937 gen(dev());
+            std::uniform_real_distribution<float> dis(min, max);
+            return dis(gen);
+        }
+
+        // |============================|
+        // |    Random int Generator    |
+        // |============================|
+
+        inline int Int(const int min, const int max) {
+            static std::random_device dev {};
+            static std::mt19937 gen(dev());
+            std::uniform_real_distribution<float> dis(static_cast<float>(min), static_cast<float>(max));
+
+            // give out a random int (rounded and castet from float to int)
+            return static_cast<int>(glm::round(dis(gen)));
+        }
+
+        // | ===========================|
+        // |    Random long Generator   |
+        // |============================|
+
+        inline int64_t Int64(const int64_t min, const int64_t max) {
+            static std::random_device dev {};
+            static std::mt19937 gen(dev());
+            std::uniform_int_distribution<int64_t> dis(min, max);
+
+            return dis(gen);
+        }
+
+        // |================================|
+        // |    Random boolean Generator    |
+        // |================================|
+
+        inline bool Bool(const float normalizedProbability) {
+            static std::random_device dev {};
+            static std::mt19937 gen(dev());
+            std::uniform_real_distribution dis(0.0f, 1.0f);
+
+            return dis(gen) < normalizedProbability;
+        }
     }
 }
 

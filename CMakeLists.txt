@@ -32,7 +32,7 @@ add_executable(strategie_game
 
         # MAP RELATED
         map/territoryFuncss.cpp
-        map/terrainFuncs.cpp.bak
+#        map/terrainFuncs.cpp.bak
         map/specializedFields/initSpecializedFields.cpp
         map/specializedFields/generateSpecializedFields.cpp
         map/advGen/baseGen.cpp
@@ -48,7 +48,7 @@ add_executable(strategie_game
 
         # DEV FUNCS
         dev/uiFuncsforDev.cpp
-        dev/readOutput.cpp.bak
+#        dev/readOutput.cpp.bak
         dev/developmentModeFuncs.cpp
 )
 

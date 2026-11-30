@@ -84,7 +84,7 @@ void ADV_TERRAIN::BASE::createBaseLayer() {
     LOG::INFO("starting base layer generation");
 
     // seed
-    seed = TOOLBOX::randomInt(-99999, 99999);
+    seed = TOOLBOX::RANDOM::Int(-99999, 99999);
     LOG::INFO("seed: " + std::to_string(seed));
 
     // heightmap

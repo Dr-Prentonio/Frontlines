@@ -54,10 +54,10 @@ void SDL::MAIN::draw(SDL_Event &e) {
     // |    Terrain LoDs    |
     // |====================|
 
-    // player zoom 1.0f - 7.5f (level of detail)
-    if (playerZoom <= 2.5)      SDL_RenderCopy(rend, TERRAIN::LOD::LoD3, nullptr, &mapOffset);
-    else if (playerZoom <= 5)   SDL_RenderCopy(rend, TERRAIN::LOD::LoD2, nullptr, &mapOffset);
-    else                        SDL_RenderCopy(rend, TERRAIN::LOD::LoD1, nullptr, &mapOffset);
+    // player zoom 1.0f - 8.0f (level of detail)
+    if (playerZoom <= 2.0f)         SDL_RenderCopy(rend, TERRAIN::LOD::LoD3, nullptr, &mapOffset);
+    else if (playerZoom <= 4.0f)    SDL_RenderCopy(rend, TERRAIN::LOD::LoD2, nullptr, &mapOffset);
+    else                            SDL_RenderCopy(rend, TERRAIN::LOD::LoD1, nullptr, &mapOffset);
 
 
     // |===========================|

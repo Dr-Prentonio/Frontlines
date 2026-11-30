@@ -16,8 +16,8 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
 
         while (true) {
             pos = {
-                TOOLBOX::randomInt(0, mapSize.x - 1),
-                TOOLBOX::randomInt(0, mapSize.y - 1)
+                TOOLBOX::RANDOM::Int(0, mapSize.x - 1),
+                TOOLBOX::RANDOM::Int(0, mapSize.y - 1)
             };
 
             int index {pos.x + pos.y * mapSize.x};
@@ -27,16 +27,16 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
 
         // size of lake
         const int size {
-            static_cast<int>(sizeOfLake * TOOLBOX::randomFloat(randomizedSize.x, randomizedSize.y)),
+            static_cast<int>(sizeOfLake * TOOLBOX::RANDOM::Float(randomizedSize.x, randomizedSize.y)),
         };
 
-        const float shoreline {shorelineWidth * TOOLBOX::randomFloat(shorelineMultiplier.x, shorelineMultiplier.y)};
-        const float shallowWater {shallowWaterWidth * TOOLBOX::randomFloat(shallowWaterMultiplier.x, shallowWaterMultiplier.y)};
+        const float shoreline {shorelineWidth * TOOLBOX::RANDOM::Float(shorelineMultiplier.x, shorelineMultiplier.y)};
+        const float shallowWater {shallowWaterWidth * TOOLBOX::RANDOM::Float(shallowWaterMultiplier.x, shallowWaterMultiplier.y)};
 
         // shoreline color (random)
         TileColor beach {color.shore};
 
-        if (TOOLBOX::randomBool(0.8)) {
+        if (TOOLBOX::RANDOM::Bool(0.8)) {
             beach = color.gravel;
         }
 
@@ -126,8 +126,8 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
 
         while (true) {
             originalPos = {
-                TOOLBOX::randomInt(0, mapSize.x - 1),
-                TOOLBOX::randomInt(0, mapSize.y - 1)
+                TOOLBOX::RANDOM::Int(0, mapSize.x - 1),
+                TOOLBOX::RANDOM::Int(0, mapSize.y - 1)
             };
 
             int index {originalPos.x + originalPos.y * mapSize.x};
@@ -138,21 +138,21 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
         for (int a {}; a < 6; a++) {
 
             glm::ivec2 pos {
-                originalPos.x + TOOLBOX::randomInt(-75, 75),
-                originalPos.y + TOOLBOX::randomInt(-75, 75)
+                originalPos.x + TOOLBOX::RANDOM::Int(-75, 75),
+                originalPos.y + TOOLBOX::RANDOM::Int(-75, 75)
             };
 
             // size
             const int size {
-                static_cast<int>(sizeOfOcean * TOOLBOX::randomFloat(randomizedSize.x, randomizedSize.y)),
+                static_cast<int>(sizeOfOcean * TOOLBOX::RANDOM::Float(randomizedSize.x, randomizedSize.y)),
             };
 
-            const float shoreline {shorelineWidth * TOOLBOX::randomFloat(shorelineMultiplier.x, shorelineMultiplier.y)};
-            const float shallowWater { shallowWaterWidth * TOOLBOX::randomFloat(shallowWaterMultiplier.x, shallowWaterMultiplier.y)};
+            const float shoreline {shorelineWidth * TOOLBOX::RANDOM::Float(shorelineMultiplier.x, shorelineMultiplier.y)};
+            const float shallowWater { shallowWaterWidth * TOOLBOX::RANDOM::Float(shallowWaterMultiplier.x, shallowWaterMultiplier.y)};
 
             const glm::vec2 offset {
-                TOOLBOX::randomFloat(randOffset.x, randOffset.y),
-                TOOLBOX::randomFloat(randOffset.x, randOffset.y)
+                TOOLBOX::RANDOM::Float(randOffset.x, randOffset.y),
+                TOOLBOX::RANDOM::Float(randOffset.x, randOffset.y)
             };
 
             int sizeOffset {90};
@@ -166,6 +166,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
                         static_cast<float>(x * x) * offset.x +
                             static_cast<float>(y * y) * offset.y
                     };
+
                     float sqrt {std::sqrt(squared)};
                     if (sqrt > size) continue;
 
@@ -182,7 +183,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
                     float radius {size + noise * smoothness};
 
                     // deep water
-                    if (sqrt <= radius - shallowWater) {
+                    if (sqrt <= radius - shallowWater - 5) {
                         // safety
                         if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
 
@@ -194,7 +195,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
                     }
 
                     // shalow sea
-                    else if (sqrt <= radius - shoreline) {
+                    else if (sqrt <= radius - shoreline - 5) {
                         if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
@@ -207,7 +208,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
                     }
 
                     // shore
-                    else if (sqrt <= radius) {
+                    else if (sqrt <= radius - 5) {
                         if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};

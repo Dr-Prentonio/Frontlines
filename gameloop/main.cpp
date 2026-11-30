@@ -111,6 +111,7 @@ int main() {
         ADV_TERRAIN::DESERT::createDeserts();
         ADV_TERRAIN::WATER::LAKE::createLake();
         ADV_TERRAIN::WATER::OCEAN::createOceans();
+        ADV_TERRAIN::MOUNTAIN::createMountains();
 
         const uint32_t time = SDL_GetTicks() - timeOld;
         LOG::INFO("\033[1;31m" "milliseconds for terrain init: " + std::to_string(time));
@@ -128,6 +129,8 @@ int main() {
         TERRAIN::FOLIAGE::STONE::generate();
 
         TERRAIN::FOLIAGE::GENERAL::drawIcons();
+
+        TERRAIN::FOLIAGE::GENERAL::fuseMap();
 
         const uint32_t time = SDL_GetTicks() - timeOld;
         LOG::INFO("\033[1;31m" "milliseconds for area init: " + std::to_string(time));
@@ -209,7 +212,9 @@ int main() {
 
         PLAYER::update(SDL::MAIN::deltaTime);
 
+        // Buildings
         FACTORY::update();
+        CITY::update();
         MILITARYCAMP::update();
 
         std::this_thread::sleep_for(std::chrono::milliseconds(8));

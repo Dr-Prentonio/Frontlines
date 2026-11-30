@@ -91,6 +91,7 @@ namespace TERRAIN {
 
             void init();
             void drawIcons();
+            void fuseMap();
         }
 
         namespace FOREST {

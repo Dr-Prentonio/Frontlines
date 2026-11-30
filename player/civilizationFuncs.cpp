@@ -134,6 +134,21 @@ void CITY::mouseClick() {
     spawnNew(mousePos, false);
 }
 
+void CITY::update() {
+    static float timer {0};
+    timer += SDL::MAIN::deltaTime;
+
+    // every second
+    if (timer >= 1) {
+        for (const auto city : citys) {
+            int offset = TOOLBOX::RANDOM::Int(-5, 5);
+
+            PLAYER::citizen.citizen   += (5 + offset) * city.level;
+        }
+        timer = 0;
+    }
+}
+
 // |=====================|
 // |    Military Camp    |
 // |=====================|
@@ -176,9 +191,11 @@ void MILITARYCAMP::update() {
     if (timer >= 1) {
 
         for (const auto camp : camps) {
-            int offset = TOOLBOX::randomInt(-5, 5);
-
             // update player
+            if (PLAYER::resources.clothes <= 0 or PLAYER::citizen.citizen <= 0) continue;
+
+            int offset = TOOLBOX::RANDOM::Int(-5, 5);
+
             PLAYER::resources.clothes -= (5 + offset) * camp.level;
             PLAYER::citizen.citizen   -= (5 + offset) * camp.level;
             PLAYER::military.troops   += (5 + offset) * camp.level;

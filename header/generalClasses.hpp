@@ -52,12 +52,12 @@ namespace SDL {
 namespace PLAYER {
     // Resources and factorys
     struct Resources_Def {
-        uint32_t wood       {100}; // 100
-        uint32_t stone      {100}; // 100
-        uint32_t clothes    {};
-        uint32_t steel      {100}; // 100
-        uint32_t oil        {};
-        uint32_t weapons    {50};
+        int wood       {100}; // 100
+        int stone      {100}; // 100
+        int clothes    {};
+        int steel      {100}; // 100
+        int oil        {};
+        int weapons    {50};
     };
     // factorys take 75 citizen
     struct Factory_Def {

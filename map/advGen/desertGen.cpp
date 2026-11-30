@@ -14,8 +14,8 @@ void ADV_TERRAIN::DESERT::createDeserts() {
 
         while (true) {
             originalPos = {
-                TOOLBOX::randomInt(0, mapSize.x - 1),
-                TOOLBOX::randomInt(0, mapSize.y - 1)
+                TOOLBOX::RANDOM::Int(0, mapSize.x - 1),
+                TOOLBOX::RANDOM::Int(0, mapSize.y - 1)
             };
 
             int index {originalPos.x + originalPos.y * mapSize.x};
@@ -31,13 +31,13 @@ void ADV_TERRAIN::DESERT::createDeserts() {
         for (int a {}; a < 6; a++) {
 
             const glm::ivec2 pos = {
-                originalPos.x + TOOLBOX::randomInt(-75, 75),
-                originalPos.y + TOOLBOX::randomInt(-75, 75)
+                originalPos.x + TOOLBOX::RANDOM::Int(-75, 75),
+                originalPos.y + TOOLBOX::RANDOM::Int(-75, 75)
             };
 
             // size of lake
             const int size {
-                static_cast<int>(sizeOfDesert * TOOLBOX::randomFloat(randomizedSize.x, randomizedSize.y)),
+                static_cast<int>(sizeOfDesert * TOOLBOX::RANDOM::Float(randomizedSize.x, randomizedSize.y)),
             };
 
             // perlin loop

@@ -25,7 +25,7 @@ void PLAYER::MINING::mouseClick() {
     for (const auto stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, stone)) {
 
-            int chance = TOOLBOX::randomInt(0, 5);
+            int chance = TOOLBOX::RANDOM::Int(0, 5);
             int num = 0;
             if (chance >= 5) num = 1;
 

@@ -16,7 +16,7 @@ void SDL::MAIN::input(SDL_Event &e) {
 
     [state]{
         float shift {1};
-        constexpr int baseSpeed {250};
+        constexpr int baseSpeed {300};
 
         // faster movement
         if (state[SDL_SCANCODE_LSHIFT]) {
@@ -29,19 +29,19 @@ void SDL::MAIN::input(SDL_Event &e) {
         // TODO: make wasd related to zoom factor
         // wasd
         if (state[SDL_SCANCODE_W] && !PLAYER::touchesBorderTop) {
-            movement.y += baseSpeed * shift * deltaTime;
+            movement.y += glm::max((baseSpeed * shift * deltaTime) / PLAYER::zoom * 1.2f, 1.0f);
             UI::TOOLTIP::enable = false;
         }
         else if (state[SDL_SCANCODE_S] && !PLAYER::touchesBorderBottom) {
-            movement.y -= baseSpeed * shift * deltaTime;
+            movement.y -= glm::max((baseSpeed * shift * deltaTime) / PLAYER::zoom * 1.2f, 1.0f);
             UI::TOOLTIP::enable = false;
         }
         if (state[SDL_SCANCODE_A] && !PLAYER::touchesBorderLeft) {
-            movement.x += baseSpeed * shift * deltaTime;
+            movement.x += glm::max((baseSpeed * shift * deltaTime) / PLAYER::zoom * 1.2f, 1.0f);
             UI::TOOLTIP::enable = false;
         }
         else if (state[SDL_SCANCODE_D] && !PLAYER::touchesBorderRight) {
-            movement.x -= baseSpeed * shift * deltaTime;
+            movement.x -= glm::max((baseSpeed * shift * deltaTime) / PLAYER::zoom * 1.2f, 1.0f);
             UI::TOOLTIP::enable = false;
         }
 
@@ -75,7 +75,7 @@ void SDL::MAIN::input(SDL_Event &e) {
             e.wheel.y = 0;
 
             // min / max zoom
-            constexpr float maxZoom {15.0f};
+            constexpr float maxZoom {8.0f};
             PLAYER::target = glm::clamp(PLAYER::target, 1.0f, maxZoom);
         }
 

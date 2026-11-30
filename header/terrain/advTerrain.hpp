@@ -72,6 +72,24 @@ namespace ADV_TERRAIN {
             {0, 150, 0, 255},
             {0, 125, 0, 255}
         };
+
+        // low mountain
+        const TileColor lowMountain {
+            {100, 100, 100, 255},
+            {75, 75, 75, 255}
+        };
+
+        // high mountain
+        const TileColor highMountain {
+            {75, 75, 75, 255},
+            {50, 50, 50, 255}
+        };
+
+        // snowy peak
+        const TileColor snow {
+            {220, 220, 220, 255},
+            {195, 195, 195, 255}
+        };
     };
 
     inline Colors color {};
@@ -139,13 +157,13 @@ namespace ADV_TERRAIN {
 
             // general
             constexpr int amountOfOceans {3};               // value for amount of body of water
-            constexpr int sizeOfOcean {75};                 // size of the body of waters (roughly)
+            constexpr int sizeOfOcean {85};                 // size of the body of waters (roughly)
 
             // shape
-            constexpr float perlinScale {0.065f};      // scale of perlin for water bodys
-            constexpr float smoothness {9.5f};              // sets the smoothness of the edges (for perlin)
+            constexpr float perlinScale {0.055f};      // scale of perlin for water bodys
+            constexpr float smoothness {10.5f};              // sets the smoothness of the edges (for perlin)
             constexpr glm::vec2 randOffset {0.2f, 1.8f};  // settings for random ratio
-            constexpr glm::vec2 randomizedSize {0.8f, 1.3f}; // slightly randomized size of body
+            constexpr glm::vec2 randomizedSize {0.8f, 1.5f}; // slightly randomized size of body
 
             // shore
             constexpr int shorelineWidth {6};               // gets subtracted from radius of circle
@@ -177,14 +195,22 @@ namespace ADV_TERRAIN {
     namespace MOUNTAIN {
 
         // general
-        constexpr int amountOfMountains {5};
-        constexpr int sizeOfMountain {60};
+        constexpr int amountOfMountains {2};               // value for amount of body of water
+        constexpr int sizeOfMountains {40};                 // size of the body of waters (roughly)
 
         // shape
-        constexpr float perlinScale {0.08f};      // scale of perlin for water bodys
+        constexpr float perlinScale {0.055f};      // scale of perlin for water bodys
         constexpr float smoothness {10.5f};              // sets the smoothness of the edges (for perlin)
-        constexpr glm::vec2 randOffset {0.3f, 1.8f};  // settings for random ratio
-        constexpr glm::vec2 randomizedSize {1.0f, 1.3f}; // slightly randomized size of body
+        constexpr glm::vec2 randOffset {0.2f, 1.8f};  // settings for random ratio
+        constexpr glm::vec2 randomizedSize {0.8f, 1.5f}; // slightly randomized size of body
+
+        // shore
+        constexpr int shorelineWidth {6};               // gets subtracted from radius of circle
+        constexpr glm::vec2 shorelineMultiplier {1.0f, 1.2f}; // multiplier to the width of the beach
+
+        // shallow water
+        constexpr int shallowWaterWidth {15};           // gets subtracted from radius of circle
+        constexpr glm::vec2 shallowWaterMultiplier {0.8f, 1.2f}; // multiplier to the width of the beach
 
         void createMountains();
     }

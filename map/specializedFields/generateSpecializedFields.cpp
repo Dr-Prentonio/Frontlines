@@ -95,7 +95,8 @@ namespace LOCAL {
 
                     // check terrain type underneath
                     int index {kniga.x + kniga.y * mapSize.x};
-                    if (ADV_TERRAIN::mapTiles[index].type <= ADV_TERRAIN::TerrainType::SEA or
+
+                    if (ADV_TERRAIN::mapTiles[index].type <= ADV_TERRAIN::TerrainType::SHORE or
                         ADV_TERRAIN::mapTiles[index].type >= ADV_TERRAIN::TerrainType::LOW_MOUNTAIN or
                         ADV_TERRAIN::mapTiles[index].type == ADV_TERRAIN::TerrainType::DESERT) continue;
 
@@ -142,7 +143,7 @@ void TERRAIN::FOLIAGE::FOREST::spawnTrees(int treesAmount) {
     for (int i = 0; i < treesAmount; i++) {
 
         if (forestTiles.empty()) return;
-        int randomIndex = TOOLBOX::randomInt(0, forestTiles.size() - 1);
+        int randomIndex = TOOLBOX::RANDOM::Int(0, forestTiles.size() - 1);
 
         // get width, height
         int width {}, height {};
@@ -150,8 +151,8 @@ void TERRAIN::FOLIAGE::FOREST::spawnTrees(int treesAmount) {
 
         // size, hitbox and collision detection
         SDL_Rect temp {
-            forestTiles.at(randomIndex).x + TOOLBOX::randomInt(-1, 1),
-            forestTiles.at(randomIndex).y + TOOLBOX::randomInt(-1, 1),
+            forestTiles.at(randomIndex).x + TOOLBOX::RANDOM::Int(-1, 1),
+            forestTiles.at(randomIndex).y + TOOLBOX::RANDOM::Int(-1, 1),
             width / 4,
             height / 4
         };
@@ -173,7 +174,7 @@ void TERRAIN::FOLIAGE::FOREST::spawnTrees(int treesAmount) {
         SDL_SetRenderTarget(rend, GENERAL::worldTex);
 
         // switch for random tree type
-        if (TOOLBOX::randomBool(0.5)) SDL_RenderCopy(rend, GENERAL::textures.oak, nullptr, &temp);
+        if (TOOLBOX::RANDOM::Bool(0.5)) SDL_RenderCopy(rend, GENERAL::textures.oak, nullptr, &temp);
         else SDL_RenderCopy(rend, GENERAL::textures.spruce, nullptr, &temp);
 
         SDL_SetRenderTarget(rend, nullptr);
@@ -225,8 +226,8 @@ void TERRAIN::FOLIAGE::FOREST::generate() {
     for (int i = {}; i < spawnRate; i++) {
 
         // random position
-        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
-        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
+        int x = static_cast<int>(TOOLBOX::RANDOM::Float(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
+        int y = static_cast<int>(TOOLBOX::RANDOM::Float(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
 
         // draws floor
         LOCAL::drawTiles(20, glm::ivec2(x, y), (SDL_Color){ 0, 125, 0, 155 }, forestTiles);
@@ -248,7 +249,7 @@ void TERRAIN::FOLIAGE::COTTON::spawnCotton(int treesAmount) {
     for (int i = 0; i < treesAmount; i++) {
 
         if (cottonTiles.empty()) return;
-        int randomIndex = TOOLBOX::randomInt(0, cottonTiles.size() - 1);
+        int randomIndex = TOOLBOX::RANDOM::Int(0, cottonTiles.size() - 1);
 
         // get width, height
         int width {}, height {};
@@ -256,8 +257,8 @@ void TERRAIN::FOLIAGE::COTTON::spawnCotton(int treesAmount) {
 
         // size, hitbox and collision detection
         SDL_Rect temp {
-            cottonTiles.at(randomIndex).x + TOOLBOX::randomInt(-1, 1),
-            cottonTiles.at(randomIndex).y + TOOLBOX::randomInt(-1, 1),
+            cottonTiles.at(randomIndex).x + TOOLBOX::RANDOM::Int(-1, 1),
+            cottonTiles.at(randomIndex).y + TOOLBOX::RANDOM::Int(-1, 1),
             width / 4,
             height / 4
         };
@@ -298,8 +299,8 @@ void TERRAIN::FOLIAGE::COTTON::generate() {
     for (int i = 0; i < spawnRate; i++) {
 
         // random position
-        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
-        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
+        int x = static_cast<int>(TOOLBOX::RANDOM::Float(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
+        int y = static_cast<int>(TOOLBOX::RANDOM::Float(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
 
         // draws floor
         LOCAL::drawTiles(14, glm::ivec2(x, y), (SDL_Color){ 220, 220, 220, 155 }, cottonTiles);
@@ -321,7 +322,7 @@ void TERRAIN::FOLIAGE::OIL::spawnOil(int treesAmount) {
     for (int i = 0; i < treesAmount; i++) {
 
         if (oilTiles.empty()) return;
-        int randomIndex = TOOLBOX::randomInt(0, oilTiles.size() - 1);
+        int randomIndex = TOOLBOX::RANDOM::Int(0, oilTiles.size() - 1);
 
         // get width, height
         int width {}, height {};
@@ -329,8 +330,8 @@ void TERRAIN::FOLIAGE::OIL::spawnOil(int treesAmount) {
 
         // size, hitbox and collision detection
         SDL_Rect temp {
-            oilTiles.at(randomIndex).x + TOOLBOX::randomInt(-1, 1),
-            oilTiles.at(randomIndex).y + TOOLBOX::randomInt(-1, 1),
+            oilTiles.at(randomIndex).x + TOOLBOX::RANDOM::Int(-1, 1),
+            oilTiles.at(randomIndex).y + TOOLBOX::RANDOM::Int(-1, 1),
             width / 6,
             height / 6
         };
@@ -368,8 +369,8 @@ void TERRAIN::FOLIAGE::OIL::generate() {
     for (int i = 0; i < spawnRate; i++) {
 
         // random position
-        int x = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
-        int y = static_cast<int>(TOOLBOX::randomFloat(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
+        int x = static_cast<int>(TOOLBOX::RANDOM::Float(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.x)));
+        int y = static_cast<int>(TOOLBOX::RANDOM::Float(0.0f, static_cast<float>(ADV_TERRAIN::mapSize.y)));
 
         // draws floor
         LOCAL::drawTiles(8, glm::ivec2(x, y), (SDL_Color){ 40, 40, 40, 155 }, oilTiles);
@@ -391,7 +392,7 @@ void TERRAIN::FOLIAGE::STONE::spawnStone(int stoneAmount) {
     for (int i = 0; i < stoneAmount; i++) {
 
         if (stoneTiles.empty()) return;
-        int randomIndex = TOOLBOX::randomInt(0, stoneTiles.size() - 1);
+        int randomIndex = TOOLBOX::RANDOM::Int(0, stoneTiles.size() - 1);
 
         // get width, height
         int width {}, height {};
@@ -399,8 +400,8 @@ void TERRAIN::FOLIAGE::STONE::spawnStone(int stoneAmount) {
 
         // size, hitbox and collision detection
         SDL_Rect temp {
-            stoneTiles.at(randomIndex).x + TOOLBOX::randomInt(-1, 1),
-            stoneTiles.at(randomIndex).y + TOOLBOX::randomInt(-1, 1),
+            stoneTiles.at(randomIndex).x + TOOLBOX::RANDOM::Int(-1, 1),
+            stoneTiles.at(randomIndex).y + TOOLBOX::RANDOM::Int(-1, 1),
             width / 6,
             height / 6
         };
@@ -451,8 +452,8 @@ void TERRAIN::FOLIAGE::STONE::generate() {
     for (int i = 0; i < spawnRate; i++) {
 
         glm::ivec2 pos {
-            TOOLBOX::randomInt(0, ADV_TERRAIN::mapSize.x - 1),
-            TOOLBOX::randomInt(0, ADV_TERRAIN::mapSize.y - 1),
+            TOOLBOX::RANDOM::Int(0, ADV_TERRAIN::mapSize.x - 1),
+            TOOLBOX::RANDOM::Int(0, ADV_TERRAIN::mapSize.y - 1),
         };
 
         LOCAL::drawTiles(14, pos, (SDL_Color){255,125,125,125}, stoneTiles);
@@ -469,10 +470,25 @@ void TERRAIN::FOLIAGE::GENERAL::drawIcons() {
     LOG::INFO("Starting loading icons");
 
     // spawn icons
-    COTTON::spawnCotton(TOOLBOX::randomInt(60, 100) * COTTON::spawnRate);
-    FOREST::spawnTrees(TOOLBOX::randomInt(60, 100) * FOREST::spawnRate);
-    OIL::spawnOil(TOOLBOX::randomInt(60, 100) * OIL::spawnRate);
-    STONE::spawnStone(TOOLBOX::randomInt(60, 100) * STONE::spawnRate);
+    COTTON::spawnCotton(TOOLBOX::RANDOM::Int(60, 100) * COTTON::spawnRate);
+    FOREST::spawnTrees(TOOLBOX::RANDOM::Int(60, 100) * FOREST::spawnRate);
+    OIL::spawnOil(TOOLBOX::RANDOM::Int(60, 100) * OIL::spawnRate);
+    STONE::spawnStone(TOOLBOX::RANDOM::Int(60, 100) * STONE::spawnRate);
 
     LOG::INFO("Done");
+}
+
+void TERRAIN::FOLIAGE::GENERAL::fuseMap() {
+    SDL_Renderer* rend {SDL::WINDOW::rend};
+
+    // make drect
+    static SDL_Rect drect {};
+    SDL_QueryTexture(worldTex, nullptr, nullptr, &drect.w, &drect.h);
+
+    // render texture
+    SDL_SetRenderTarget(rend, ADV_TERRAIN::mapTexture);
+    SDL_RenderCopy(rend, worldTex, nullptr, &drect);
+    SDL_SetRenderTarget(rend, nullptr);
+
+    SDL_DestroyTexture(worldTex);
 }
