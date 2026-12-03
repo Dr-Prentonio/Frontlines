@@ -75,6 +75,29 @@ int ADV_TERRAIN::BASE::createTexture() {
     return 0;
 }
 
+// generate a slight noise for a tile color
+ADV_TERRAIN::TileColor ADV_TERRAIN::randTileColor(
+    const TileColor &original,
+    const int8_t min,
+    const int8_t max) {
+
+    // gen noise
+    const int rand = TOOLBOX::RANDOM::Int(min, max);
+
+    TileColor temp {original};
+
+    // apply randomnes
+    temp.fill.r += rand;
+    temp.fill.g += rand;
+    temp.fill.b += rand;
+
+    temp.border.r += rand;
+    temp.border.g += rand;
+    temp.border.b += rand;
+
+    return temp;
+}
+
 // step 1: make base layer
 // step 2: generate bodys of water with shoreline
 // step 3: generate mountains and deserts

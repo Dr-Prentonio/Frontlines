@@ -1,4 +1,9 @@
 #include "../header/generalClasses.hpp"
+#include "../header/generalFuncs.hpp"
+
+#include "../header/terrain/advTerrain.hpp"
+#include "../header/terrain/terrainClasses.hpp"
+
 #include <cstdlib>
 #include <random>
 
@@ -72,6 +77,124 @@ int SDL::WINDOW::init() {
     }
 
     LOG::INIT_SUCCESS("Initialized TTF success");
+
+    return 0;
+}
+
+// terrain init (eg grass)
+void SDL::MAIN::INIT::terrain() {
+    const uint32_t timeOld = SDL_GetTicks();
+
+    ADV_TERRAIN::BASE::createBaseLayer();
+    ADV_TERRAIN::DESERT::createDeserts();
+    ADV_TERRAIN::WATER::LAKE::createLake();
+    ADV_TERRAIN::WATER::OCEAN::createOceans();
+    ADV_TERRAIN::MOUNTAIN::createMountains();
+
+    const uint32_t time = SDL_GetTicks() - timeOld;
+    totalTime += time;
+    LOG::INFO(RED "Milliseconds for terrain init: " + std::to_string(time));
+}
+
+// sub terrain init (eg forests)
+void SDL::MAIN::INIT::subTerrain() {
+    const uint32_t timeOld = SDL_GetTicks();
+
+    TERRAIN::FOLIAGE::GENERAL::init(); // load textures
+
+    TERRAIN::FOLIAGE::FOREST::generate();
+    TERRAIN::FOLIAGE::COTTON::generate();
+    TERRAIN::FOLIAGE::OIL::generate();
+    TERRAIN::FOLIAGE::STONE::generate();
+
+    TERRAIN::FOLIAGE::GENERAL::drawIcons();
+
+    TERRAIN::FOLIAGE::GENERAL::fuseMap();
+
+    const uint32_t time = SDL_GetTicks() - timeOld;
+    totalTime += time;
+    LOG::INFO(RED "Milliseconds for sub terrain init: " + std::to_string(time));
+}
+
+// makes the map lods
+void SDL::MAIN::INIT::lod() {
+    const uint32_t timeOld = SDL_GetTicks();
+
+    // generate lods
+    TOOLBOX::lodMaker(2, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD1);
+    TOOLBOX::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
+    TOOLBOX::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
+
+    // TODO: fix minimap generation, or implement other map system
+    // generate minimap
+    /*        if (TOOLBOX::generateMinimap(
+                ADV_TERRAIN::mapTexture,
+                {128, 128},
+                ADV_TERRAIN::minimapTexture
+                ) != 0) {
+
+                LOG::ERR("err in gen minimap");
+                return -1;
+            }
+    */
+
+    const uint32_t time = SDL_GetTicks() - timeOld;
+    totalTime += time;
+    LOG::INFO(RED "Milliseconds for LoD making: " + std::to_string(time));
+}
+
+// init for building icons
+int SDL::MAIN::INIT::buildings() {
+    const uint32_t timeOld = SDL_GetTicks();
+
+    // factory icons
+    if (FACTORY::init() != 0) {
+        LOG::INIT_ERR("Couldnt initialize factorys");
+        return -1;
+    }
+
+    // city related icons
+    if (CITY::init() != 0) {
+        LOG::INIT_ERR("Couldnt initialize citys");
+        return -1;
+    }
+
+    // military camp related icons
+    if (MILITARYCAMP::init() != 0) {
+        LOG::INIT_ERR("Couldnt initialize military camps");
+        return -1;
+    }
+
+    // loging
+    LOG::INIT_SUCCESS("Initialized Buildings successfully");
+
+    const uint32_t time = SDL_GetTicks() - timeOld;
+    totalTime += time;
+    LOG::INFO(RED "Milliseconds for buildings init: " + std::to_string(time));
+
+    return 0;
+}
+
+int SDL::MAIN::INIT::ui() {
+    const uint32_t timeOld = SDL_GetTicks();
+
+    // tool selection bar
+    if (UI::TOOL::SELECT::init() != 0) {
+        LOG::INIT_ERR("Couldnt init tool select");
+        return -1;
+    }
+
+    // building tool bar
+    if (UI::TOOL::BUILDTOOL::init() != 0) {
+        LOG::INIT_ERR("Couldnt init build tool");
+        return -1;
+    }
+
+    LOG::INIT_SUCCESS("Initialized UI successfully");
+
+    const uint32_t time = SDL_GetTicks() - timeOld;
+    totalTime += time;
+    LOG::INFO(RED "Milliseconds for UI init: " + std::to_string(time));
 
     return 0;
 }

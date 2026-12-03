@@ -221,7 +221,6 @@ void UI::UIManager(SDL_Renderer* rend, SDL_Event &e) {
     // bottomLeftUI(rend);
     TOOL::SELECT::drawBar(e);
 
-
     if (TOOL::SELECT::index == TOOL::SELECT::build) {
         TOOL::BUILDTOOL::draw(e);
     }

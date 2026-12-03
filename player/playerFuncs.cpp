@@ -141,6 +141,7 @@ void PLAYER::update(float deltaTime) {
             int multiplier {1};
             if (!(TOOLBOX::RANDOM::Int(0, 4) >= 4)) multiplier = 4;
 
+            if (military.troops < pendingTiles[i].troopCost / multiplier) continue;
             military.troops -= pendingTiles[i].troopCost / multiplier;
 
             updatedTile.ownerID = 1;

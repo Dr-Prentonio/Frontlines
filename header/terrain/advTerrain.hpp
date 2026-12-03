@@ -51,8 +51,8 @@ namespace ADV_TERRAIN {
 
         // gravel shore
         const TileColor gravel {
-            {155, 152, 146, 255},
-            {130, 127, 121, 255}
+            {145, 142, 136, 255},
+            {120, 117, 111, 255}
         };
 
         // default grass
@@ -117,7 +117,9 @@ namespace ADV_TERRAIN {
 
     inline glm::ivec2 sizeOfMapTexture {};
     inline SDL_Texture* mapTexture {};
+    inline SDL_Texture* minimapTexture {};
 
+    TileColor randTileColor(const TileColor &original, int8_t min, int8_t max);
     void drawTiles(const TileColor& color, int index, int border = 3);
 
     // funcs

@@ -446,6 +446,42 @@ namespace TOOLBOX {
 
             return dis(gen) < normalizedProbability;
         }
+
+    }
+
+    // |========================|
+    // |    Generate Minimap    |
+    // |========================|
+
+    inline int generateMinimap(
+        SDL_Texture*&       refTex,
+        const glm::ivec2    newScale,
+        SDL_Texture*&       newTex
+        ) {
+
+        SDL_Renderer* rend {SDL::WINDOW::rend};
+
+        // create tex
+        newTex = SDL_CreateTexture(
+            rend,
+            SDL_PIXELFORMAT_RGBA8888,
+            SDL_TEXTUREACCESS_TARGET,
+            newScale.x,
+            newScale.y);
+
+        if (newTex == nullptr) {
+            std::string err = SDL_GetError();
+            if (err.empty()) err = "couldnt get sdl error";
+            LOG::INIT_ERR("Couldnt create minimap tex " + err);
+            return -1;
+        }
+
+        // rend
+        SDL_SetRenderTarget(rend, newTex);
+        SDL_RenderCopy(rend, refTex, nullptr, nullptr);
+        SDL_SetRenderTarget(rend, nullptr);
+
+        return 0;
     }
 }
 

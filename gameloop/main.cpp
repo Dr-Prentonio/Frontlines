@@ -104,84 +104,34 @@ int main() {
     // |=================|
 
     // terrain init (new)
-    []{
-        const uint32_t timeOld = SDL_GetTicks();
-
-        ADV_TERRAIN::BASE::createBaseLayer();
-        ADV_TERRAIN::DESERT::createDeserts();
-        ADV_TERRAIN::WATER::LAKE::createLake();
-        ADV_TERRAIN::WATER::OCEAN::createOceans();
-        ADV_TERRAIN::MOUNTAIN::createMountains();
-
-        const uint32_t time = SDL_GetTicks() - timeOld;
-        LOG::INFO("\033[1;31m" "milliseconds for terrain init: " + std::to_string(time));
-    }();
+    SDL::MAIN::INIT::terrain();
 
     // generate random forests etc
-    []{
-        const uint32_t timeOld = SDL_GetTicks();
+    SDL::MAIN::INIT::subTerrain();
 
-        TERRAIN::FOLIAGE::GENERAL::init(); // load textures
+    // generate lods and minimaps
+    SDL::MAIN::INIT::lod();
 
-        TERRAIN::FOLIAGE::FOREST::generate();
-        TERRAIN::FOLIAGE::COTTON::generate();
-        TERRAIN::FOLIAGE::OIL::generate();
-        TERRAIN::FOLIAGE::STONE::generate();
-
-        TERRAIN::FOLIAGE::GENERAL::drawIcons();
-
-        TERRAIN::FOLIAGE::GENERAL::fuseMap();
-
-        const uint32_t time = SDL_GetTicks() - timeOld;
-        LOG::INFO("\033[1;31m" "milliseconds for area init: " + std::to_string(time));
-    }();
-
-    // generate lods
-    []{
-        const uint32_t timeOld = SDL_GetTicks();
-
-        TOOLBOX::lodMaker(2, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD1);
-        TOOLBOX::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
-        TOOLBOX::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
-
-        const uint32_t time = SDL_GetTicks() - timeOld;
-        LOG::INFO("\033[1;31m" "milliseconds for lod making: " + std::to_string(time));
-    }();
-
-    TERRITORY::setupLayer(); // setup the player territory layer
+    // setup the player territory layer
+    TERRITORY::setupLayer();
 
     // |=====================|
     // |    Building Init    |
     // |=====================|
 
-    if (FACTORY::init() != 0) {
-        LOG::INIT_ERR("Couldnt initialize factorys");
-        return -1;
-    }
-
-    if (CITY::init() != 0) {
-        LOG::INIT_ERR("Couldnt initialize citys");
-        return -1;
-    }
-
-    if (MILITARYCAMP::init() != 0) {
-        LOG::INIT_ERR("Couldnt initialize military camps");
-        return -1;
-    }
+    // buildings init
+    if (SDL::MAIN::INIT::buildings() != 0) return -1;
 
     // |===============|
     // |    UI Init    |
     // |===============|
 
-    if (UI::TOOL::SELECT::init() != 0) {
-        LOG::INIT_ERR("Couldnt init tool select");
-        return -1;
-    }
+    // ui inits
+    if (SDL::MAIN::INIT::ui() != 0) return -1;
 
-    if (UI::TOOL::BUILDTOOL::init() != 0) {
-        LOG::INIT_ERR("Couldnt init build tool");
-        return -1;
-    }
+
+    // total time review
+    LOG::INFO("Init Done, total time took: " RED + std::to_string(SDL::MAIN::INIT::totalTime) + "ms");
 
     // |=================|
     // |    Game Loop    |
@@ -208,14 +158,14 @@ int main() {
 
         TERRITORY::updateLayer();
 
-        SDL::MAIN::draw(event);
-
         PLAYER::update(SDL::MAIN::deltaTime);
 
         // Buildings
         FACTORY::update();
         CITY::update();
         MILITARYCAMP::update();
+
+        SDL::MAIN::draw(event);
 
         std::this_thread::sleep_for(std::chrono::milliseconds(8));
     }

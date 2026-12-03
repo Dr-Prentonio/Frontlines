@@ -36,8 +36,11 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
         // shoreline color (random)
         TileColor beach {color.shore};
 
+        bool gravelBeach {false};
+
         if (TOOLBOX::RANDOM::Bool(0.8)) {
             beach = color.gravel;
+            gravelBeach = true;
         }
 
         int sizeOffset {20};
@@ -68,7 +71,7 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
                 float radius {size + noise * smoothness};
 
                 // deep water
-                if (sqrt <= radius - shallowWater) {
+                if (sqrt <= radius - shallowWater - 6) {
                     // safety
                     if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
 
@@ -83,7 +86,7 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
                 }
 
                 // shalow sea
-                if (sqrt <= radius - shoreline) {
+                if (sqrt <= radius - shoreline - 4) {
                     if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
 
                     glm::ivec2 plok {noiseCords};
@@ -98,7 +101,7 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
                 }
 
                 // shore
-                if (sqrt <= radius) {
+                if (sqrt <= radius - 2) {
                     if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
 
                     glm::ivec2 plok {noiseCords};
@@ -108,7 +111,14 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
                         mapTiles[index].type == TerrainType::SEA) continue;
 
                     mapTiles[index].type = TerrainType::SHORE;
-                    drawTiles(beach, index);
+
+                    TileColor temp {beach};
+
+                    if (gravelBeach) {
+                        temp = randTileColor(beach, -15, 15);
+                    }
+
+                    drawTiles(temp, index);
                 }
             }
         }

@@ -45,7 +45,18 @@ namespace SDL {
         // funcs
         void draw(SDL_Event &e);
         void input(SDL_Event &e);
-    };
+
+        namespace INIT {
+            void terrain();
+            void subTerrain();
+            void lod();
+
+            int buildings();
+            int ui();
+
+            inline uint32_t totalTime {};
+        }
+    }
 }
 
 // player
@@ -75,7 +86,7 @@ namespace PLAYER {
     };
     struct Military_Def {
         int troops              {5000};
-        uint32_t militaryCamps  {};
+        __uint32_t militaryCamps  {};
     };
     struct OwnedTiles {
 
