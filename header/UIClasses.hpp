@@ -11,9 +11,25 @@
 #include <SDL2/SDL_image.h>
 
 #include <iostream>
+
+#include "generalClasses.hpp"
 #include "glm/glm.hpp"
 
+// TODO: Cleanup this namespace
 namespace UI {
+
+    namespace RESOURCES {
+
+        namespace GENERAL {
+            constexpr SDL_Color baseColor {55, 55, 55, 220};
+            constexpr SDL_Color borderColor {100, 100, 100, 220};
+            constexpr SDL_Color textColor {220, 220, 220, 220};
+
+            void draw();
+        }
+    }
+
+    // make namespaces
     // structs
     struct Fonts {
         TTF_Font* terminessItalic   {};
@@ -25,20 +41,18 @@ namespace UI {
         glm::ivec2 pos {10, 10};
         glm::ivec2 size {};
     };
-    struct BottomLeftUI {
-        int index {1};
-    };
+
+    // has to go
+//    struct BottomLeftUI {
+//        int index {1};
+//    };
 
     // variables
     inline TopUiBar topUIBar {};
     inline Fonts fonts {};
-    inline BottomLeftUI bottomLeftUi {};
 
     // funcs
-    void topUiBar(SDL_Renderer* rend);
-    void rightUiBar(SDL_Renderer *rend);
     void UIManager(SDL_Renderer* rend, SDL_Event &e);
-    void bottomLeftUI(SDL_Renderer *rend);
 
     // namespaces
     namespace TOOLTIP {

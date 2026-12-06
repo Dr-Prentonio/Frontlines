@@ -50,6 +50,7 @@ add_executable(strategie_game
         dev/uiFuncsforDev.cpp
 #        dev/readOutput.cpp.bak
         dev/developmentModeFuncs.cpp
+        gameloop/userinterface/resourceOverview.cpp
 )
 
 target_link_libraries(strategie_game PRIVATE

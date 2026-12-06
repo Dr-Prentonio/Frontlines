@@ -212,10 +212,7 @@ void TERRITORY::updateLayer() {
         glm::ivec2 tilePos = TOOLBOX::findMousePos();
 
         // check if tile is inside the world
-        if (tilePos.x >= 0 &&
-            tilePos.x < ADV_TERRAIN::mapSize.x &&
-            tilePos.y >= 0 &&
-            tilePos.y < ADV_TERRAIN::mapSize.y) {
+        if (!TOOLBOX::tileOutOfBounds(tilePos)) {
 
             int tileIndex = tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x;
 

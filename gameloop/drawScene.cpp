@@ -68,7 +68,7 @@ void SDL::MAIN::draw(SDL_Event &e) {
     SDL_RenderCopy(rend, TERRITORY::layerTexture,   nullptr, &mapOffset);
 
     // Player Factory Texture
-    for (const auto factory : FACTORY::factorys) {
+    for (const auto factory : BUILDING::FACTORY::factorys) {
         SDL_Rect temp {};
 
         temp = TOOLBOX::screenSpaceMapping(factory.facRect, mapOffset);
@@ -79,22 +79,22 @@ void SDL::MAIN::draw(SDL_Event &e) {
     }
 
     // Player City Texture
-    for (const auto city : CITY::citys) {
+    for (const auto city : BUILDING::CITY::citys) {
         SDL_Rect temp {};
 
         temp = TOOLBOX::screenSpaceMapping(city.cityRect, mapOffset);
-        SDL_RenderCopy(rend, CITY::cityTex, nullptr, &temp);
+        SDL_RenderCopy(rend, BUILDING::CITY::cityTex, nullptr, &temp);
 
         temp = TOOLBOX::screenSpaceMapping(city.levelRect, mapOffset);
         SDL_RenderCopy(rend, city.levelTex, nullptr, &temp);
     }
 
     // Player Military camp Texture
-    for (const auto camp : MILITARYCAMP::camps) {
+    for (const auto camp : BUILDING::MILITARYCAMP::camps) {
         SDL_Rect temp {};
 
         temp = TOOLBOX::screenSpaceMapping(camp.iconRect, mapOffset);
-        SDL_RenderCopy(rend, MILITARYCAMP::campTex, nullptr, &temp);
+        SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &temp);
 
         temp = TOOLBOX::screenSpaceMapping(camp.levelRect, mapOffset);
         SDL_RenderCopy(rend, camp.levelTex, nullptr, &temp);

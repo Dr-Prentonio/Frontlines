@@ -46,6 +46,8 @@ namespace SDL {
         void draw(SDL_Event &e);
         void input(SDL_Event &e);
 
+        // initialization funcs for
+        // diffrent bs
         namespace INIT {
             void terrain();
             void subTerrain();

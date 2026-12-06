@@ -148,19 +148,19 @@ int SDL::MAIN::INIT::buildings() {
     const uint32_t timeOld = SDL_GetTicks();
 
     // factory icons
-    if (FACTORY::init() != 0) {
+    if (BUILDING::FACTORY::init() != 0) {
         LOG::INIT_ERR("Couldnt initialize factorys");
         return -1;
     }
 
     // city related icons
-    if (CITY::init() != 0) {
+    if (BUILDING::CITY::init() != 0) {
         LOG::INIT_ERR("Couldnt initialize citys");
         return -1;
     }
 
     // military camp related icons
-    if (MILITARYCAMP::init() != 0) {
+    if (BUILDING::MILITARYCAMP::init() != 0) {
         LOG::INIT_ERR("Couldnt initialize military camps");
         return -1;
     }

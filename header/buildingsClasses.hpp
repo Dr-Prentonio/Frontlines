@@ -10,100 +10,105 @@
 #include <SDL2/SDL_image.h>
 
 #include "glm/glm.hpp"
+namespace BUILDING {
 
-namespace FACTORY {
-    enum factoryType {
-        clothing = 1,
-        wood,
-        stone,
-        steel,
-        oil,
-        weapon
-    };
-    struct Building {
-        factoryType facType {clothing}; // Type of factory
+    // which building is selected in the build menu
+    inline int uiBuildingIndex {};
 
-        SDL_Texture* facTex {}; // fac tex
-        SDL_Rect facRect {}; // pos and width of fac tex
+    namespace FACTORY {
+        enum factoryType {
+            clothing = 1,
+            wood,
+            stone,
+            steel,
+            oil,
+            weapon
+        };
+        struct Building {
+            factoryType facType {clothing}; // Type of factory
 
-        // only stores the facs hitbox
-        SDL_Rect hitbox {};
+            SDL_Texture* facTex {}; // fac tex
+            SDL_Rect facRect {}; // pos and width of fac tex
 
-        int level {1}; // how many are stacked
+            // only stores the facs hitbox
+            SDL_Rect hitbox {};
 
-        SDL_Texture* levelTex {};
-        SDL_Rect levelRect {};
+            int level {1}; // how many are stacked
 
-        // if the factory is on for example a forest
-        bool onSpecField {};
-    };
-    struct Icons {
-        SDL_Texture* clothingTex    {};
-        SDL_Texture* woodTex        {};
-        SDL_Texture* stoneTex       {};
-        SDL_Texture* steelTex       {};
-        SDL_Texture* oilTex         {};
-        SDL_Texture* weaponTex      {};
-    };
+            SDL_Texture* levelTex {};
+            SDL_Rect levelRect {};
 
-    inline Icons icons {};
-    inline std::vector<Building> factorys {};
+            // if the factory is on for example a forest
+            bool onSpecField {};
+        };
+        struct Icons {
+            SDL_Texture* clothingTex    {};
+            SDL_Texture* woodTex        {};
+            SDL_Texture* stoneTex       {};
+            SDL_Texture* steelTex       {};
+            SDL_Texture* oilTex         {};
+            SDL_Texture* weaponTex      {};
+        };
 
-    int init();
-    void mouseClick();
-    void spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug);
-    void update();
-}
+        inline Icons icons {};
+        inline std::vector<Building> factorys {};
 
-namespace CITY {
-    struct Building {
+        int init();
+        void mouseClick();
+        void spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug);
+        void update();
+    }
 
-        SDL_Rect cityRect   {};
-        SDL_Rect hitbox     {};
+    namespace CITY {
+        struct Building {
 
-        int level {1};
+            SDL_Rect cityRect   {};
+            SDL_Rect hitbox     {};
 
-        SDL_Texture* levelTex {};
-        SDL_Rect levelRect    {};
-    };
+            int level {1};
 
-    // texture of the icon
-    inline SDL_Texture* cityTex {};
+            SDL_Texture* levelTex {};
+            SDL_Rect levelRect    {};
+        };
 
-    // vector
-    inline std::vector<Building> citys {};
+        // texture of the icon
+        inline SDL_Texture* cityTex {};
 
-    // funcs
-    int init();
-    void update();
-    void mouseClick();
-    void spawnNew(glm::ivec2 mousePos, bool debug);
-}
+        // vector
+        inline std::vector<Building> citys {};
 
-namespace MILITARYCAMP {
-    struct Building {
-        // icon and hitbox rect of building
-        SDL_Rect iconRect       {};
-        SDL_Rect hitbox         {};
+        // funcs
+        int init();
+        void update();
+        void mouseClick();
+        void spawnNew(glm::ivec2 mousePos, bool debug);
+    }
 
-        // level
-        int level               {1};
+    namespace MILITARYCAMP {
+        struct Building {
+            // icon and hitbox rect of building
+            SDL_Rect iconRect       {};
+            SDL_Rect hitbox         {};
 
-        // level number
-        SDL_Texture* levelTex   {};
-        SDL_Rect levelRect      {};
-    };
+            // level
+            int level               {1};
 
-    // texture of the icon
-    inline SDL_Texture* campTex {};
-    inline std::vector<Building> camps {};
+            // level number
+            SDL_Texture* levelTex   {};
+            SDL_Rect levelRect      {};
+        };
 
-    // funcs
-    int init();
-    void update();
-    void mouseClick();
-    void spawnNew();
-    void levelUp(auto& curCamp);
+        // texture of the icon
+        inline SDL_Texture* campTex {};
+        inline std::vector<Building> camps {};
+
+        // funcs
+        int init();
+        void update();
+        void mouseClick();
+        void spawnNew();
+        void levelUp(auto& curCamp);
+    }
 }
 
 

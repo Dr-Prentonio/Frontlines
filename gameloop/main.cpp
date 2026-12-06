@@ -28,13 +28,13 @@ void cleanup() {
     SDL_DestroyTexture(TERRAIN::LOD::LoD3);
 
     // free building icons
-    SDL_DestroyTexture(FACTORY::icons.clothingTex);
-    SDL_DestroyTexture(FACTORY::icons.oilTex);
-    SDL_DestroyTexture(FACTORY::icons.steelTex);
-    SDL_DestroyTexture(FACTORY::icons.stoneTex);
-    SDL_DestroyTexture(FACTORY::icons.woodTex);
-    SDL_DestroyTexture(CITY::cityTex);
-    SDL_DestroyTexture(MILITARYCAMP::campTex);
+    SDL_DestroyTexture(BUILDING::FACTORY::icons.clothingTex);
+    SDL_DestroyTexture(BUILDING::FACTORY::icons.oilTex);
+    SDL_DestroyTexture(BUILDING::FACTORY::icons.steelTex);
+    SDL_DestroyTexture(BUILDING::FACTORY::icons.stoneTex);
+    SDL_DestroyTexture(BUILDING::FACTORY::icons.woodTex);
+    SDL_DestroyTexture(BUILDING::CITY::cityTex);
+    SDL_DestroyTexture(BUILDING::MILITARYCAMP::campTex);
 
     // free terrain icons
     SDL_DestroyTexture(TERRAIN::FOLIAGE::GENERAL::textures.cotton);
@@ -161,9 +161,9 @@ int main() {
         PLAYER::update(SDL::MAIN::deltaTime);
 
         // Buildings
-        FACTORY::update();
-        CITY::update();
-        MILITARYCAMP::update();
+        BUILDING::FACTORY::update();
+        BUILDING::CITY::update();
+        BUILDING::MILITARYCAMP::update();
 
         SDL::MAIN::draw(event);
 

@@ -8,14 +8,18 @@
 #include "../header/debugLogging.hpp"
 #include "../header/UIClasses.hpp"
 
-int CITY::init() {
+// |==================|
+// |    Small City    |
+// |==================|
+
+int BUILDING::CITY::init() {
     if (TOOLBOX::loadTexture(cityTex, "assets/Icon/city.png") != 0) return -1;
 
     LOG::INIT_SUCCESS("Loaded city icon");
     return 0;
 }
 
-void CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
+void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
     Building building {};
 
     // texture size
@@ -82,7 +86,7 @@ void CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
     citys.push_back(building);
 }
 
-void CITY::mouseClick() {
+void BUILDING::CITY::mouseClick() {
     glm::ivec2 mousePos = TOOLBOX::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
@@ -134,7 +138,7 @@ void CITY::mouseClick() {
     spawnNew(mousePos, false);
 }
 
-void CITY::update() {
+void BUILDING::CITY::update() {
     static float timer {0};
     timer += SDL::MAIN::deltaTime;
 
@@ -153,14 +157,14 @@ void CITY::update() {
 // |    Military Camp    |
 // |=====================|
 
-int MILITARYCAMP::init() {
+int BUILDING::MILITARYCAMP::init() {
     if (TOOLBOX::loadTexture(campTex, "assets/Icon/Military.png") != 0) return -1;
 
     LOG::INIT_SUCCESS("Loaded military camp icon");
     return 0;
 }
 
-void MILITARYCAMP::levelUp(auto& curCamp) {
+void BUILDING::MILITARYCAMP::levelUp(auto& curCamp) {
     // get the resources the player cur has
     auto& playerRes {PLAYER::resources};
     if (playerRes.stone < 100 or
@@ -183,7 +187,7 @@ void MILITARYCAMP::levelUp(auto& curCamp) {
 }
 
 // called 60 times a second
-void MILITARYCAMP::update() {
+void BUILDING::MILITARYCAMP::update() {
     static float timer {0};
     timer += SDL::MAIN::deltaTime;
 
@@ -205,7 +209,7 @@ void MILITARYCAMP::update() {
     }
 }
 
-void MILITARYCAMP::spawnNew() {
+void BUILDING::MILITARYCAMP::spawnNew() {
     glm::ivec2 mousePos = TOOLBOX::findMousePos();
     Building building {};
 
@@ -274,7 +278,7 @@ void MILITARYCAMP::spawnNew() {
     camps.push_back(building);
 }
 
-void MILITARYCAMP::mouseClick() {
+void BUILDING::MILITARYCAMP::mouseClick() {
     // mouse pos and mouse pos based on grid size
     glm::ivec2 mousePos = TOOLBOX::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};

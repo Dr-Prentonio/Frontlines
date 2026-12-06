@@ -188,7 +188,7 @@ void UI::TOOLTIP::manager() {
     }();
 
     // factorys
-    for (const auto factory : FACTORY::factorys) {
+    for (const auto factory : BUILDING::FACTORY::factorys) {
         // if click is inside an already existing building
         if (TOOLBOX::checkMouseCollision(mouseGridPos, factory.hitbox)) {
 
@@ -215,7 +215,7 @@ void UI::TOOLTIP::manager() {
     }
 
     // citys
-    for (const auto factory : CITY::citys) {
+    for (const auto factory : BUILDING::CITY::citys) {
         // if click is inside an already existing building
         if (TOOLBOX::checkMouseCollision(mouseGridPos, factory.hitbox)) {
             glm::ivec2 pos {};
@@ -230,7 +230,7 @@ void UI::TOOLTIP::manager() {
     }
 
     // military camps
-    for (const auto camp : MILITARYCAMP::camps) {
+    for (const auto camp : BUILDING::MILITARYCAMP::camps) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, camp.hitbox)) {
             glm::ivec2 pos {};
             SDL_GetMouseState(&pos.x, &pos.y);

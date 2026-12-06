@@ -4,7 +4,7 @@
 #include "../header/debugLogging.hpp"
 #include "../header/UIClasses.hpp"
 
-int FACTORY::init() {
+int BUILDING::FACTORY::init() {
     // Fabric Init
     TOOLBOX::loadTexture(icons.clothingTex, "assets/Icon/Fabric.png");
 
@@ -27,7 +27,7 @@ int FACTORY::init() {
     return 0;
 }
 
-void FACTORY::update() {
+void BUILDING::FACTORY::update() {
     // every sec update
     static float timer {};
     timer += SDL::MAIN::deltaTime;
@@ -146,7 +146,7 @@ bool checkForResources(int type) {
     return true;
 }
 
-void FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug) {
+void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug) {
     // make new building
     Building building {};
 
@@ -286,7 +286,7 @@ void FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug) {
     factorys.push_back(building);
 }
 
-void FACTORY::mouseClick() {
+void BUILDING::FACTORY::mouseClick() {
     glm::ivec2 mousePos     = TOOLBOX::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
@@ -344,5 +344,5 @@ void FACTORY::mouseClick() {
     if (TERRITORY::layer[index].ownerID != 1) return;
 
     // if there isnt a factory then spawn a new one
-    spawnNewFac(mousePos, static_cast<factoryType>(UI::bottomLeftUi.index), false);
+    spawnNewFac(mousePos, static_cast<factoryType>(uiBuildingIndex), false);
 }

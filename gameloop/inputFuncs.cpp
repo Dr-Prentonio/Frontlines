@@ -147,9 +147,9 @@ void SDL::MAIN::input(SDL_Event &e) {
                 Uint32 time = SDL_GetTicks();
                 if (time - diff >= cooldown) {
 
-                    if (UI::bottomLeftUi.index == 8)        MILITARYCAMP::mouseClick();
-                    else if (UI::bottomLeftUi.index == 7)   CITY::mouseClick();
-                    else                                    FACTORY::mouseClick();
+                    if (BUILDING::uiBuildingIndex == 8)         BUILDING::MILITARYCAMP::mouseClick();
+                    else if (BUILDING::uiBuildingIndex == 7)    BUILDING::CITY::mouseClick();
+                    else                                        BUILDING::FACTORY::mouseClick();
 
                     diff = time;
                 }

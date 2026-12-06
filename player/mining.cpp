@@ -12,8 +12,19 @@ void PLAYER::MINING::mouseClick() {
 
     bool finalBreak {};
 
+    // is this tile owned by a player -> true
+    auto isOwnedByPlayer = [](const SDL_Rect& tile, const int playerID) {
+        int index {
+            (tile.x / ADV_TERRAIN::tileSize) + (tile.y / ADV_TERRAIN::tileSize) * ADV_TERRAIN::mapSize.x
+        };
+
+        if (TERRITORY::layer.at(index).ownerID == playerID) return true;
+        return false;
+    };
+
+    // forests
     for (const auto forest : TERRAIN::FOLIAGE::FOREST::forestTiles) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, forest)) {
+        if (TOOLBOX::checkMouseCollision(mouseGridPos, forest) and isOwnedByPlayer(forest, 1)) {
             TOOLBOX::updatePlayerRes(1, 0, 0, 0, 0, 0);
             finalBreak = true;
             break;
@@ -22,8 +33,9 @@ void PLAYER::MINING::mouseClick() {
 
     if (finalBreak) return;
 
+    // stone (stone & steal)
     for (const auto stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, stone)) {
+        if (TOOLBOX::checkMouseCollision(mouseGridPos, stone) and isOwnedByPlayer(stone, 1)) {
 
             int chance = TOOLBOX::RANDOM::Int(0, 5);
             int num = 0;

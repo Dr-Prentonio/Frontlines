@@ -269,7 +269,7 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
     static Uint32 militaryTime {};
     mouseAction(militaryIcon, militaryBool, militaryTime, e);
 
-    SDL_RenderCopy(rend, MILITARYCAMP::campTex, nullptr, &militaryIcon);
+    SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &militaryIcon);
 
     // selection part
     if (SUBPANEL::enableFactory) {
@@ -285,7 +285,7 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
     if (militaryBool) {
         cityBool = false;
         facBool = false;
-        bottomLeftUi.index = 8;
+        BUILDING::uiBuildingIndex = 8;
     }
 }
 
@@ -318,8 +318,8 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     };
     bool clothBool {};
     mouseAction(clothIcon, clothBool, time, e);
-    if (clothBool) bottomLeftUi.index = 1;
-    SDL_RenderCopy(rend, FACTORY::icons.clothingTex, nullptr, &clothIcon);
+    if (clothBool) BUILDING::uiBuildingIndex = 1;
+    SDL_RenderCopy(rend, BUILDING::FACTORY::icons.clothingTex, nullptr, &clothIcon);
 
     // wood icon
     static SDL_Rect woodIcon {
@@ -330,8 +330,8 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     };
     bool woodBool {};
     mouseAction(woodIcon, woodBool, time, e);
-    if (woodBool) bottomLeftUi.index = 2;
-    SDL_RenderCopy(rend, FACTORY::icons.woodTex, nullptr, &woodIcon);
+    if (woodBool) BUILDING::uiBuildingIndex = 2;
+    SDL_RenderCopy(rend, BUILDING::FACTORY::icons.woodTex, nullptr, &woodIcon);
 
     // stone icon
     static SDL_Rect stoneIcon {
@@ -342,8 +342,8 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     };
     bool stoneBool {};
     mouseAction(stoneIcon, stoneBool, time, e);
-    if (stoneBool) bottomLeftUi.index = 3;
-    SDL_RenderCopy(rend, FACTORY::icons.stoneTex, nullptr, &stoneIcon);
+    if (stoneBool) BUILDING::uiBuildingIndex = 3;
+    SDL_RenderCopy(rend, BUILDING::FACTORY::icons.stoneTex, nullptr, &stoneIcon);
 
     // steal icon
     static SDL_Rect steelIcon {
@@ -354,8 +354,8 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     };
     bool steelBool {};
     mouseAction(steelIcon, steelBool, time, e);
-    if (steelBool) bottomLeftUi.index = 4;
-    SDL_RenderCopy(rend, FACTORY::icons.steelTex, nullptr, &steelIcon);
+    if (steelBool) BUILDING::uiBuildingIndex = 4;
+    SDL_RenderCopy(rend, BUILDING::FACTORY::icons.steelTex, nullptr, &steelIcon);
 
     // oil icon
     static SDL_Rect oilIcon {
@@ -366,8 +366,8 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     };
     bool oilBool {};
     mouseAction(oilIcon, oilBool, time, e);
-    if (oilBool) bottomLeftUi.index = 5;
-    SDL_RenderCopy(rend, FACTORY::icons.oilTex, nullptr, &oilIcon);
+    if (oilBool) BUILDING::uiBuildingIndex = 5;
+    SDL_RenderCopy(rend, BUILDING::FACTORY::icons.oilTex, nullptr, &oilIcon);
 
     // weapon icon
     static SDL_Rect weaponIcon {
@@ -378,8 +378,8 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     };
     bool weaponBool {};
     mouseAction(weaponIcon, weaponBool, time, e);
-    if (weaponBool) bottomLeftUi.index = 6;
-    SDL_RenderCopy(rend, FACTORY::icons.weaponTex, nullptr, &weaponIcon);
+    if (weaponBool) BUILDING::uiBuildingIndex = 6;
+    SDL_RenderCopy(rend, BUILDING::FACTORY::icons.weaponTex, nullptr, &weaponIcon);
 }
 
 // city build tool selection menu
@@ -412,6 +412,6 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawCitySub(SDL_Event &e) {
     };
     bool cityBool {};
     mouseAction(cityIcon, cityBool, time, e);
-    if (cityBool) bottomLeftUi.index = 7;
-    SDL_RenderCopy(rend, CITY::cityTex, nullptr, &cityIcon);
+    if (cityBool) BUILDING::uiBuildingIndex = 7;
+    SDL_RenderCopy(rend, BUILDING::CITY::cityTex, nullptr, &cityIcon);
 }
