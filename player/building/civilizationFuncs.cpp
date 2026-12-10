@@ -2,11 +2,11 @@
 // Created by tobias on 18.10.26.
 //
 
-#include "../header/buildingsClasses.hpp"
-#include "../header/generalClasses.hpp"
-#include "../header/generalFuncs.hpp"
-#include "../header/debugLogging.hpp"
-#include "../header/UIClasses.hpp"
+#include "../../header/buildingsClasses.hpp"
+#include "../../header/generalClasses.hpp"
+#include "../../header/generalFuncs.hpp"
+#include "../../header/debugLogging.hpp"
+#include "../../header/UIClasses.hpp"
 
 // |==================|
 // |    Small City    |

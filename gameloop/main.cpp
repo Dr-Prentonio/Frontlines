@@ -59,9 +59,28 @@ int devmodeManager() {
         LOG::INIT_ERR("Devmode couldnt be initialized");
         return -1;
     }
+
     LOG::INIT_SUCCESS("Devmode initialized and starting");
 
     DEVMODE::loop();
+
+    if (DEVMODE::UI::checkBoxes.at(0).checked) {
+        auto& res = PLAYER::resources;
+
+        // amount of everything
+        constexpr int amount = 1'000'000;
+
+        // res
+        res.clothes = amount;
+        res.oil     = amount;
+        res.steel   = amount;
+        res.stone   = amount;
+        res.wood    = amount;
+        res.weapons = amount;
+
+        PLAYER::citizen.citizen = amount;
+        PLAYER::military.troops = amount;
+    }
 
     LOG::INFO("Devmode stoped, starting Game");
 
@@ -114,6 +133,9 @@ int main() {
 
     // setup the player territory layer
     TERRITORY::setupLayer();
+
+    TOOLBOX::lodMaker(100, ADV_TERRAIN::mapTexture, UI::MINIMAP::minimap);
+    SDL_QueryTexture(UI::MINIMAP::minimap, nullptr, nullptr, &UI::MINIMAP::texSize.x, &UI::MINIMAP::texSize.y);
 
     // |=====================|
     // |    Building Init    |

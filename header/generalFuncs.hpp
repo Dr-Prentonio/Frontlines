@@ -341,7 +341,7 @@ namespace TOOLBOX {
             return;
         }
 
-        LOG::INFO("LOD Created");
+        LOG::INIT_SUCCESS("LoD Created");
 
         SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
 
@@ -482,6 +482,25 @@ namespace TOOLBOX {
         SDL_SetRenderTarget(rend, nullptr);
 
         return 0;
+    }
+
+    // |==============================|
+    // |    Draw Border of an Rect    |
+    // |==============================|
+
+    inline void drawBorder(const SDL_Rect& rect, const int borderWidth) {
+        SDL_Renderer* rend {SDL::WINDOW::rend};
+
+        for (int i {0}; i < borderWidth; i++) {
+            SDL_Rect borderRect {
+                rect.x + i,
+                rect.y + i,
+                rect.w - i * 2,
+                rect.h - i * 2
+            };
+
+            SDL_RenderDrawRect(rend, &borderRect);
+        }
     }
 }
 

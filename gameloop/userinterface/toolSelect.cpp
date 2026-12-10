@@ -7,15 +7,16 @@
 #include "../../header/generalClasses.hpp"
 #include "../../header/generalFuncs.hpp"
 
-void UI::TOOL::mouseAction(SDL_Rect& collisionRect, bool& clickState, Uint32& timer, SDL_Event& e) {
+// TODO: improve func (eg color managment)
+void UI::TOOL::mouseAction(const SDL_Rect& collisionRect, bool& clickState, Uint32& timer, SDL_Event& e) {
     SDL_Renderer *rend {SDL::WINDOW::rend};
 
     // get colors
-    static const SDL_Color hover     {BUILDTOOL::hover};
-    static const SDL_Color clicked   {BUILDTOOL::clicked};
-    static const SDL_Color base      {BUILDTOOL::bgBorder};
+    constexpr SDL_Color hover     {defColors.mouseHover};
+    constexpr SDL_Color clicked   {defColors.mouseClick};
+    constexpr SDL_Color base      {defColors.borderColor};
 
-    glm::ivec2 mousePos;
+    static glm::ivec2 mousePos;
     SDL_GetMouseState(&mousePos.x, &mousePos.y);
 
     // cooldown bs
@@ -58,128 +59,110 @@ int UI::TOOL::SELECT::init() {
     return 0;
 }
 
-// func for rendering the entire menu bar
+// func for rendering the tool select menu bar
 void UI::TOOL::SELECT::drawBar(SDL_Event &e) {
     SDL_Renderer* rend {SDL::WINDOW::rend};
 
     // colors are here defined
-    constexpr SDL_Color bgColor  = {55, 55, 55, 220};
-    constexpr SDL_Color bgBorder = {100, 100, 100, 220};
-    constexpr SDL_Color hover    = {255, 120, 120, 220};
-    constexpr SDL_Color clicked  = {120, 120, 255, 220};
+    constexpr SDL_Color bgColor  {defColors.baseColor};
+    constexpr SDL_Color bgBorder {defColors.borderColor};
+    constexpr SDL_Color hover    {defColors.mouseHover};
+    constexpr SDL_Color clicked  {defColors.mouseClick};
+
+    static SDL_Rect lastIconRect {};
 
     // background rect
     bgRect = {
         10,
         SDL::WINDOW::scale.y / 2 - 125,
         75,
-        250
+        lastIconRect.y - bgRect.y + lastIconRect.h + 5
     };
-
-    // intialize hitbox
-    static bool runOnce {true};
-    if (runOnce) {
-        TOOLBOX::UIHitbox.push_back(bgRect);
-        runOnce = false;
-    }
 
     // Draws background rect with a border
     SDL_SetRenderDrawColor(rend, bgColor.r, bgColor.g, bgColor.b, bgColor.a);
     SDL_RenderFillRect(rend, &bgRect);
-    SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
-    SDL_RenderDrawRect(rend, &bgRect);
 
-    // 1st icon (hammer)
-    SDL_Rect icon1 {
+    // Border
+    SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
+
+    TOOLBOX::drawBorder(bgRect, 3);
+
+    // check for mouse
+    glm::ivec2 mousePos {};
+    SDL_GetMouseState(&mousePos.x, &mousePos.y);
+
+
+
+    // also changes index
+    auto mouseState = [e, rend, mousePos](const SDL_Rect& rect, const ToolIndex newIndex) {
+        if (TOOLBOX::checkMouseCollision(mousePos, rect)) {
+
+            // if the mouse hovers over the button
+            SDL_SetRenderDrawColor(rend, hover.r, hover.g, hover.b, hover.a);
+
+            if (e.type == SDL_MOUSEBUTTONDOWN) {
+                if (e.button.button == SDL_BUTTON_LEFT) {
+                    SDL_SetRenderDrawColor(rend, clicked.r, clicked.g, clicked.b, clicked.a);
+
+                    index = newIndex;
+                }
+            }
+
+            SDL_RenderFillRect(rend, &rect);
+
+            // change back to normal fill color
+            SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
+        }
+    };
+
+
+
+    // build icon
+    static const SDL_Rect buildIconRect {
         bgRect.x + 5,
         bgRect.y + 5,
         bgRect.w - 10,
         bgRect.w - 10
     };
 
-    // check for mouse
-    glm::ivec2 mousePos {};
-    SDL_GetMouseState(&mousePos.x, &mousePos.y);
+    mouseState(buildIconRect, ToolIndex::build);
 
-    if (TOOLBOX::checkMouseCollision(mousePos, icon1)) {
-        // if the mouse hovers over the button
-        SDL_SetRenderDrawColor(rend, hover.r, hover.g, hover.b, hover.a);
+    SDL_RenderCopy(rend, textures.build, nullptr, &buildIconRect);
+    SDL_RenderDrawRect(rend, &buildIconRect);
 
-        if (e.type == SDL_MOUSEBUTTONDOWN) {
-            if (e.button.button == SDL_BUTTON_LEFT) {
-                SDL_SetRenderDrawColor(rend, clicked.r, clicked.g, clicked.b, clicked.a);
 
-                index = build;
-            }
-        }
 
-        SDL_RenderFillRect(rend, &icon1);
-
-        // change back to normal fill color
-        SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
-    }
-
-    SDL_RenderCopy(rend, textures.build, nullptr, &icon1);
-    SDL_RenderDrawRect(rend, &icon1);
-
-    // 2nd icon (swords)
-    SDL_Rect icon2 {
+    // sword icon
+    static const SDL_Rect swordIconRect {
         bgRect.x + 5,
-        icon1.y + icon1.h + 5,
+        buildIconRect.y + buildIconRect.h + 5,
         bgRect.w - 10,
         bgRect.w - 10
     };
 
-    // check
-    if (TOOLBOX::checkMouseCollision(mousePos, icon2)) {
-        // if the mouse hovers over the button
-        SDL_SetRenderDrawColor(rend, hover.r, hover.g, hover.b, hover.a);
+    mouseState(swordIconRect, ToolIndex::war);
 
-        if (e.type == SDL_MOUSEBUTTONDOWN) {
-            if (e.button.button == SDL_BUTTON_LEFT) {
-                SDL_SetRenderDrawColor(rend, clicked.r, clicked.g, clicked.b, clicked.a);
+    SDL_RenderCopy(rend, textures.war, nullptr, &swordIconRect);
+    SDL_RenderDrawRect(rend, &swordIconRect);
 
-                index = war;
-            }
-        }
 
-        SDL_RenderFillRect(rend, &icon2);
 
-        // change back to normal fill color
-        SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
-    }
-
-    SDL_RenderCopy(rend, textures.war, nullptr, &icon2);
-    SDL_RenderDrawRect(rend, &icon2);
-
-    // 3rd icon mining
-    SDL_Rect miningRect {
+    // mining icon
+    static const SDL_Rect miningIconRect {
         bgRect.x + 5,
-        icon2.y + icon2.h + 5,
+        swordIconRect.y + swordIconRect.h + 5,
         bgRect.w - 10,
         bgRect.w - 10
     };
 
-    if (TOOLBOX::checkMouseCollision(mousePos, miningRect)) {
-        // if the mouse hovers over the button
-        SDL_SetRenderDrawColor(rend, hover.r, hover.g, hover.b, hover.a);
+    lastIconRect.y = miningIconRect.y;
+    lastIconRect.h = miningIconRect.h;
 
-        if (e.type == SDL_MOUSEBUTTONDOWN) {
-            if (e.button.button == SDL_BUTTON_LEFT) {
-                SDL_SetRenderDrawColor(rend, clicked.r, clicked.g, clicked.b, clicked.a);
+    mouseState(miningIconRect, ToolIndex::mine);
 
-                index = mine;
-            }
-        }
-
-        SDL_RenderFillRect(rend, &miningRect);
-
-        // change back to normal fill color
-        SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
-    }
-
-    SDL_RenderCopy(rend, textures.mine, nullptr, &miningRect);
-    SDL_RenderDrawRect(rend, &miningRect);
+    SDL_RenderCopy(rend, textures.mine, nullptr, &miningIconRect);
+    SDL_RenderDrawRect(rend, &miningIconRect);
 }
 
 // |==================|
@@ -194,82 +177,123 @@ int UI::TOOL::BUILDTOOL::init() {
     return 0;
 }
 
+// func for selection
 void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
     SDL_Renderer* rend {SDL::WINDOW::rend};
 
-    baseRect = {
-        10,
-        SDL::WINDOW::scale.y - 10 - 80,
-        400,
-        80
-    };
+    // color definition
+    constexpr SDL_Color bgColor  {defColors.baseColor};
+    constexpr SDL_Color bgBorder {defColors.borderColor};
 
-    // initialize collision once
-    static bool runOnce {true};
-    if (runOnce) {
-        TOOLBOX::UIHitbox.push_back(baseRect);
-        runOnce = false;
-    }
+    // offset of icons to everything
+    constexpr int offset {5};
+
+    // used fo base rect calc
+    static SDL_Rect lastRect {};
+
+    // base
+    baseRect = {
+        .x = 10,
+        .y = SDL::WINDOW::scale.y - 10 - 80,
+        .w = lastRect.x - baseRect.x + lastRect.w + offset * 2,
+        .h = 80
+    };
 
     SDL_SetRenderDrawColor(rend, bgColor.r, bgColor.g, bgColor.b, bgColor.a);
     SDL_RenderFillRect(rend, &baseRect);
+
+    // draw border
     SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
-    SDL_RenderDrawRect(rend, &baseRect);
+
+    TOOLBOX::drawBorder(baseRect, 3);
 
     // |=============|
     // |    Icons    |
     // |=============|
 
-    // handels things like hovering and clicking on icons
+    // actually your are meant to use since
+    // C++20 these designated initializer
+    // and i have to admit theyre kinda clean
+    // but its so much more type work and
+    // if you rename one variable, god have mercy
 
-    SDL_Rect factoryIcon {
-        baseRect.x + 5,
-        baseRect.y + 5,
-        baseRect.h - 10,
-        baseRect.h - 10
+    const SDL_Rect facBorderRect {
+        .x = baseRect.x + offset * 2,
+        .y = baseRect.y + offset,
+        .w = baseRect.h - offset * 2,
+        .h = baseRect.h - offset * 2
+    };
+
+    const SDL_Rect facIconRect {
+        .x = facBorderRect.x + offset,
+        .y = facBorderRect.y + offset,
+        .w = facBorderRect.w - offset * 2,
+        .h = facBorderRect.h - offset * 2
     };
 
     // Render frame
-    SDL_RenderDrawRect(rend, &factoryIcon);
+    TOOLBOX::drawBorder(facBorderRect, 2);
 
     static bool facBool {};
     static Uint32 facTime {};
-    mouseAction(factoryIcon, facBool, facTime, e);
+    mouseAction(facBorderRect, facBool, facTime, e);
     SUBPANEL::enableFactory = facBool;
 
     // render icon
-    SDL_RenderCopy(rend, textures.factory, nullptr, &factoryIcon);
+    SDL_RenderCopy(rend, textures.factory, nullptr, &facIconRect);
 
-    SDL_Rect cityIcon {
-        baseRect.x + factoryIcon.w + 10,
-        baseRect.y + 5,
-        baseRect.h - 10,
-        baseRect.h - 10
+
+
+    const SDL_Rect cityBorderRect {
+        .x = facIconRect.x + facIconRect.w + offset * 2,
+        .y = baseRect.y + offset,
+        .w = baseRect.h - offset * 2,
+        .h = baseRect.h - offset * 2
     };
 
-    SDL_RenderDrawRect(rend, &cityIcon);
+    const SDL_Rect cityIconRect {
+        .x = cityBorderRect.x + offset,
+        .y = cityBorderRect.y + offset,
+        .w = cityBorderRect.w - offset * 2,
+        .h = cityBorderRect.h - offset * 2
+    };
+
+    TOOLBOX::drawBorder(cityBorderRect, 2);
 
     static bool cityBool {};
     static Uint32 cityTime {};
-    mouseAction(cityIcon, cityBool, cityTime, e);
+    mouseAction(cityBorderRect, cityBool, cityTime, e);
     SUBPANEL::enableCity = cityBool;
 
-    SDL_RenderCopy(rend, textures.city, nullptr, &cityIcon);
+    SDL_RenderCopy(rend, textures.city, nullptr, &cityIconRect);
 
-    SDL_Rect militaryIcon {
-        cityIcon.x + cityIcon.w + 5,
-        baseRect.y + 5,
-        baseRect.h - 10,
-        baseRect.h - 10
+
+    
+    const SDL_Rect militaryBorderRect {
+        .x = cityIconRect.x + cityIconRect.w + offset * 2,
+        .y = baseRect.y + offset,
+        .w = baseRect.h - offset * 2,
+        .h = baseRect.h - offset * 2
     };
 
-    SDL_RenderDrawRect(rend, &militaryIcon);
+    const SDL_Rect militaryIconRect {
+        .x = militaryBorderRect.x + offset,
+        .y = militaryBorderRect.y + offset,
+        .w = militaryBorderRect.w - offset * 2,
+        .h = militaryBorderRect.h - offset * 2
+    };
+
+    lastRect = militaryBorderRect;
+
+    TOOLBOX::drawBorder(militaryBorderRect, 2);
 
     static bool militaryBool {};
     static Uint32 militaryTime {};
-    mouseAction(militaryIcon, militaryBool, militaryTime, e);
+    mouseAction(militaryBorderRect, militaryBool, militaryTime, e);
 
-    SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &militaryIcon);
+    SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &militaryIconRect);
+
+
 
     // selection part
     if (SUBPANEL::enableFactory) {
@@ -292,6 +316,9 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
 // factory build tool selection menu
 void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
     SDL_Renderer* rend {SDL::WINDOW::rend};
+
+    constexpr SDL_Color bgColor  = defColors.baseColor;
+    constexpr SDL_Color bgBorder = defColors.borderColor;
 
     static const SDL_Rect baseRect {
         BUILDTOOL::baseRect.x + BUILDTOOL::baseRect.w + 50,
@@ -316,6 +343,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool clothBool {};
     mouseAction(clothIcon, clothBool, time, e);
     if (clothBool) BUILDING::uiBuildingIndex = 1;
@@ -328,6 +356,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool woodBool {};
     mouseAction(woodIcon, woodBool, time, e);
     if (woodBool) BUILDING::uiBuildingIndex = 2;
@@ -340,6 +369,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool stoneBool {};
     mouseAction(stoneIcon, stoneBool, time, e);
     if (stoneBool) BUILDING::uiBuildingIndex = 3;
@@ -352,6 +382,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool steelBool {};
     mouseAction(steelIcon, steelBool, time, e);
     if (steelBool) BUILDING::uiBuildingIndex = 4;
@@ -364,6 +395,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool oilBool {};
     mouseAction(oilIcon, oilBool, time, e);
     if (oilBool) BUILDING::uiBuildingIndex = 5;
@@ -376,6 +408,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawFactorySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool weaponBool {};
     mouseAction(weaponIcon, weaponBool, time, e);
     if (weaponBool) BUILDING::uiBuildingIndex = 6;
@@ -393,13 +426,15 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawCitySub(SDL_Event &e) {
         BUILDTOOL::baseRect.h
     };
 
+    constexpr SDL_Color bgColor  = defColors.baseColor;
+    constexpr SDL_Color bgBorder = defColors.borderColor;
+
     SDL_SetRenderDrawColor(rend, bgColor.r, bgColor.g, bgColor.b, bgColor.a);
     SDL_RenderFillRect(rend, &baseRect);
     SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
     SDL_RenderDrawRect(rend, &baseRect);
 
     // ICONS
-    // have to make a lambda here that makes it easier to draw many icons
 
     static Uint32 time {};
 
@@ -410,6 +445,7 @@ void UI::TOOL::BUILDTOOL::SUBPANEL::drawCitySub(SDL_Event &e) {
         baseRect.h - 10,
         baseRect.h - 10
     };
+
     bool cityBool {};
     mouseAction(cityIcon, cityBool, time, e);
     if (cityBool) BUILDING::uiBuildingIndex = 7;

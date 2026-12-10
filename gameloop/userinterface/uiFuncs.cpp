@@ -2,10 +2,40 @@
 // Created by tobias on 13.10.26.
 //
 
-//#include "../../header/UIClasses.hpp"
 #include "../../header/generalClasses.hpp"
 #include "../../header/generalFuncs.hpp"
 #include "glm/glm.hpp"
+
+void UI::MINIMAP::draw() {
+    SDL_Renderer* rend {SDL::WINDOW::rend};
+
+    constexpr int offset {10};
+
+    const SDL_Rect drect {
+        .x = SDL::WINDOW::scale.x - texSize.x - offset,
+        .y = offset,
+        .w = texSize.x,
+        .h = texSize.y
+    };
+
+    const SDL_Rect bgRect {
+        .x = drect.x - 3,
+        .y = drect.y - 3,
+        .w = drect.w + 6,
+        .h = drect.h + 6
+    };
+
+    SDL_SetRenderDrawColor(
+        rend,
+        defColors.borderColor.r,
+        defColors.borderColor.g,
+        defColors.borderColor.b,
+        defColors.borderColor.a
+        );
+    SDL_RenderFillRect(rend, &bgRect);
+
+    SDL_RenderCopy(rend, minimap, nullptr, &drect);
+}
 
 // part of the game loop (child of main/draw)
 void UI::UIManager(SDL_Renderer* rend, SDL_Event &e) {
@@ -15,10 +45,12 @@ void UI::UIManager(SDL_Renderer* rend, SDL_Event &e) {
     // bottomLeftUI(rend);
     TOOL::SELECT::drawBar(e);
 
-    if (TOOL::SELECT::index == TOOL::SELECT::build) {
+    if (TOOL::SELECT::index == TOOL::SELECT::ToolIndex::build) {
         TOOL::BUILDTOOL::draw(e);
     }
 
     // renders the ui part for general overview
     RESOURCES::GENERAL::draw();
+
+    MINIMAP::draw();
 }

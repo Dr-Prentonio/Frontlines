@@ -18,6 +18,27 @@
 // TODO: Cleanup this namespace
 namespace UI {
 
+    namespace MINIMAP {
+
+        inline SDL_Texture* minimap {};
+        inline glm::ivec2 texSize {};
+
+        // generate the minimap
+        void draw();
+    }
+
+    struct defaultColors_def {
+        const SDL_Color baseColor   {55, 55, 55, 220};
+        const SDL_Color borderColor {100, 100, 100, 220};
+
+        const SDL_Color mouseHover  {70, 70, 70, 220};
+        const SDL_Color mouseClick  {80, 80, 80, 220};
+
+        const SDL_Color textColor   {220, 220, 220, 220};
+    };
+
+    constexpr defaultColors_def defColors {};
+
     namespace RESOURCES {
 
         namespace GENERAL {
@@ -37,15 +58,11 @@ namespace UI {
         TTF_Font* terminessBold     {};
         TTF_Font* RobotoMonoBold    {};
     };
+
     struct TopUiBar {
         glm::ivec2 pos {10, 10};
         glm::ivec2 size {};
     };
-
-    // has to go
-//    struct BottomLeftUI {
-//        int index {1};
-//    };
 
     // variables
     inline TopUiBar topUIBar {};
@@ -67,15 +84,15 @@ namespace UI {
 
     // for tools
     namespace TOOL {
-
-        void mouseAction(SDL_Rect& collisionRect,   // rect of the ui element
-            bool& clickState,                       // state of the boolean
-            Uint32& timer,                          // timeout for design
-            SDL_Event& e);                          // event for mouseclick
+        void mouseAction(
+            const SDL_Rect& collisionRect,   // rect of the ui element
+            bool& clickState,                // state of the boolean
+            Uint32& timer,                   // timeout for design
+            SDL_Event& e);                   // event for mouseclick
 
         // selection of which tool to use
         namespace SELECT {
-            enum ToolIndex {
+            enum class ToolIndex {
                 war,
                 build,
                 mine
@@ -92,7 +109,7 @@ namespace UI {
             inline Textures_Def textures {};
 
             // default should be war but for debuging it might be build
-            inline ToolIndex index {build};
+            inline ToolIndex index {ToolIndex::build};
 
             int init();
             void drawBar(SDL_Event &e);
@@ -108,12 +125,6 @@ namespace UI {
             inline Textures_Def textures {};
 
             inline SDL_Rect baseRect {};
-
-            // colors
-            static const SDL_Color bgColor  {55, 55, 55, 220};
-            static const SDL_Color bgBorder {100, 100, 100, 220};
-            static const SDL_Color hover    {255, 120, 120, 220};
-            static const SDL_Color clicked  {120, 120, 255, 220};
 
             // subpanels of each category
             namespace SUBPANEL {

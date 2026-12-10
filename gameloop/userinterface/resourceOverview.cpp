@@ -49,12 +49,11 @@ void UI::RESOURCES::GENERAL::draw() {
             "Total Tiles: " + std::to_string(PLAYER::playerTiles.size())
         };
 
-        int wrapLength {};
         SDL_Surface* textSurface = TTF_RenderUTF8_Blended_Wrapped(
             fonts.terminessNormal,
             text.c_str(),
             textColor,
-            wrapLength
+           0
         );
 
         SDL_Texture* textTex =  SDL_CreateTextureFromSurface(rend, textSurface);
@@ -99,20 +98,19 @@ void UI::RESOURCES::GENERAL::draw() {
         const auto& playerRes = PLAYER::resources;
 
         const std::string text {
-            "Wood: " + std::to_string(playerRes.wood)           + "    "
-            "Oil: " + std::to_string(playerRes.oil)           + "\n"
-            "Stone: " + std::to_string(playerRes.stone)         + "   "
-            "Clothes: " + std::to_string(playerRes.clothes)     + "\n"
-            "Steel: " + std::to_string(playerRes.steel)         + "   "
+            "Wood: "    + std::to_string(playerRes.wood)    + "    "
+            "Oil: "     + std::to_string(playerRes.oil)     + "\n"
+            "Stone: "   + std::to_string(playerRes.stone)   + "   "
+            "Clothes: " + std::to_string(playerRes.clothes) + "\n"
+            "Steel: "   + std::to_string(playerRes.steel)   + "   "
             "Weapons: " + std::to_string(playerRes.weapons)
         };
 
-        int wrapLength {};
         SDL_Surface* textSurface = TTF_RenderUTF8_Blended_Wrapped(
             fonts.terminessNormal,
             text.c_str(),
             textColor,
-            wrapLength
+            0
         );
 
         SDL_Texture* textTex =  SDL_CreateTextureFromSurface(rend, textSurface);

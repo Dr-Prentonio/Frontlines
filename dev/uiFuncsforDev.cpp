@@ -5,7 +5,7 @@
 #include "../header/debugLogging.hpp"
 #include "../header/devModeClasses.hpp"
 
-void UI::drawCheckBox(
+void DEVMODE::UI::drawCheckBox(
     SDL_Renderer* rend,
     SDL_Rect drect,
     bool isChecked) {
@@ -44,7 +44,7 @@ void UI::drawCheckBox(
     }
 }
 
-void UI::initCheckBox(SDL_Rect drect, bool checked) {
+void DEVMODE::UI::initCheckBox(SDL_Rect drect, bool checked) {
     CheckBoxClass checkBox;
 
     checkBox.drect = drect;
@@ -53,7 +53,7 @@ void UI::initCheckBox(SDL_Rect drect, bool checked) {
     checkBoxes.push_back(checkBox);
 }
 
-void UI::TEXT::initLabel(SDL_Rect drect, std::string text) {
+void DEVMODE::UI::TEXT::initLabel(SDL_Rect drect, std::string text) {
     SDL_Renderer* rend = DEVMODE::window.rend;
 
     // render text as an tex

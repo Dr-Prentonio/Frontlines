@@ -19,6 +19,7 @@ add_executable(strategie_game
         gameloop/userinterface/uiFuncs.cpp
         gameloop/userinterface/tooltip.cpp
         gameloop/userinterface/toolSelect.cpp
+        gameloop/userinterface/resourceOverview.cpp
 
         # MAIN HEADERS
         header/generalClasses.hpp
@@ -42,15 +43,14 @@ add_executable(strategie_game
 
         # PLAYER RELATED
         player/playerFuncs.cpp
-        player/factorysFuncs.cpp
-        player/civilizationFuncs.cpp
+        player/building/factorysFuncs.cpp
+        player/building/civilizationFuncs.cpp
         player/mining.cpp
 
         # DEV FUNCS
         dev/uiFuncsforDev.cpp
 #        dev/readOutput.cpp.bak
         dev/developmentModeFuncs.cpp
-        gameloop/userinterface/resourceOverview.cpp
 )
 
 target_link_libraries(strategie_game PRIVATE

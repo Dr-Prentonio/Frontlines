@@ -1,8 +1,8 @@
-#include "../header/buildingsClasses.hpp"
-#include "../header/generalClasses.hpp"
-#include "../header/generalFuncs.hpp"
-#include "../header/debugLogging.hpp"
-#include "../header/UIClasses.hpp"
+#include "../../header/buildingsClasses.hpp"
+#include "../../header/generalClasses.hpp"
+#include "../../header/generalFuncs.hpp"
+#include "../../header/debugLogging.hpp"
+#include "../../header/UIClasses.hpp"
 
 int BUILDING::FACTORY::init() {
     // Fabric Init

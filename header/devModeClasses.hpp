@@ -33,40 +33,40 @@ namespace DEVMODE {
     };
 
     inline Window window {};
-}
 
-// some basic ui funcs
-namespace UI {
-    struct CheckBoxClass {
+    // some basic ui funcs
+    namespace UI {
+        struct CheckBoxClass {
 
-        // if checkBox is being checked
-        SDL_Rect drect {};
-        bool checked {};
-
-    };
-
-    // checkBox 0 = god mode
-    // checkBox 1 = static map
-    inline std::vector<CheckBoxClass> checkBoxes {};
-
-    void initCheckBox(SDL_Rect drect, bool checked);
-    void drawCheckBox(
-        SDL_Renderer* rend,
-        SDL_Rect drect,
-        bool isChecked);
-
-    namespace TEXT {
-
-        inline TTF_Font* labelFont {};
-
-        struct LabelClass {
+            // if checkBox is being checked
             SDL_Rect drect {};
-            SDL_Texture* texture {};
+            bool checked {};
+
         };
 
-        inline std::vector<LabelClass> labels {};
+        // checkBox 0 = god mode
+        // checkBox 1 = static map
+        inline std::vector<CheckBoxClass> checkBoxes {};
 
-        void initLabel(SDL_Rect drect, std::string text);
+        void initCheckBox(SDL_Rect drect, bool checked);
+        void drawCheckBox(
+            SDL_Renderer* rend,
+            SDL_Rect drect,
+            bool isChecked);
+
+        namespace TEXT {
+
+            inline TTF_Font* labelFont {};
+
+            struct LabelClass {
+                SDL_Rect drect {};
+                SDL_Texture* texture {};
+            };
+
+            inline std::vector<LabelClass> labels {};
+
+            void initLabel(SDL_Rect drect, std::string text);
+        }
     }
 }
 

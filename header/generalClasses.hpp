@@ -159,4 +159,5 @@ namespace TERRITORY {
     void spawnTerritory(glm::vec2 pos, int size);
 }
 
+
 #endif //STRATEGIE_GAME_GENERALCLASSES_HPP
