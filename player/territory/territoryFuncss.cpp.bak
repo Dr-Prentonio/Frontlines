@@ -1,10 +1,10 @@
-#include "../header/generalClasses.hpp"
-#include "../header/debugLogging.hpp"
-#include "../header/UIClasses.hpp"
+#include "../../header/generalClasses.hpp"
+#include "../../header/debugLogging.hpp"
+#include "../../header/UIClasses.hpp"
 #include <random>
 
-#include "../header/generalFuncs.hpp"
-#include "../header/terrain/terrainClasses.hpp"
+#include "../../header/generalFuncs.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
 
 void TERRITORY::setupLayer() {
     LOG::INFO("Setup for secondary layer < STARTED >");

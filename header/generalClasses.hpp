@@ -62,7 +62,9 @@ namespace SDL {
 }
 
 // player
+// this ONLY stores values no functions
 namespace PLAYER {
+
     // Resources and factorys
     struct Resources_Def {
         int wood       {100}; // 100
@@ -72,6 +74,7 @@ namespace PLAYER {
         int oil        {};
         int weapons    {50};
     };
+
     // factorys take 75 citizen
     struct Factory_Def {
         uint32_t clothesFactorys  {};
@@ -81,15 +84,18 @@ namespace PLAYER {
         uint32_t stoneFactorys    {};
         uint32_t weaponFactorys   {};
     };
+
     // citys give 400 citizen
     struct Citizen_Def {
         uint32_t citysTotal   {};
         uint32_t citizen      {1000};
     };
+
     struct Military_Def {
         int troops              {5000};
-        __uint32_t militaryCamps  {};
+        uint32_t militaryCamps  {};
     };
+
     struct OwnedTiles {
 
         glm::ivec2 pos {}; // pos in world cords
@@ -115,7 +121,7 @@ namespace PLAYER {
 
     inline SDL_Rect camOffset {};
     inline float zoom {1};
-    inline float target {1};
+    inline float targetZoom {1};
 
     // if touches map border and cant move anymore
     inline bool touchesBorderRight {};
@@ -127,11 +133,6 @@ namespace PLAYER {
 
     // update player tiles in progress
     inline std::vector<OwnedTiles> playerTiles {};
-    void update(float deltaTime);
-
-    namespace MINING {
-        void mouseClick();
-    }
 }
 
 // definition of the firste few colors
@@ -153,10 +154,15 @@ namespace TERRITORY {
     inline bool mouseClick {};
 
     void setupLayer();
-    void updateLayer();
+    void updateTerritory();
     void expandTerritory();
     void toolTip();
     void spawnTerritory(glm::vec2 pos, int size);
+    void updateLayer(float deltaTime);
+}
+
+namespace MINING {
+    void mouseClick();
 }
 
 

@@ -125,19 +125,6 @@ void SDL::MAIN::INIT::lod() {
     TOOLBOX::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
     TOOLBOX::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
 
-    // TODO: fix minimap generation, or implement other map system
-    // generate minimap
-    /*        if (TOOLBOX::generateMinimap(
-                ADV_TERRAIN::mapTexture,
-                {128, 128},
-                ADV_TERRAIN::minimapTexture
-                ) != 0) {
-
-                LOG::ERR("err in gen minimap");
-                return -1;
-            }
-    */
-
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
     LOG::INFO(RED "Milliseconds for LoD making: " + std::to_string(time));
@@ -191,6 +178,11 @@ int SDL::MAIN::INIT::ui() {
     }
 
     LOG::INIT_SUCCESS("Initialized UI successfully");
+
+    TOOLBOX::lodMaker(100, ADV_TERRAIN::mapTexture, UI::MINIMAP::minimap);
+    SDL_QueryTexture(UI::MINIMAP::minimap, nullptr, nullptr, &UI::MINIMAP::texSize.x, &UI::MINIMAP::texSize.y);
+
+    LOG::INFO("Loaded minimap");
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;

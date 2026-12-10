@@ -134,9 +134,6 @@ int main() {
     // setup the player territory layer
     TERRITORY::setupLayer();
 
-    TOOLBOX::lodMaker(100, ADV_TERRAIN::mapTexture, UI::MINIMAP::minimap);
-    SDL_QueryTexture(UI::MINIMAP::minimap, nullptr, nullptr, &UI::MINIMAP::texSize.x, &UI::MINIMAP::texSize.y);
-
     // |=====================|
     // |    Building Init    |
     // |=====================|
@@ -178,9 +175,9 @@ int main() {
 
         SDL::MAIN::input(event);
 
-        TERRITORY::updateLayer();
-
-        PLAYER::update(SDL::MAIN::deltaTime);
+        // Player Territory
+        TERRITORY::updateTerritory();
+        TERRITORY::updateLayer(SDL::MAIN::deltaTime);
 
         // Buildings
         BUILDING::FACTORY::update();

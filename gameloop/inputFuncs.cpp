@@ -26,7 +26,6 @@ void SDL::MAIN::input(SDL_Event &e) {
             shift = 0.5f;
         }
 
-        // TODO: make wasd related to zoom factor
         // wasd
         if (state[SDL_SCANCODE_W] && !PLAYER::touchesBorderTop) {
             movement.y += glm::max((baseSpeed * shift * deltaTime) / PLAYER::zoom * 1.2f, 1.0f);
@@ -64,10 +63,10 @@ void SDL::MAIN::input(SDL_Event &e) {
             constexpr float zoomSens {0.2f};
 
             if (e.wheel.y > 0) {
-                PLAYER::target += zoomSens;
+                PLAYER::targetZoom += zoomSens;
                 UI::TOOLTIP::enable = false;
             } else if (e.wheel.y < 0) {
-                PLAYER::target -= zoomSens;
+                PLAYER::targetZoom -= zoomSens;
                 UI::TOOLTIP::enable = false;
             }
 
@@ -76,10 +75,10 @@ void SDL::MAIN::input(SDL_Event &e) {
 
             // min / max zoom
             constexpr float maxZoom {8.0f};
-            PLAYER::target = glm::clamp(PLAYER::target, 1.0f, maxZoom);
+            PLAYER::targetZoom = glm::clamp(PLAYER::targetZoom, 1.0f, maxZoom);
         }
 
-        PLAYER::zoom += (PLAYER::target - PLAYER::zoom) * 0.1f;
+        PLAYER::zoom += (PLAYER::targetZoom - PLAYER::zoom) * 0.1f;
     }();
 
     // |=============|
@@ -123,7 +122,8 @@ void SDL::MAIN::input(SDL_Event &e) {
                         if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::mine and
                             !TOOLBOX::checkMouseUICollision(newMousePos)) {
 
-                            PLAYER::MINING::mouseClick();
+                            MINING::mouseClick();
+
                             }
 
                         delta = time;

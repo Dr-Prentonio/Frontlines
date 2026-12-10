@@ -32,7 +32,7 @@ add_executable(strategie_game
         header/terrain/advTerrain.hpp
 
         # MAP RELATED
-        map/territoryFuncss.cpp
+#        player/territory/territoryFuncss.cpp.bak
 #        map/terrainFuncs.cpp.bak
         map/specializedFields/initSpecializedFields.cpp
         map/specializedFields/generateSpecializedFields.cpp
@@ -42,10 +42,12 @@ add_executable(strategie_game
         map/advGen/mountainGen.cpp
 
         # PLAYER RELATED
-        player/playerFuncs.cpp
+  #      player/playerFuncs.cpp.bak
         player/building/factorysFuncs.cpp
         player/building/civilizationFuncs.cpp
         player/mining.cpp
+        player/territory/setup.cpp
+        player/territory/updateTerritory.cpp
 
         # DEV FUNCS
         dev/uiFuncsforDev.cpp
