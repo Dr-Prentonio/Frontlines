@@ -1,14 +1,13 @@
 #include "../header/generalClasses.hpp"
-#include "../header/generalFuncs.hpp"
 
 #include "../header/terrain/advTerrain.hpp"
 #include "../header/terrain/terrainClasses.hpp"
 
-#include <cstdlib>
 #include <random>
 
 #include "../header/UIClasses.hpp"
 #include "../header/debugLogging.hpp"
+#include "../header/toolbox/textureRelated.hpp"
 
 int SDL::WINDOW::init() {
 
@@ -121,9 +120,9 @@ void SDL::MAIN::INIT::lod() {
     const uint32_t timeOld = SDL_GetTicks();
 
     // generate lods
-    TOOLBOX::lodMaker(2, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD1);
-    TOOLBOX::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
-    TOOLBOX::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
+    TOOLBOX::TEX_RELATED::lodMaker(2, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD1);
+    TOOLBOX::TEX_RELATED::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
+    TOOLBOX::TEX_RELATED::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
@@ -179,7 +178,7 @@ int SDL::MAIN::INIT::ui() {
 
     LOG::INIT_SUCCESS("Initialized UI successfully");
 
-    TOOLBOX::lodMaker(100, ADV_TERRAIN::mapTexture, UI::MINIMAP::minimap);
+    TOOLBOX::TEX_RELATED::lodMaker(100, ADV_TERRAIN::mapTexture, UI::MINIMAP::minimap);
     SDL_QueryTexture(UI::MINIMAP::minimap, nullptr, nullptr, &UI::MINIMAP::texSize.x, &UI::MINIMAP::texSize.y);
 
     LOG::INFO("Loaded minimap");

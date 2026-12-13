@@ -12,7 +12,7 @@
 
 // HEADER
 #include "buildingsClasses.hpp"
-#include "PlayerHeader.hpp"
+#include "playerHeader.hpp"
 #include "terrain/terrainClasses.hpp"
 #include "terrain/advTerrain.hpp"
 #include "generalClasses.hpp"
@@ -498,6 +498,32 @@ namespace TOOLBOX {
 
             SDL_RenderDrawRect(rend, &borderRect);
         }
+    }
+
+    inline SDL_Texture* stringToTexture (
+        const std::string& text,
+        const SDL_Color& fontColor,
+        glm::ivec2& dimensions,
+        TTF_Font* font = UI::fonts.terminessNormal,
+        const int wrapLength = 0
+        ) {
+
+        SDL_Renderer* rend {SDL::WINDOW::rend};
+
+        SDL_Surface* textSurface = TTF_RenderUTF8_Blended_Wrapped(
+            font,
+            text.c_str(),
+            fontColor,
+            wrapLength
+        );
+
+        SDL_Texture* textTex =  SDL_CreateTextureFromSurface(rend, textSurface);
+
+        dimensions = {textSurface->w, textSurface->h};
+
+        SDL_FreeSurface(textSurface);
+
+        return textTex;
     }
 }
 

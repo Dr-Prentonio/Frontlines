@@ -5,7 +5,9 @@
 #include "../../header/debugLogging.hpp"
 #include "../../header/UIClasses.hpp"
 #include "../../header/generalClasses.hpp"
-#include "../../header/generalFuncs.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/textureRelated.hpp"
+#include "../../header/toolbox/uncatagorized.hpp"
 
 // TODO: improve func (eg color managment)
 void UI::TOOL::mouseAction(const SDL_Rect& collisionRect, bool& clickState, Uint32& timer, SDL_Event& e) {
@@ -24,7 +26,7 @@ void UI::TOOL::mouseAction(const SDL_Rect& collisionRect, bool& clickState, Uint
     Uint32 time = SDL_GetTicks();   // btw SDL_GetTicks only works for ~49 days until the intiger gets to big
 
     // mouse-hover or mouse click
-    if (TOOLBOX::checkMouseCollision(mousePos, collisionRect)) {
+    if (TOOLBOX::COLLISION::checkMouseCollision(mousePos, collisionRect)) {
         SDL_SetRenderDrawColor(rend, hover.r, hover.g, hover.b, hover.a);
 
         // mouse Press
@@ -51,9 +53,9 @@ void UI::TOOL::mouseAction(const SDL_Rect& collisionRect, bool& clickState, Uint
 
 // initialize textures
 int UI::TOOL::SELECT::init() {
-    if (TOOLBOX::loadTexture(textures.build, "assets/Icon/UI/hammer.png")   != 0 or
-        TOOLBOX::loadTexture(textures.war, "assets/Icon/UI/swords.png")     != 0 or
-        TOOLBOX::loadTexture(textures.mine, "assets/Icon/UI/pickaxe.png")   != 0) return -1;
+    if (TOOLBOX::TEX_RELATED::loadTexture(textures.build, "assets/Icon/UI/hammer.png")   != 0 or
+        TOOLBOX::TEX_RELATED::loadTexture(textures.war, "assets/Icon/UI/swords.png")     != 0 or
+        TOOLBOX::TEX_RELATED::loadTexture(textures.mine, "assets/Icon/UI/pickaxe.png")   != 0) return -1;
 
     LOG::INIT_SUCCESS("loaded all tex");
     return 0;
@@ -86,7 +88,7 @@ void UI::TOOL::SELECT::drawBar(SDL_Event &e) {
     // Border
     SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
 
-    TOOLBOX::drawBorder(bgRect, 3);
+    TOOLBOX::DEFAULT::drawBorder(bgRect, 3);
 
     // check for mouse
     glm::ivec2 mousePos {};
@@ -96,7 +98,7 @@ void UI::TOOL::SELECT::drawBar(SDL_Event &e) {
 
     // also changes index
     auto mouseState = [e, rend, mousePos](const SDL_Rect& rect, const ToolIndex newIndex) {
-        if (TOOLBOX::checkMouseCollision(mousePos, rect)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mousePos, rect)) {
 
             // if the mouse hovers over the button
             SDL_SetRenderDrawColor(rend, hover.r, hover.g, hover.b, hover.a);
@@ -170,8 +172,8 @@ void UI::TOOL::SELECT::drawBar(SDL_Event &e) {
 // |==================|
 
 int UI::TOOL::BUILDTOOL::init() {
-    if (TOOLBOX::loadTexture(textures.factory, "assets/Icon/UI/factoryBuild.png")   != 0 or
-        TOOLBOX::loadTexture(textures.city, "assets/Icon/UI/cityBuild.png")         != 0) return -1;
+    if (TOOLBOX::TEX_RELATED::loadTexture(textures.factory, "assets/Icon/UI/factoryBuild.png")   != 0 or
+        TOOLBOX::TEX_RELATED::loadTexture(textures.city, "assets/Icon/UI/cityBuild.png")         != 0) return -1;
 
     LOG::INIT_SUCCESS("Successfully inited textures");
     return 0;
@@ -205,7 +207,7 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
     // draw border
     SDL_SetRenderDrawColor(rend, bgBorder.r, bgBorder.g, bgBorder.b, bgBorder.a);
 
-    TOOLBOX::drawBorder(baseRect, 3);
+    TOOLBOX::DEFAULT::drawBorder(baseRect, 3);
 
     // |=============|
     // |    Icons    |
@@ -232,7 +234,7 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
     };
 
     // Render frame
-    TOOLBOX::drawBorder(facBorderRect, 2);
+    TOOLBOX::DEFAULT::drawBorder(facBorderRect, 2);
 
     static bool facBool {};
     static Uint32 facTime {};
@@ -258,7 +260,7 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
         .h = cityBorderRect.h - offset * 2
     };
 
-    TOOLBOX::drawBorder(cityBorderRect, 2);
+    TOOLBOX::DEFAULT::drawBorder(cityBorderRect, 2);
 
     static bool cityBool {};
     static Uint32 cityTime {};
@@ -285,7 +287,7 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
 
     lastRect = militaryBorderRect;
 
-    TOOLBOX::drawBorder(militaryBorderRect, 2);
+    TOOLBOX::DEFAULT::drawBorder(militaryBorderRect, 2);
 
     static bool militaryBool {};
     static Uint32 militaryTime {};

@@ -8,8 +8,6 @@
 #include "../header/buildingsClasses.hpp"
 #include "../header/devModeClasses.hpp"
 #include "../header/debugLogging.hpp"
-#include "../header/generalFuncs.hpp"
-#include "../header/terrain/advTerrain.hpp"
 #include "../header/terrain/terrainClasses.hpp"
 
 //

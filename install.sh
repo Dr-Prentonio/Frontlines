@@ -1,7 +1,10 @@
 #!/bin/bash
 
+# only works on ubuntu
+
 set -e
 
+# preparing
 echo "getting update"
 sudo apt-get update
 

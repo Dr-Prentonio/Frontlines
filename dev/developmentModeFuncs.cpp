@@ -6,7 +6,8 @@
 
 #include "../header/devModeClasses.hpp"
 #include "../header/debugLogging.hpp"
-#include "../header/generalFuncs.hpp"
+#include "../header/generalClasses.hpp"
+#include "../header/toolbox/collision.hpp"
 
 int DEVMODE::init() {
 
@@ -79,7 +80,7 @@ void DEVMODE::input(SDL_Event &e) {
 
                 // look which checkbox got clicked
                 for (auto& checkBox : UI::checkBoxes) {
-                    if (TOOLBOX::checkMouseCollision(mouse, checkBox.drect)) {
+                    if (TOOLBOX::COLLISION::checkMouseCollision(mouse, checkBox.drect)) {
 
                         if (checkBox.checked == false) {
                             checkBox.checked = true;

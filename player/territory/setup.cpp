@@ -4,10 +4,9 @@
 
 #include "../../header/generalClasses.hpp"
 #include "../../header/debugLogging.hpp"
+#include "../../header/terrain/advTerrain.hpp"
 
 #include <random>
-
-#include "../../header/generalFuncs.hpp"
 
 void TERRITORY::setupLayer() {
     LOG::INFO("Setup for secondary layer < STARTED >");

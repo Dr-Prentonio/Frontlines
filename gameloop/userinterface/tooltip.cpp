@@ -4,7 +4,9 @@
 
 #include "../../header/UIClasses.hpp"
 #include "../../header/generalClasses.hpp"
-#include "../../header/generalFuncs.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/mouse.hpp"
 #include "glm/glm.hpp"
 
 // |===============|
@@ -99,7 +101,7 @@ void UI::TOOLTIP::surfaceMode(SDL_Renderer* rend) {
 void UI::TOOLTIP::manager() {
     // we need to figure out if mouse is on terrain surface, flora, or buildings
 
-    glm::ivec2 mouseGridPos = TOOLBOX::findMousePos() * ADV_TERRAIN::tileSize;
+    glm::ivec2 mouseGridPos = TOOLBOX::MOUSE::findMousePos() * ADV_TERRAIN::tileSize;
 
     // global vars
     std::string name {};
@@ -113,7 +115,7 @@ void UI::TOOLTIP::manager() {
         SDL_GetMouseState(&pos.x, &pos.y);
 
         // get index & type
-        int index = TOOLBOX::findMouseIndex();
+        int index = TOOLBOX::MOUSE::findMouseIndex();
         if (index == -1) return;
 
         const auto& type = ADV_TERRAIN::mapTiles.at(index).type;
@@ -173,7 +175,7 @@ void UI::TOOLTIP::manager() {
         // lambda to check what tile is uses
         auto kniga = [mouseGridPos, name, troopCost, ownerID](const std::vector<SDL_Rect>& tiles, const std::string& title) {
             for (auto& check : tiles) {
-                if (TOOLBOX::checkMouseCollision(mouseGridPos, check)) {
+                if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, check)) {
                     TOOLTIP::title = title;
                     text = name + " | Troop cost: " + troopCost + " | Owner: " + ownerID;
                     break;
@@ -190,7 +192,7 @@ void UI::TOOLTIP::manager() {
     // factorys
     for (const auto factory : BUILDING::FACTORY::factorys) {
         // if click is inside an already existing building
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, factory.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, factory.hitbox)) {
 
             std::string type {};
 
@@ -220,7 +222,7 @@ void UI::TOOLTIP::manager() {
     // citys
     for (const auto factory : BUILDING::CITY::citys) {
         // if click is inside an already existing building
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, factory.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, factory.hitbox)) {
             glm::ivec2 pos {};
             SDL_GetMouseState(&pos.x, &pos.y);
 
@@ -234,7 +236,7 @@ void UI::TOOLTIP::manager() {
 
     // military camps
     for (const auto camp : BUILDING::MILITARYCAMP::camps) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, camp.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, camp.hitbox)) {
             glm::ivec2 pos {};
             SDL_GetMouseState(&pos.x, &pos.y);
 

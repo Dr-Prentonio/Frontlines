@@ -4,7 +4,8 @@
 
 #include "../../header/terrain/advTerrain.hpp"
 #include "../../header/debugLogging.hpp"
-#include "../../header/generalFuncs.hpp"
+#include "../../header/generalClasses.hpp"
+#include "../../header/toolbox/randomGen.hpp"
 
 // render water tiles (helper)
 void ADV_TERRAIN::drawTiles(const TileColor& color, int index, int border) {

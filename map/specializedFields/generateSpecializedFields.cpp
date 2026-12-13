@@ -6,8 +6,11 @@
 
 #include "../../header/debugLogging.hpp"
 #include "../../header/generalClasses.hpp"
-#include "../../header/generalFuncs.hpp"
 #include "../../header/terrain/terrainClasses.hpp"
+
+#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/randomGen.hpp"
 
 // |===============|
 // |    General    |
@@ -163,7 +166,7 @@ void TERRAIN::FOLIAGE::FOREST::spawnTrees(int treesAmount) {
 
         bool skip {};
         for (const auto kk : treesHitbox) {
-            if (TOOLBOX::checkHitboxCollision(tempHitbox, kk)) {
+            if (TOOLBOX::COLLISION::checkHitboxCollision(tempHitbox, kk)) {
                 skip = true;
             }
         }
@@ -272,7 +275,7 @@ void TERRAIN::FOLIAGE::COTTON::spawnCotton(int treesAmount) {
 
         bool skip {};
         for (const auto kk : treesHitbox) {
-            if (TOOLBOX::checkHitboxCollision(tempHitbox, kk)) {
+            if (TOOLBOX::COLLISION::checkHitboxCollision(tempHitbox, kk)) {
                 skip = true;
             }
         }
@@ -342,7 +345,7 @@ void TERRAIN::FOLIAGE::OIL::spawnOil(int treesAmount) {
 
         bool skip {};
         for (const auto kk : treesHitbox) {
-            if (TOOLBOX::checkHitboxCollision(tempHitbox, kk)) {
+            if (TOOLBOX::COLLISION::checkHitboxCollision(tempHitbox, kk)) {
                 skip = true;
             }
         }
@@ -415,7 +418,7 @@ void TERRAIN::FOLIAGE::STONE::spawnStone(int stoneAmount) {
 
         bool skip {};
         for (auto& kk : stoneHitbox) {
-            if (TOOLBOX::checkHitboxCollision(tempHitbox, kk)) {
+            if (TOOLBOX::COLLISION::checkHitboxCollision(tempHitbox, kk)) {
                 skip = true;
             }
         }

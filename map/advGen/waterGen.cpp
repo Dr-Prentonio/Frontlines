@@ -3,7 +3,12 @@
 //
 
 #include "../../header/terrain/advTerrain.hpp"
-#include "../../header/generalFuncs.hpp"
+#include "../../header/toolbox/randomGen.hpp"
+#include "../../header/debugLogging.hpp"
+
+#include <glm/gtc/noise.hpp>
+
+#include "../../header/toolbox/collision.hpp"
 
 // step dos
 // make lakes
@@ -73,7 +78,7 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
                 // deep water
                 if (sqrt <= radius - shallowWater - 6) {
                     // safety
-                    if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                    if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                     glm::ivec2 plok {noiseCords};
                     int index {plok.x + plok.y * mapSize.x};
@@ -87,7 +92,7 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
 
                 // shalow sea
                 if (sqrt <= radius - shoreline - 4) {
-                    if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                    if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                     glm::ivec2 plok {noiseCords};
                     int index {plok.x + plok.y * mapSize.x};
@@ -102,7 +107,7 @@ void ADV_TERRAIN::WATER::LAKE::createLake() {
 
                 // shore
                 if (sqrt <= radius - 2) {
-                    if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                    if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                     glm::ivec2 plok {noiseCords};
                     int index {plok.x + plok.y * mapSize.x};
@@ -195,7 +200,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
                     // deep water
                     if (sqrt <= radius - shallowWater - 5) {
                         // safety
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};
@@ -206,7 +211,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
 
                     // shalow sea
                     else if (sqrt <= radius - shoreline - 5) {
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};
@@ -219,7 +224,7 @@ void ADV_TERRAIN::WATER::OCEAN::createOceans() {
 
                     // shore
                     else if (sqrt <= radius - 5) {
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};

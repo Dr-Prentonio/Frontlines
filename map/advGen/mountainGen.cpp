@@ -4,7 +4,10 @@
 
 #include "../../header/terrain/advTerrain.hpp"
 #include "../../header/debugLogging.hpp"
-#include "../../header/generalFuncs.hpp"
+#include "../../header/toolbox/randomGen.hpp"
+#include "../../header/toolbox/collision.hpp"
+
+#include <glm/gtc/noise.hpp>
 
 void ADV_TERRAIN::MOUNTAIN::createMountains() {
     LOG::INFO("starting mountain creation");
@@ -126,7 +129,7 @@ void ADV_TERRAIN::MOUNTAIN::createMountains() {
                     // snow
                     if (sqrt <= radius - highMountain - 20) {
                         // safety
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};
@@ -139,7 +142,7 @@ void ADV_TERRAIN::MOUNTAIN::createMountains() {
 
                     // high mountain
                     else if (sqrt <= radius - lowMountain - 10) {
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};
@@ -152,7 +155,7 @@ void ADV_TERRAIN::MOUNTAIN::createMountains() {
 
                     // low mountain
                     else if (sqrt <= radius - 5) {
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};

@@ -4,12 +4,15 @@
 
 #include "../../header/UIClasses.hpp"
 #include "../../header/generalClasses.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/terrain/advTerrain.hpp"
 
 #include <random>
 #include <vector>
 
-#include "../../header/generalFuncs.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/mouse.hpp"
+#include "../../header/toolbox/randomGen.hpp"
 
 namespace {
     struct FetchNeighbours {
@@ -351,10 +354,10 @@ void TERRITORY::expandTerritory() {
 void TERRITORY::updateTerritory() {
     if (mouseClick) {
 
-        glm::ivec2 tilePos = TOOLBOX::findMousePos();
+        glm::ivec2 tilePos = TOOLBOX::MOUSE::findMousePos();
 
         // check if tile is inside the world
-        if (!TOOLBOX::tileOutOfBounds(tilePos)) {
+        if (!TOOLBOX::COLLISION::tileOutOfBounds(tilePos)) {
 
             int tileIndex = tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x;
 

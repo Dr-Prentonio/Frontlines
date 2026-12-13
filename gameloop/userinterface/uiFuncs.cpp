@@ -3,7 +3,6 @@
 //
 
 #include "../../header/generalClasses.hpp"
-#include "../../header/generalFuncs.hpp"
 #include "glm/glm.hpp"
 
 void UI::MINIMAP::draw() {

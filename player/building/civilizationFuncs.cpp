@@ -4,16 +4,20 @@
 
 #include "../../header/buildingsClasses.hpp"
 #include "../../header/generalClasses.hpp"
-#include "../../header/generalFuncs.hpp"
 #include "../../header/debugLogging.hpp"
-#include "../../header/UIClasses.hpp"
+#include "../../header/toolbox/textureRelated.hpp"
+#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/mouse.hpp"
+#include "../../header/toolbox/randomGen.hpp"
+#include "../../header/toolbox/uncatagorized.hpp"
 
 // |==================|
 // |    Small City    |
 // |==================|
 
 int BUILDING::CITY::init() {
-    if (TOOLBOX::loadTexture(cityTex, "assets/Icon/city.png") != 0) return -1;
+    if (TOOLBOX::TEX_RELATED::loadTexture(cityTex, "assets/Icon/city.png") != 0) return -1;
 
     LOG::INIT_SUCCESS("Loaded city icon");
     return 0;
@@ -49,17 +53,17 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
 
     // check for collisions
     for (const auto boo : FACTORY::factorys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, boo.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, boo.hitbox)) return;
     }
     for (const auto foo : MILITARYCAMP::camps) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, foo.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, foo.hitbox)) return;
     }
 
     // update player
     ++PLAYER::citizen.citysTotal;
     PLAYER::citizen.citizen += 100;
 
-    TOOLBOX::updatePlayerRes(costsTransform(cost));
+    TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(cost));
 
     // |============|
     // |    Draw    |
@@ -74,7 +78,7 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
     };
 
     // make counter
-    TOOLBOX::drawBuildingLevelCounter(
+    TOOLBOX::DEFAULT::drawBuildingLevelCounter(
         1,
         building.hitbox,
         building.levelRect,
@@ -86,36 +90,36 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
 }
 
 void BUILDING::CITY::mouseClick() {
-    glm::ivec2 mousePos = TOOLBOX::findMousePos();
+    glm::ivec2 mousePos = TOOLBOX::MOUSE::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     // if click is an buildings hitbox
     for (const auto factory : FACTORY::factorys) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, factory.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, factory.hitbox)) {
             return;
         }
     }
     for (const auto camp : MILITARYCAMP::camps) {
-        if (TOOLBOX::checkMouseCollision(mousePos, camp.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mousePos, camp.hitbox)) {
             return;
         }
     }
 
     // if theres a city -> level up city
     for (auto& city : citys) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, city.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, city.hitbox)) {
             // checks if player has enough resources
             if (!comparePlayerRes(cost)) return;
 
             // update player
-            TOOLBOX::updatePlayerRes(costsTransform(cost));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(cost));
 
             ++city.level;
 
             PLAYER::citizen.citysTotal++;
             PLAYER::citizen.citizen += 400;
 
-            TOOLBOX::updateBuildingLevelCounter(
+            TOOLBOX::DEFAULT::updateBuildingLevelCounter(
                 city.level,
                 city.hitbox,
                 city.levelRect,
@@ -126,7 +130,7 @@ void BUILDING::CITY::mouseClick() {
         }
     }
 
-    int index = TOOLBOX::findMouseIndex();
+    int index = TOOLBOX::MOUSE::findMouseIndex();
 
     if (ADV_TERRAIN::mapTiles[index].type <= ADV_TERRAIN::TerrainType::SEA or TERRITORY::layer[index].ownerID != 1) return;
 
@@ -153,7 +157,7 @@ void BUILDING::CITY::update() {
 // |=====================|
 
 int BUILDING::MILITARYCAMP::init() {
-    if (TOOLBOX::loadTexture(campTex, "assets/Icon/Military.png") != 0) return -1;
+    if (TOOLBOX::TEX_RELATED::loadTexture(campTex, "assets/Icon/Military.png") != 0) return -1;
 
     LOG::INIT_SUCCESS("Loaded military camp icon");
     return 0;
@@ -163,14 +167,14 @@ void BUILDING::MILITARYCAMP::levelUp(auto& curCamp) {
     if (!comparePlayerRes(cost)) return;
 
     // remove resources from player
-    TOOLBOX::updatePlayerRes(costsTransform(cost));
+    TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(cost));
 
     // upgrade level
     ++curCamp.level;
     ++PLAYER::military.militaryCamps;
 
     // update counter
-    TOOLBOX::updateBuildingLevelCounter(
+    TOOLBOX::DEFAULT::updateBuildingLevelCounter(
         curCamp.level,
         curCamp.hitbox,
         curCamp.levelRect,
@@ -201,7 +205,7 @@ void BUILDING::MILITARYCAMP::update() {
 }
 
 void BUILDING::MILITARYCAMP::spawnNew() {
-    glm::ivec2 mousePos = TOOLBOX::findMousePos();
+    glm::ivec2 mousePos = TOOLBOX::MOUSE::findMousePos();
     Building building {};
 
     // texture size
@@ -230,16 +234,16 @@ void BUILDING::MILITARYCAMP::spawnNew() {
 
     // check for collisions
     for (const auto boo : FACTORY::factorys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, boo.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, boo.hitbox)) return;
     }
     for (const auto foo : CITY::citys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, foo.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, foo.hitbox)) return;
     }
 
     // update player
     ++PLAYER::military.militaryCamps;
 
-    TOOLBOX::updatePlayerRes(costsTransform(cost));
+    TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(cost));
 
     // |============|
     // |    Draw    |
@@ -254,7 +258,7 @@ void BUILDING::MILITARYCAMP::spawnNew() {
     };
 
     // make counter
-    TOOLBOX::drawBuildingLevelCounter(
+    TOOLBOX::DEFAULT::drawBuildingLevelCounter(
         1,
         building.hitbox,
         building.levelRect,
@@ -267,26 +271,26 @@ void BUILDING::MILITARYCAMP::spawnNew() {
 
 void BUILDING::MILITARYCAMP::mouseClick() {
     // mouse pos and mouse pos based on grid size
-    glm::ivec2 mousePos = TOOLBOX::findMousePos();
+    glm::ivec2 mousePos = TOOLBOX::MOUSE::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     // check for building collision
     for (const auto factory : FACTORY::factorys) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, factory.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, factory.hitbox)) return;
     }
     for (const auto cities : CITY::citys) {
-        if (TOOLBOX::checkMouseCollision(mousePos, cities.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkMouseCollision(mousePos, cities.hitbox)) return;
     }
 
     // level up
     for (auto& camp : camps) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, camp.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, camp.hitbox)) {
             levelUp(camp);
             return;
         }
     }
 
-    int index = TOOLBOX::findMouseIndex();
+    int index = TOOLBOX::MOUSE::findMouseIndex();
 
     if (ADV_TERRAIN::mapTiles.at(index).type <= ADV_TERRAIN::TerrainType::SEA or TERRITORY::layer.at(index).ownerID != 1) return;
 

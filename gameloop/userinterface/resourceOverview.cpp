@@ -96,6 +96,65 @@ void UI::RESOURCES::GENERAL::draw() {
 
     // second text for resource overview
     [rend, newRect, line] {
+
+        // unused cuz i think it looks ass
+        // TODO: get a better ui idea
+    /*    const auto& playerRes = PLAYER::resources;
+
+        static std::array<std::string, 3> text {};
+
+        text[0] = {
+            "Wood: " + std::to_string(playerRes.wood) + "\n"
+            "Stone: " + std::to_string(playerRes.stone)
+        };
+
+        text[1] = {
+            "Steel: " + std::to_string(playerRes.steel) + "\n"
+            "Oil: " + std::to_string(playerRes.oil)
+        };
+
+        text[2] = {
+            "Clothing: " + std::to_string(playerRes.clothes) + "\n"
+            "Weapons: " + std::to_string(playerRes.weapons)
+        };
+
+        static std::array<SDL_Rect, 3> textRect {};
+
+        glm::ivec2 dim {};
+        SDL_Texture* textTex {};
+
+        // space between ui rect and text
+        constexpr int textSpacing {10};
+
+        textTex = TOOLBOX::stringToTexture(text[0], textColor, dim);
+        textRect[0] = {
+            .x = line.x + textSpacing + lineWidth,
+            .y = newRect.y + textSpacing,
+            .w = dim.x,
+            .h = dim.y
+        };
+        SDL_RenderCopy(rend, textTex, nullptr, &textRect[0]);
+
+        textTex = TOOLBOX::stringToTexture(text[1], textColor, dim);
+        textRect[1] = {
+            .x = textRect[0].x + textRect[0].w + textSpacing,
+            .y = newRect.y + textSpacing,
+            .w = dim.x,
+            .h = dim.y
+        };
+        SDL_RenderCopy(rend, textTex, nullptr, &textRect[1]);
+
+        textTex = TOOLBOX::stringToTexture(text[2], textColor, dim);
+        textRect[2] = {
+            .x = textRect[1].x + textRect[1].w + textSpacing,
+            .y = newRect.y + textSpacing,
+            .w = dim.x,
+            .h = dim.y
+        };
+        SDL_RenderCopy(rend, textTex, nullptr, &textRect[2]);
+
+        advInfoRect = textRect[2]; */
+
         const auto& playerRes = PLAYER::resources;
 
         const std::string text {

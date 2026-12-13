@@ -25,15 +25,18 @@ add_executable(strategie_game
         header/generalClasses.hpp
         header/UIClasses.hpp
         header/buildingsClasses.hpp
-        header/generalFuncs.hpp
         header/terrain/terrainClasses.hpp
         header/devModeClasses.hpp
         header/debugLogging.hpp
         header/terrain/advTerrain.hpp
+        header/playerHeader.hpp
+        header/toolbox/randomGen.hpp
+        header/toolbox/collision.hpp
+        header/toolbox/mouse.hpp
+        header/toolbox/textureRelated.hpp
+        header/toolbox/uncatagorized.hpp
 
         # MAP RELATED
-#        player/territory/territoryFuncss.cpp.bak
-#        map/terrainFuncs.cpp.bak
         map/specializedFields/initSpecializedFields.cpp
         map/specializedFields/generateSpecializedFields.cpp
         map/advGen/baseGen.cpp
@@ -42,7 +45,6 @@ add_executable(strategie_game
         map/advGen/mountainGen.cpp
 
         # PLAYER RELATED
-  #      player/playerFuncs.cpp.bak
         player/building/factorysFuncs.cpp
         player/building/civilizationFuncs.cpp
         player/mining.cpp
@@ -51,9 +53,8 @@ add_executable(strategie_game
 
         # DEV FUNCS
         dev/uiFuncsforDev.cpp
-#        dev/readOutput.cpp.bak
         dev/developmentModeFuncs.cpp
-        header/PlayerHeader.hpp
+
 )
 
 target_link_libraries(strategie_game PRIVATE

@@ -1,8 +1,6 @@
 #include "../header/generalClasses.hpp"
-#include "../header/generalFuncs.hpp"
 #include "../header/UIClasses.hpp"
 #include "../header/buildingsClasses.hpp"
-#include "../header/terrain/terrainClasses.hpp"
 
 void SDL::MAIN::input(SDL_Event &e) {
 
@@ -107,8 +105,7 @@ void SDL::MAIN::input(SDL_Event &e) {
                 // check if its the right event, if the tool is selected and if its NOT hitting the ui
                 if (e.button.button == SDL_BUTTON_LEFT) {
                     // war tool
-                    if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::war &&
-                        !TOOLBOX::checkMouseUICollision(newMousePos)) {
+                    if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::war) {
 
                         TERRITORY::mouseClick = true;
                         }
@@ -119,11 +116,9 @@ void SDL::MAIN::input(SDL_Event &e) {
 
                     Uint32 time = SDL_GetTicks();
                     if (time - delta >= cooldown) {
-                        if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::mine and
-                            !TOOLBOX::checkMouseUICollision(newMousePos)) {
+                        if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::mine) {
 
                             MINING::mouseClick();
-
                             }
 
                         delta = time;

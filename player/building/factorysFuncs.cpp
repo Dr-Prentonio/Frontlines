@@ -1,27 +1,30 @@
 #include "../../header/buildingsClasses.hpp"
 #include "../../header/generalClasses.hpp"
-#include "../../header/generalFuncs.hpp"
 #include "../../header/debugLogging.hpp"
-#include "../../header/UIClasses.hpp"
+#include "../../header/toolbox/textureRelated.hpp"
+#include "../../header/toolbox/uncatagorized.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/mouse.hpp"
 
 int BUILDING::FACTORY::init() {
     // Fabric Init
-    TOOLBOX::loadTexture(icons.clothingTex, "assets/Icon/Fabric.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.clothingTex, "assets/Icon/Fabric.png");
 
     // Metal Init
-    TOOLBOX::loadTexture(icons.steelTex, "assets/Icon/Metal.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.steelTex, "assets/Icon/Metal.png");
 
     // Oil Init
-    TOOLBOX::loadTexture(icons.oilTex, "assets/Icon/Oil.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.oilTex, "assets/Icon/Oil.png");
 
     // Stone Init
-    TOOLBOX::loadTexture(icons.stoneTex, "assets/Icon/Stone.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.stoneTex, "assets/Icon/Stone.png");
 
     // Wood Init
-    TOOLBOX::loadTexture(icons.woodTex, "assets/Icon/Wood.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.woodTex, "assets/Icon/Wood.png");
 
     // Weapon Init
-    TOOLBOX::loadTexture(icons.weaponTex, "assets/Icon/Weapon.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.weaponTex, "assets/Icon/Weapon.png");
 
     LOG::INIT_SUCCESS("Loaded factory icons successfully");
     return 0;
@@ -86,27 +89,27 @@ void BUILDING::FACTORY::removeResources(const FactoryType type) {
 
     switch (type) {
         case clothing: {
-            TOOLBOX::updatePlayerRes(costsTransform(costs.clothingFac));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(costs.clothingFac));
             break;
         }
         case wood: {
-            TOOLBOX::updatePlayerRes(costsTransform(costs.woodFac));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(costs.woodFac));
             break;
         }
         case stone: {
-            TOOLBOX::updatePlayerRes(costsTransform(costs.stoneFac));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(costs.stoneFac));
             break;
         }
         case steel: {
-            TOOLBOX::updatePlayerRes(costsTransform(costs.steelFac));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(costs.steelFac));
             break;
         }
         case oil: {
-            TOOLBOX::updatePlayerRes(costsTransform(costs.oilFac));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(costs.oilFac));
             break;
         }
         case weapon: {
-            TOOLBOX::updatePlayerRes(costsTransform(costs.weaponFac));
+            TOOLBOX::DEFAULT::updatePlayerRes(costsTransform(costs.weaponFac));
             break;
         }
         default: break;
@@ -180,7 +183,7 @@ void BUILDING::FACTORY::isOnSpecField(Building &building) {
         case clothing: {
             PLAYER::factorys.clothesFactorys++;
             for (const auto& cotton : TERRAIN::FOLIAGE::COTTON::cottonTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, cotton)) {
+                if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, cotton)) {
                     building.onSpecField = true;
                     break;
                 }
@@ -191,7 +194,7 @@ void BUILDING::FACTORY::isOnSpecField(Building &building) {
         case wood: {
             PLAYER::factorys.woodFactorys++;
             for (const auto& forest : TERRAIN::FOLIAGE::FOREST::forestTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, forest)) {
+                if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, forest)) {
                     building.onSpecField = true;
                     break;
                 }
@@ -201,7 +204,7 @@ void BUILDING::FACTORY::isOnSpecField(Building &building) {
         case stone: {
             PLAYER::factorys.stoneFactorys++;
             for (const auto& stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, stone)) {
+                if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, stone)) {
                     building.onSpecField = true;
                     break;
                 }
@@ -211,7 +214,7 @@ void BUILDING::FACTORY::isOnSpecField(Building &building) {
         case steel: {
             PLAYER::factorys.steelFactorys++;
             for (const auto& stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, stone)) {
+                if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, stone)) {
                     building.onSpecField = true;
                     break;
                 }
@@ -221,7 +224,7 @@ void BUILDING::FACTORY::isOnSpecField(Building &building) {
         case oil: {
             PLAYER::factorys.oilFactorys++;
             for (const auto& oil : TERRAIN::FOLIAGE::OIL::oilTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, oil)) {
+                if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, oil)) {
                     building.onSpecField = true;
                     break;
                 }
@@ -282,13 +285,13 @@ void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, FactoryType type) {
 
     // check for colliding hitboxes
     for (const auto& factories : factorys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, factories.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, factories.hitbox)) return;
     }
     for (const auto& cities : CITY::citys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, cities.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, cities.hitbox)) return;
     }
     for (const auto& camps : MILITARYCAMP::camps) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, camps.hitbox)) return;
+        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, camps.hitbox)) return;
     }
 
     // get player resources
@@ -315,7 +318,7 @@ void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, FactoryType type) {
     };
 
     // make the level counter
-    TOOLBOX::drawBuildingLevelCounter(
+    TOOLBOX::DEFAULT::drawBuildingLevelCounter(
         1,
         building.hitbox,
         building.levelRect,
@@ -327,17 +330,17 @@ void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, FactoryType type) {
 }
 
 void BUILDING::FACTORY::mouseClick() {
-    glm::ivec2 mousePos = TOOLBOX::findMousePos();
+    glm::ivec2 mousePos = TOOLBOX::MOUSE::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     // hitbox check
     for (const auto& city : CITY::citys) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, city.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, city.hitbox)) {
             return;
         }
     }
     for (const auto& camp : MILITARYCAMP::camps) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, camp.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, camp.hitbox)) {
             return;
         }
     }
@@ -346,7 +349,7 @@ void BUILDING::FACTORY::mouseClick() {
     for (auto& building : factorys) {
 
         // if click is inside an already existing building
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, building.hitbox)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, building.hitbox)) {
 
             // check for resources
             if (PLAYER::citizen.citizen < 75) return;
@@ -372,7 +375,7 @@ void BUILDING::FACTORY::mouseClick() {
             }
 
             // update level counter
-            TOOLBOX::updateBuildingLevelCounter(
+            TOOLBOX::DEFAULT::updateBuildingLevelCounter(
                 building.level,
                 building.hitbox,
                 building.levelRect,
@@ -383,7 +386,7 @@ void BUILDING::FACTORY::mouseClick() {
         }
     }
 
-    const int index = TOOLBOX::findMouseIndex();
+    const int index = TOOLBOX::MOUSE::findMouseIndex();
 
     if (TERRITORY::layer[index].ownerID != 1) return;
 

@@ -3,11 +3,15 @@
 //
 
 #include "../header/generalClasses.hpp"
-#include "../header/generalFuncs.hpp"
 #include "../header/terrain/terrainClasses.hpp"
+#include "../header/terrain/advTerrain.hpp"
+#include "../header/toolbox/collision.hpp"
+#include "../header/toolbox/mouse.hpp"
+#include "../header/toolbox/randomGen.hpp"
+#include "../header/toolbox/uncatagorized.hpp"
 
 void MINING::mouseClick() {
-    glm::ivec2 mousePos     = TOOLBOX::findMousePos();
+    glm::ivec2 mousePos     = TOOLBOX::MOUSE::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     bool finalBreak {};
@@ -24,8 +28,8 @@ void MINING::mouseClick() {
 
     // forests
     for (const auto forest : TERRAIN::FOLIAGE::FOREST::forestTiles) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, forest) and isOwnedByPlayer(forest, 1)) {
-            TOOLBOX::updatePlayerRes({.wood = 1});
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, forest) and isOwnedByPlayer(forest, 1)) {
+            TOOLBOX::DEFAULT::updatePlayerRes({.wood = 1});
             finalBreak = true;
             break;
         }
@@ -35,13 +39,13 @@ void MINING::mouseClick() {
 
     // stone (stone & steal)
     for (const auto stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
-        if (TOOLBOX::checkMouseCollision(mouseGridPos, stone) and isOwnedByPlayer(stone, 1)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, stone) and isOwnedByPlayer(stone, 1)) {
 
             int chance = TOOLBOX::RANDOM::Int(0, 5);
             int num = 0;
             if (chance >= 5) num = 1;
 
-            TOOLBOX::updatePlayerRes({.stone = 1, .steel = num});
+            TOOLBOX::DEFAULT::updatePlayerRes({.stone = 1, .steel = num});
             finalBreak = true;
             break;
         }

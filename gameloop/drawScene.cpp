@@ -3,9 +3,9 @@
 #include "../header/generalClasses.hpp"
 #include "../header/UIClasses.hpp"
 #include "../header/buildingsClasses.hpp"
-#include "../header/generalFuncs.hpp"
 #include "../header/terrain/advTerrain.hpp"
 #include "../header/terrain/terrainClasses.hpp"
+#include "../header/toolbox/uncatagorized.hpp"
 
 void SDL::MAIN::draw(SDL_Event &e) {
     float playerZoom {PLAYER::zoom};
@@ -71,10 +71,10 @@ void SDL::MAIN::draw(SDL_Event &e) {
     for (const auto factory : BUILDING::FACTORY::factorys) {
         SDL_Rect temp {};
 
-        temp = TOOLBOX::screenSpaceMapping(factory.facRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(factory.facRect, mapOffset);
         SDL_RenderCopy(rend, factory.facTex, nullptr, &temp);
 
-        temp = TOOLBOX::screenSpaceMapping(factory.levelRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(factory.levelRect, mapOffset);
         SDL_RenderCopy(rend, factory.levelTex, nullptr, &temp);
     }
 
@@ -82,10 +82,10 @@ void SDL::MAIN::draw(SDL_Event &e) {
     for (const auto city : BUILDING::CITY::citys) {
         SDL_Rect temp {};
 
-        temp = TOOLBOX::screenSpaceMapping(city.cityRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.cityRect, mapOffset);
         SDL_RenderCopy(rend, BUILDING::CITY::cityTex, nullptr, &temp);
 
-        temp = TOOLBOX::screenSpaceMapping(city.levelRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.levelRect, mapOffset);
         SDL_RenderCopy(rend, city.levelTex, nullptr, &temp);
     }
 
@@ -93,10 +93,10 @@ void SDL::MAIN::draw(SDL_Event &e) {
     for (const auto camp : BUILDING::MILITARYCAMP::camps) {
         SDL_Rect temp {};
 
-        temp = TOOLBOX::screenSpaceMapping(camp.iconRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.iconRect, mapOffset);
         SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &temp);
 
-        temp = TOOLBOX::screenSpaceMapping(camp.levelRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.levelRect, mapOffset);
         SDL_RenderCopy(rend, camp.levelTex, nullptr, &temp);
     }
 

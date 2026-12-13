@@ -3,7 +3,11 @@
 //
 
 #include "../../header/terrain/advTerrain.hpp"
-#include "../../header/generalFuncs.hpp"
+#include "../../header/debugLogging.hpp"
+#include "../../header/toolbox/collision.hpp"
+#include "../../header/toolbox/randomGen.hpp"
+
+#include <glm/gtc/noise.hpp>
 
 void ADV_TERRAIN::DESERT::createDeserts() {
     LOG::INFO("starting desert generation");
@@ -67,7 +71,7 @@ void ADV_TERRAIN::DESERT::createDeserts() {
                     // deep water
                     if (sqrt <= radius) {
                         // safety
-                        if (TOOLBOX::tileOutOfBounds(noiseCords)) continue;
+                        if (TOOLBOX::COLLISION::tileOutOfBounds(noiseCords)) continue;
 
                         glm::ivec2 plok {noiseCords};
                         int index {plok.x + plok.y * mapSize.x};
