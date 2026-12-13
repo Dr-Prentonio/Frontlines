@@ -5,13 +5,13 @@ Idea: I thought the game 'Open Front' was very easy and just a fancier clicker g
 ### Map
 This is how the map looks like.
 
-<img src="test/mapPics/testFile1.png">
+<img src="docs/mapDesign/testFile1.png">
 
 ### UI Design   
 
 That's how the game actually looks at the moment
 
-<img src="test/UIDesign/UIDesignTest.png">
+<img src="docs/UIDesign/UIDesignTest.png">
 
 ### Developer Dependencies
 

@@ -113,7 +113,7 @@ void createTestPNG() {
     SDL_SetRenderTarget(rend, TERRAIN::LOD::LoD3);
     SDL_RenderReadPixels(rend, nullptr, temp->format->format, temp->pixels, temp->pitch);
 
-    IMG_SavePNG(temp, "mapPics/testFile4.png");
+    IMG_SavePNG(temp, "mapDesign/testFile4.png");
 
     SDL_FreeSurface(temp);
     cleanup();
