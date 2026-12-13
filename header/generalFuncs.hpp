@@ -12,6 +12,7 @@
 
 // HEADER
 #include "buildingsClasses.hpp"
+#include "PlayerHeader.hpp"
 #include "terrain/terrainClasses.hpp"
 #include "terrain/advTerrain.hpp"
 #include "generalClasses.hpp"
@@ -116,22 +117,18 @@ namespace TOOLBOX {
 
     // +/- player resources
     inline void updatePlayerRes(
-        const int wood = 0,
-        const int stone = 0,
-        const int steel = 0,
-        const int clothes = 0,
-        const int oil = 0,
-        const int weapons = 0
+        const PLAYER::Resources_Def& updated
         ) {
 
         auto& playerRes {PLAYER::resources};
 
-        playerRes.wood      += wood;
-        playerRes.stone     += stone;
-        playerRes.steel     += steel;
-        playerRes.clothes   += clothes;
-        playerRes.oil       += oil;
-        playerRes.weapons   += weapons;
+        playerRes.wood      += updated.wood;
+        playerRes.stone     += updated.stone;
+        playerRes.steel     += updated.steel;
+        playerRes.clothes   += updated.clothes;
+        playerRes.oil       += updated.oil;
+        playerRes.weapons   += updated.weapons;
+        playerRes.money     += updated.money;
     }
 
     // |============================================|

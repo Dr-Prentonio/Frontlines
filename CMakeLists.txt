@@ -53,6 +53,7 @@ add_executable(strategie_game
         dev/uiFuncsforDev.cpp
 #        dev/readOutput.cpp.bak
         dev/developmentModeFuncs.cpp
+        header/PlayerHeader.hpp
 )
 
 target_link_libraries(strategie_game PRIVATE

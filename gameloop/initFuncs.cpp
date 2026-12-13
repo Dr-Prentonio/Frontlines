@@ -93,7 +93,7 @@ void SDL::MAIN::INIT::terrain() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for terrain init: " + std::to_string(time));
+    LOG::INFO(RED "Milliseconds for terrain init: " + std::to_string(time) + RESET);
 }
 
 // sub terrain init (eg forests)
@@ -113,7 +113,7 @@ void SDL::MAIN::INIT::subTerrain() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for sub terrain init: " + std::to_string(time));
+    LOG::INFO(RED "Milliseconds for sub terrain init: " + std::to_string(time) + RESET);
 }
 
 // makes the map lods
@@ -127,7 +127,7 @@ void SDL::MAIN::INIT::lod() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for LoD making: " + std::to_string(time));
+    LOG::INFO(RED "Milliseconds for LoD making: " + std::to_string(time) + RESET);
 }
 
 // init for building icons
@@ -157,7 +157,7 @@ int SDL::MAIN::INIT::buildings() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for buildings init: " + std::to_string(time));
+    LOG::INFO(RED "Milliseconds for buildings init: " + std::to_string(time) + RESET);
 
     return 0;
 }
@@ -186,7 +186,7 @@ int SDL::MAIN::INIT::ui() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for UI init: " + std::to_string(time));
+    LOG::INFO(RED "Milliseconds for UI init: " + std::to_string(time) + RESET);
 
     return 0;
 }

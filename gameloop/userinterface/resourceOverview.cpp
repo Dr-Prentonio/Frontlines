@@ -4,11 +4,13 @@
 
 #include "../../header/UIClasses.hpp"
 
+// TODO: make the layout for the text from 4x3 to 2x5
 void UI::RESOURCES::GENERAL::draw() {
     SDL_Renderer* rend {SDL::WINDOW::rend};
 
     // used for the big portion of the text
     static SDL_Rect advInfoRect {};
+    static SDL_Rect basicInfoRect {};
 
     // how much space is between rect and screen border
     constexpr int screenOffset {3};
@@ -17,7 +19,7 @@ void UI::RESOURCES::GENERAL::draw() {
         10,
         10,
         advInfoRect.w + advInfoRect.x,
-        100
+        basicInfoRect.h + basicInfoRect.y,
     };
 
     SDL_SetRenderDrawColor(rend, baseColor.r, baseColor.g, baseColor.b, baseColor.a);
@@ -39,13 +41,12 @@ void UI::RESOURCES::GENERAL::draw() {
     //  Text
     //
 
-    static SDL_Rect basicInfoRect {};
-
     // basic infos (eg. citizen)-
     [rend, newRect] {
         const std::string text {
             "Troops: "      + std::to_string(PLAYER::military.troops)           + "\n"
             "Civilians: "   + std::to_string(PLAYER::citizen.citizen)           + "\n"
+            "Money: "       + std::to_string(PLAYER::resources.money)           + "\n"
             "Total Tiles: " + std::to_string(PLAYER::playerTiles.size())
         };
 
@@ -67,10 +68,10 @@ void UI::RESOURCES::GENERAL::draw() {
         constexpr int textSpacing {10};
 
         const SDL_Rect textRect {
-            newRect.x + textSpacing,
-            newRect.y + textSpacing,
-            textWidth,
-            textHeight
+            .x = newRect.x + textSpacing,
+            .y = newRect.y + textSpacing,
+            .w = textWidth,
+            .h = textHeight
         };
 
         SDL_RenderCopy(rend, textTex, nullptr, &textRect);

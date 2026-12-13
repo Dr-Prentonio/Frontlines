@@ -9,14 +9,77 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 
+#include "PlayerHeader.hpp"
+
 #include "glm/glm.hpp"
+
 namespace BUILDING {
 
     // which building is selected in the build menu
     inline int uiBuildingIndex {};
 
+    struct BuildingCosts_Def {
+        int wood, stone, steel, money;
+    };
+
+    // Transforms building costs into player resources
+    PLAYER::Resources_Def costsTransform(BuildingCosts_Def cost);
+
+    // compares the cost to the player res
+    // true if enough resources
+    bool comparePlayerRes(BuildingCosts_Def cost);
+
     namespace FACTORY {
-        enum factoryType {
+
+        // individual cost for the factorys
+        struct Costs {
+
+            const BuildingCosts_Def woodFac {
+                .wood  = 50,
+                .stone = 25,
+                .steel = 25,
+                .money = 150
+            };
+
+            const BuildingCosts_Def stoneFac {
+                .wood  = 70,
+                .stone = 30,
+                .steel = 30,
+                .money = 175
+            };
+
+            const BuildingCosts_Def steelFac {
+                .wood  = 60,
+                .stone = 60,
+                .steel = 60,
+                .money = 200
+            };
+
+            const BuildingCosts_Def clothingFac {
+                .wood  = 50,
+                .stone = 50,
+                .steel = 60,
+                .money = 200
+            };
+
+            const BuildingCosts_Def oilFac {
+                .wood  = 75,
+                .stone = 150,
+                .steel = 250,
+                .money = 800
+            };
+
+            const BuildingCosts_Def weaponFac {
+                .wood = 75,
+                .stone = 150,
+                .steel = 225,
+                .money = 650
+            };
+        };
+
+        constexpr Costs costs {};
+
+        enum class FactoryType {
             clothing = 1,
             wood,
             stone,
@@ -24,8 +87,9 @@ namespace BUILDING {
             oil,
             weapon
         };
+
         struct Building {
-            factoryType facType {clothing}; // Type of factory
+            FactoryType facType {FactoryType::clothing}; // Type of factory
 
             SDL_Texture* facTex {}; // fac tex
             SDL_Rect facRect {}; // pos and width of fac tex
@@ -41,6 +105,7 @@ namespace BUILDING {
             // if the factory is on for example a forest
             bool onSpecField {};
         };
+
         struct Icons {
             SDL_Texture* clothingTex    {};
             SDL_Texture* woodTex        {};
@@ -53,9 +118,18 @@ namespace BUILDING {
         inline Icons icons {};
         inline std::vector<Building> factorys {};
 
+        // Resource Managment
+        void removeResources(FactoryType type);
+
+        // compares factory costs to player resources
+        bool checkForResources(FactoryType type);
+
+        void isOnSpecField(Building& building);
+
+        // general funcs
         int init();
         void mouseClick();
-        void spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug);
+        void spawnNewFac(glm::ivec2 mousePos, FactoryType type);
         void update();
     }
 
@@ -69,6 +143,14 @@ namespace BUILDING {
 
             SDL_Texture* levelTex {};
             SDL_Rect levelRect    {};
+        };
+
+        // definition of the buildings cost
+        constexpr BuildingCosts_Def cost {
+            .wood  = 75,
+            .stone = 75,
+            .steel = 150,
+            .money = 500
         };
 
         // texture of the icon
@@ -96,6 +178,14 @@ namespace BUILDING {
             // level number
             SDL_Texture* levelTex   {};
             SDL_Rect levelRect      {};
+        };
+
+        // Building cost
+        constexpr BuildingCosts_Def cost {
+            .wood  = 150,
+            .stone = 150,
+            .steel = 175,
+            .money = 500
         };
 
         // texture of the icon

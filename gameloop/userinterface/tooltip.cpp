@@ -194,12 +194,15 @@ void UI::TOOLTIP::manager() {
 
             std::string type {};
 
+            using FacType = BUILDING::FACTORY::FactoryType;
+
             switch (factory.facType) {
-                case 1: type = "Clothing";  break;
-                case 2: type = "Wood";      break;
-                case 3: type = "Stone";     break;
-                case 4: type = "Steel";     break;
-                case 5: type = "Oil";       break;
+                case FacType::clothing: type = "Clothing";  break;
+                case FacType::wood:     type = "Wood";      break;
+                case FacType::stone:    type = "Stone";     break;
+                case FacType::steel:    type = "Steel";     break;
+                case FacType::oil:      type = "Oil";       break;
+                case FacType::weapon:   type = "Weapon";    break;
                 default: type = "Unknown"; break;
             }
 

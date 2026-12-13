@@ -25,7 +25,7 @@ void MINING::mouseClick() {
     // forests
     for (const auto forest : TERRAIN::FOLIAGE::FOREST::forestTiles) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, forest) and isOwnedByPlayer(forest, 1)) {
-            TOOLBOX::updatePlayerRes(1, 0, 0, 0, 0, 0);
+            TOOLBOX::updatePlayerRes({.wood = 1});
             finalBreak = true;
             break;
         }
@@ -41,7 +41,7 @@ void MINING::mouseClick() {
             int num = 0;
             if (chance >= 5) num = 1;
 
-            TOOLBOX::updatePlayerRes(0, 1, num, 0, 0, 0);
+            TOOLBOX::updatePlayerRes({.stone = 1, .steel = num});
             finalBreak = true;
             break;
         }

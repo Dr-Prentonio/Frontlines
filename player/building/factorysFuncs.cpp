@@ -43,22 +43,22 @@ void BUILDING::FACTORY::update() {
 
             // apply factory production
             switch (factory.facType) {
-                case clothing:
+                case FactoryType::clothing:
                     playerRes.clothes  += factory.level * 5 * multiplier;
                     break;
-                case wood:
+                case FactoryType::wood:
                     playerRes.wood     += factory.level * 6 * multiplier;
                     break;
-                case stone:
+                case FactoryType::stone:
                     playerRes.stone    += factory.level * 6 * multiplier;
                     break;
-                case steel:
+                case FactoryType::steel:
                     playerRes.steel    += factory.level * 4 * multiplier;
                     break;
-                case oil:
+                case FactoryType::oil:
                     playerRes.oil      += factory.level * 3 * multiplier;
                     break;
-                case weapon:
+                case FactoryType::weapon:
                     playerRes.weapons  += factory.level * 4;
                     break;
                 default: break;
@@ -69,89 +69,180 @@ void BUILDING::FACTORY::update() {
     }
 }
 
-void removeResources(int type) {
+PLAYER::Resources_Def BUILDING::costsTransform(const BuildingCosts_Def cost) {
+    PLAYER::Resources_Def res {};
+
+    res.wood -= cost.wood;
+    res.stone -= cost.stone;
+    res.steel -= cost.steel;
+    res.money -= cost.money;
+
+    return res;
+}
+
+void BUILDING::FACTORY::removeResources(const FactoryType type) {
+
+    using enum FactoryType;
+
     switch (type) {
-        case 1: {
-            TOOLBOX::updatePlayerRes(-20, -20, -50);
+        case clothing: {
+            TOOLBOX::updatePlayerRes(costsTransform(costs.clothingFac));
             break;
         }
-        case 2: {
-            TOOLBOX::updatePlayerRes(-20, -50, -25);
+        case wood: {
+            TOOLBOX::updatePlayerRes(costsTransform(costs.woodFac));
             break;
         }
-        case 3: {
-            TOOLBOX::updatePlayerRes(-30, -20, -50);
+        case stone: {
+            TOOLBOX::updatePlayerRes(costsTransform(costs.stoneFac));
             break;
         }
-        case 4: {
-            TOOLBOX::updatePlayerRes(-30, -50, -50);
+        case steel: {
+            TOOLBOX::updatePlayerRes(costsTransform(costs.steelFac));
             break;
         }
-        case 5: {
-            TOOLBOX::updatePlayerRes(-30, -200, -100);
+        case oil: {
+            TOOLBOX::updatePlayerRes(costsTransform(costs.oilFac));
             break;
         }
-        case 6: {
-            TOOLBOX::updatePlayerRes(-75, -125, -125);
+        case weapon: {
+            TOOLBOX::updatePlayerRes(costsTransform(costs.weaponFac));
             break;
         }
         default: break;
     }
 }
 
-// returns true if not enough resources
-bool checkForResources(int type) {
-    auto& playerRes = PLAYER::resources;
+// returns false if not enough resources are available
+bool BUILDING::comparePlayerRes(const BuildingCosts_Def cost) {
+    const auto &player {PLAYER::resources};
 
-    switch (type) {
-        case 1: {
-            if (playerRes.wood < 20 ||
-                playerRes.stone < 20 ||
-                playerRes.steel < 50) return false;
-            break;
-        }
-        case 2: {
-            if (playerRes.wood < 20 ||
-                playerRes.steel < 25 ||
-                playerRes.stone < 50) return false;
-            break;
-        }
-        case 3: {
-            if (playerRes.wood < 30 ||
-                playerRes.steel < 50 ||
-                playerRes.stone < 20) return false;
-            break;
-        }
-        case 4: {
-            if (playerRes.wood < 30 ||
-                playerRes.steel < 50 ||
-                playerRes.stone < 50) return false;
-            break;
-        }
-        case 5: {
-            if (playerRes.wood < 30 ||
-                playerRes.steel < 100 ||
-                playerRes.stone < 200) return false;
-            break;
-        }
-        case 6: {
-            if (playerRes.wood < 75 ||
-                playerRes.steel < 125 ||
-                playerRes.stone < 125) return false;
-            break;
-        }
-        default: break;
-    }
+    if (player.wood  < cost.wood or
+        player.stone < cost.stone or
+        player.steel < cost.steel or
+        player.money < cost.money) return false;
 
     return true;
 }
 
-void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool debug) {
+// returns true if enough resources
+bool BUILDING::FACTORY::checkForResources(const FactoryType type) {
+    using enum FactoryType;
+
+    // compare the player resources to the factory cost of each type
+    switch (type) {
+        case clothing: {
+            if (comparePlayerRes(costs.clothingFac))
+                return true;
+            break;
+        }
+
+        case wood: {
+            if (comparePlayerRes(costs.woodFac))
+                return true;
+            break;
+        }
+
+        case stone: {
+            if (comparePlayerRes(costs.stoneFac))
+                return true;
+            break;
+        }
+
+        case oil: {
+            if (comparePlayerRes(costs.oilFac))
+                return true;
+            break;
+        }
+
+        case steel: {
+            if (comparePlayerRes(costs.steelFac))
+                return true;
+            break;
+        }
+
+        case weapon: {
+            if (comparePlayerRes(costs.weaponFac))
+                return true;
+            break;
+        }
+
+        default: break;
+    }
+
+    return false;
+}
+
+void BUILDING::FACTORY::isOnSpecField(Building &building) {
+    using enum FactoryType;
+
+    switch (building.facType) {
+        case clothing: {
+            PLAYER::factorys.clothesFactorys++;
+            for (const auto& cotton : TERRAIN::FOLIAGE::COTTON::cottonTiles) {
+                if (TOOLBOX::checkHitboxCollision(building.hitbox, cotton)) {
+                    building.onSpecField = true;
+                    break;
+                }
+            }
+
+            break;
+        }
+        case wood: {
+            PLAYER::factorys.woodFactorys++;
+            for (const auto& forest : TERRAIN::FOLIAGE::FOREST::forestTiles) {
+                if (TOOLBOX::checkHitboxCollision(building.hitbox, forest)) {
+                    building.onSpecField = true;
+                    break;
+                }
+            }
+            break;
+        }
+        case stone: {
+            PLAYER::factorys.stoneFactorys++;
+            for (const auto& stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
+                if (TOOLBOX::checkHitboxCollision(building.hitbox, stone)) {
+                    building.onSpecField = true;
+                    break;
+                }
+            }
+            break;
+        }
+        case steel: {
+            PLAYER::factorys.steelFactorys++;
+            for (const auto& stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
+                if (TOOLBOX::checkHitboxCollision(building.hitbox, stone)) {
+                    building.onSpecField = true;
+                    break;
+                }
+            }
+            break;
+        }
+        case oil: {
+            PLAYER::factorys.oilFactorys++;
+            for (const auto& oil : TERRAIN::FOLIAGE::OIL::oilTiles) {
+                if (TOOLBOX::checkHitboxCollision(building.hitbox, oil)) {
+                    building.onSpecField = true;
+                    break;
+                }
+            }
+            break;
+        }
+        case weapon: {
+            PLAYER::factorys.weaponFactorys++;
+        }
+        default: break;
+    }
+}
+
+void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, FactoryType type) {
     // make new building
     Building building {};
 
     building.facType = type;
-    SDL_Texture* temp {};          // temp storage for tex
+    SDL_Texture* temp {}; // temp storage for tex
+
+    using enum FactoryType;
 
     // select the correct tex type
     switch (type) {
@@ -180,85 +271,34 @@ void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool 
     };
 
     // make factory hitbox
+    constexpr int offset {10};
+
     building.hitbox = {
-        tempPos.x - 20,
-        tempPos.y - 20,
-        width + 40,
-        height + 40
+        tempPos.x - offset,
+        tempPos.y - offset,
+        width  + offset * 2,
+        height + offset * 2
     };
 
     // check for colliding hitboxes
-    for (const auto boo : factorys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, boo.hitbox)) return;
+    for (const auto& factories : factorys) {
+        if (TOOLBOX::checkHitboxCollision(building.hitbox, factories.hitbox)) return;
     }
-    for (const auto foo : CITY::citys) {
-        if (TOOLBOX::checkHitboxCollision(building.hitbox, foo.hitbox)) return;
+    for (const auto& cities : CITY::citys) {
+        if (TOOLBOX::checkHitboxCollision(building.hitbox, cities.hitbox)) return;
+    }
+    for (const auto& camps : MILITARYCAMP::camps) {
+        if (TOOLBOX::checkHitboxCollision(building.hitbox, camps.hitbox)) return;
     }
 
     // get player resources
     if (PLAYER::citizen.citizen < 75) return;
     if (!checkForResources(type)) return;
 
-    // update player
     PLAYER::citizen.citizen -= 75;
 
-    switch (type) {
-        case 1: {
-            PLAYER::factorys.clothesFactorys++;
-            for (const auto cotton : TERRAIN::FOLIAGE::COTTON::cottonTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, cotton)) {
-                    building.onSpecField = true;
-                    break;
-                }
-            }
-
-            break;
-        }
-        case 2: {
-            PLAYER::factorys.woodFactorys++;
-            for (const auto forest : TERRAIN::FOLIAGE::FOREST::forestTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, forest)) {
-                    building.onSpecField = true;
-                    break;
-                }
-            }
-            break;
-        }
-        case 3: {
-            PLAYER::factorys.stoneFactorys++;
-            for (const auto stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, stone)) {
-                    building.onSpecField = true;
-                    break;
-                }
-            }
-            break;
-        }
-        case 4: {
-            PLAYER::factorys.steelFactorys++;
-            for (const auto stone : TERRAIN::FOLIAGE::STONE::stoneTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, stone)) {
-                    building.onSpecField = true;
-                    break;
-                }
-            }
-            break;
-        }
-        case 5: {
-            PLAYER::factorys.oilFactorys++;
-            for (const auto oil : TERRAIN::FOLIAGE::OIL::oilTiles) {
-                if (TOOLBOX::checkHitboxCollision(building.hitbox, oil)) {
-                    building.onSpecField = true;
-                    break;
-                }
-            }
-            break;
-        }
-        case 6: {
-            PLAYER::factorys.weaponFactorys++;
-        }
-        default: break;
-    }
+    // check if fac is on specialized fields
+    isOnSpecField(building);
 
     removeResources(type);
 
@@ -287,15 +327,16 @@ void BUILDING::FACTORY::spawnNewFac(glm::ivec2 mousePos, factoryType type, bool 
 }
 
 void BUILDING::FACTORY::mouseClick() {
-    glm::ivec2 mousePos     = TOOLBOX::findMousePos();
+    glm::ivec2 mousePos = TOOLBOX::findMousePos();
     glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
-    for (const auto city : CITY::citys) {
+    // hitbox check
+    for (const auto& city : CITY::citys) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, city.hitbox)) {
             return;
         }
     }
-    for (const auto camp : MILITARYCAMP::camps) {
+    for (const auto& camp : MILITARYCAMP::camps) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, camp.hitbox)) {
             return;
         }
@@ -317,13 +358,16 @@ void BUILDING::FACTORY::mouseClick() {
             // update player
             PLAYER::citizen.citizen -= 75;
 
+            // shortes the enum
+            using enum FactoryType;
+
             switch (building.facType) {
-                case 1: PLAYER::factorys.clothesFactorys++;  break;
-                case 2: PLAYER::factorys.woodFactorys++;     break;
-                case 3: PLAYER::factorys.stoneFactorys++;    break;
-                case 4: PLAYER::factorys.steelFactorys++;    break;
-                case 5: PLAYER::factorys.oilFactorys++;      break;
-                case 6: PLAYER::factorys.weaponFactorys++;   break;
+                case clothing: PLAYER::factorys.clothesFactorys++;  break;
+                case wood:     PLAYER::factorys.woodFactorys++;     break;
+                case stone:    PLAYER::factorys.stoneFactorys++;    break;
+                case steel:    PLAYER::factorys.steelFactorys++;    break;
+                case oil:      PLAYER::factorys.oilFactorys++;      break;
+                case weapon:   PLAYER::factorys.weaponFactorys++;   break;
                 default: break;
             }
 
@@ -335,14 +379,14 @@ void BUILDING::FACTORY::mouseClick() {
                 building.levelTex
                 );
 
-            removeResources(static_cast<int>(building.facType));
+            removeResources(building.facType);
         }
     }
 
-    int index = TOOLBOX::findMouseIndex();
+    const int index = TOOLBOX::findMouseIndex();
 
     if (TERRITORY::layer[index].ownerID != 1) return;
 
     // if there isnt a factory then spawn a new one
-    spawnNewFac(mousePos, static_cast<factoryType>(uiBuildingIndex), false);
+    spawnNewFac(mousePos, static_cast<FactoryType>(uiBuildingIndex));
 }

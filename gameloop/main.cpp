@@ -77,6 +77,7 @@ int devmodeManager() {
         res.stone   = amount;
         res.wood    = amount;
         res.weapons = amount;
+        res.money   = amount;
 
         PLAYER::citizen.citizen = amount;
         PLAYER::military.troops = amount;
@@ -90,6 +91,33 @@ int devmodeManager() {
     SDL_SetWindowTitle(SDL::WINDOW::win, SDL::WINDOW::title);
 
     return 0;
+}
+
+// this func ends the game and saves the current map as an png
+void createTestPNG() {
+    SDL_Renderer* rend {SDL::WINDOW::rend};
+
+    int width, height;
+    SDL_QueryTexture(TERRAIN::LOD::LoD3, nullptr, nullptr, &width, &height);
+
+    SDL_Surface* temp = SDL_CreateRGBSurfaceWithFormat(
+        0,
+        width,
+        height,
+        32,
+        SDL_PIXELFORMAT_RGBA8888);
+    if (temp == nullptr) {
+        LOG::INIT_ERR("Failed to create surface");
+    }
+
+    SDL_SetRenderTarget(rend, TERRAIN::LOD::LoD3);
+    SDL_RenderReadPixels(rend, nullptr, temp->format->format, temp->pixels, temp->pitch);
+
+    IMG_SavePNG(temp, "mapPics/testFile4.png");
+
+    SDL_FreeSurface(temp);
+    cleanup();
+    exit(0);
 }
 
 int main() {
@@ -131,6 +159,8 @@ int main() {
     // generate lods and minimaps
     SDL::MAIN::INIT::lod();
 
+    // createTestPNG();
+
     // setup the player territory layer
     TERRITORY::setupLayer();
 
@@ -163,7 +193,7 @@ int main() {
 
         // delta frame
         newFrame = SDL_GetPerformanceCounter();
-        SDL::MAIN::deltaTime = (float)(newFrame - lastFrame) / (float) SDL_GetPerformanceFrequency();
+        SDL::MAIN::deltaTime = (float)(newFrame - lastFrame) / (float)SDL_GetPerformanceFrequency();
         lastFrame = newFrame;
 
         while (SDL_PollEvent(&event)) {

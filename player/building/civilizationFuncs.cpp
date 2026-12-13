@@ -34,19 +34,18 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
         (mousePos.y * ADV_TERRAIN::tileSize) - height / 2,
     };
 
-    // make factory hitbox
+    constexpr int offset {15};
+
+    // make city hitbox
     building.hitbox = {
-        tempPos.x - 20,
-        tempPos.y - 20,
-        width + 40,
-        height + 40
+        tempPos.x - offset,
+        tempPos.y - offset,
+        width  + offset * 2,
+        height + offset * 2
     };
 
     // check player rec
-    auto& playerRes = PLAYER::resources;
-    if (75 > playerRes.steel or
-        75 > playerRes.stone or
-        50 > playerRes.wood) return;
+    if (!comparePlayerRes(cost)) return;
 
     // check for collisions
     for (const auto boo : FACTORY::factorys) {
@@ -57,10 +56,10 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
     }
 
     // update player
-    PLAYER::citizen.citysTotal++;
-    PLAYER::citizen.citizen += 400;
+    ++PLAYER::citizen.citysTotal;
+    PLAYER::citizen.citizen += 100;
 
-    TOOLBOX::updatePlayerRes(-50, -75, -75);
+    TOOLBOX::updatePlayerRes(costsTransform(cost));
 
     // |============|
     // |    Draw    |
@@ -105,17 +104,13 @@ void BUILDING::CITY::mouseClick() {
     // if theres a city -> level up city
     for (auto& city : citys) {
         if (TOOLBOX::checkMouseCollision(mouseGridPos, city.hitbox)) {
-            auto& playerRes = PLAYER::resources;
-
             // checks if player has enough resources
-            if (75 > playerRes.steel or
-                75 > playerRes.stone or
-                50 > playerRes.wood) return;
+            if (!comparePlayerRes(cost)) return;
 
             // update player
-            TOOLBOX::updatePlayerRes(-50, -75, -75);
+            TOOLBOX::updatePlayerRes(costsTransform(cost));
 
-            city.level++;
+            ++city.level;
 
             PLAYER::citizen.citysTotal++;
             PLAYER::citizen.citizen += 400;
@@ -165,18 +160,14 @@ int BUILDING::MILITARYCAMP::init() {
 }
 
 void BUILDING::MILITARYCAMP::levelUp(auto& curCamp) {
-    // get the resources the player cur has
-    auto& playerRes {PLAYER::resources};
-    if (playerRes.stone < 100 or
-        playerRes.steel < 150 or
-        playerRes.wood < 125) return;
+    if (!comparePlayerRes(cost)) return;
 
     // remove resources from player
-    TOOLBOX::updatePlayerRes(-125, -100, -100);
+    TOOLBOX::updatePlayerRes(costsTransform(cost));
 
     // upgrade level
-    curCamp.level++;
-    PLAYER::military.militaryCamps++;
+    ++curCamp.level;
+    ++PLAYER::military.militaryCamps;
 
     // update counter
     TOOLBOX::updateBuildingLevelCounter(
@@ -225,19 +216,17 @@ void BUILDING::MILITARYCAMP::spawnNew() {
         (mousePos.y * ADV_TERRAIN::tileSize) - height / 2,
     };
 
-    // make factory hitbox
+    constexpr int offset {10};
+
     building.hitbox = {
-        tempPos.x - 20,
-        tempPos.y - 20,
-        width + 40,
-        height + 40
+        tempPos.x - offset,
+        tempPos.y - offset,
+        width  + offset,
+        height + offset
     };
 
     // check player rec
-    auto& playerRes = PLAYER::resources;
-    if (150 > playerRes.steel or
-        100 > playerRes.stone or
-        125 > playerRes.wood) return;
+    if (!comparePlayerRes(cost)) return;
 
     // check for collisions
     for (const auto boo : FACTORY::factorys) {
@@ -248,11 +237,9 @@ void BUILDING::MILITARYCAMP::spawnNew() {
     }
 
     // update player
-    PLAYER::military.militaryCamps++;
+    ++PLAYER::military.militaryCamps;
 
-    playerRes.stone -= 100;
-    playerRes.steel -= 150;
-    playerRes.wood  -= 125;
+    TOOLBOX::updatePlayerRes(costsTransform(cost));
 
     // |============|
     // |    Draw    |
