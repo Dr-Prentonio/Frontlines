@@ -2,9 +2,16 @@
 
 Idea: I thought the game 'Open Front' was very easy and just a fancier clicker game, so I wanted to make a game with way more depth so that it's an actual real-time strategy game.
 
-### Ingame
+### Map
+This is how the map looks like.
 
-<img width="1917" height="1075" alt="image" src="https://github.com/user-attachments/assets/d6226833-667a-457e-a215-02f1c12d3143" />
+<img src="test/mapPics/testFile1.png">
+
+### UI Design   
+
+That's how the game actually looks at the moment
+
+<img src="test/UIDesign/UIDesignTest.png">
 
 ### Developer Dependencies
 
