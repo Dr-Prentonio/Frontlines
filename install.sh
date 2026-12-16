@@ -11,15 +11,11 @@ sudo apt-get update
 echo "installing build tools"
 sudo apt-get install -y git build-essential cmake libglm-dev libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev
 
-# getting compiler version
-version=$(c++ -dumpversion | cut -d"." -f1)
-
-if [ "$version" -lt 16 ]; then
-  echo "GCC Version is NOT 16 or newer, cant compile, aborting"
-  exit 1
-else
-  echo "GCC Version is 16 or higher, proceeding"
-fi
+# installing newest compiler
+sudo apt install -y software-properties-common
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y
+sudo apt update
+sudo apt install -y gcc-16 g++-16
 
 # git
 echo "getting repo"
@@ -29,7 +25,7 @@ cd Frontlines
 # build
 mkdir -p build
 cd build
-cmake ..
+cmake -DCMAKE_C_COMPILER=gcc-16 -DCMAKE_CXX_COMPILER=g++-16 ..
 cmake --build . -j$(nproc)
 
 # making game dir
