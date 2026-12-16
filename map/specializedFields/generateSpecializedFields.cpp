@@ -86,8 +86,8 @@ namespace LOCAL {
 
                     glm::ivec2 kniga {noiseCords};
 
-                    constexpr glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
-                    constexpr int tileSize {ADV_TERRAIN::tileSize};
+                    const glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
+                    const int tileSize {ADV_TERRAIN::tileSize};
 
                     // safety check
                     if (kniga.x < 0 ||

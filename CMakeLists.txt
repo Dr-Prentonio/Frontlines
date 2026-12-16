@@ -13,7 +13,7 @@ add_executable(strategie_game
 
         # GAME LOOP RELATED
         gameloop/main.cpp
-        gameloop/initFuncs.cpp
+        gameloop/init/initFuncs.cpp
         gameloop/drawScene.cpp
         gameloop/inputFuncs.cpp
         gameloop/userinterface/uiFuncs.cpp
@@ -54,6 +54,8 @@ add_executable(strategie_game
         # DEV FUNCS
         dev/uiFuncsforDev.cpp
         dev/developmentModeFuncs.cpp
+        gameloop/init/readingConfig.cpp
+        header/toolbox/tomlHelpers.hpp
 
 )
 

@@ -144,6 +144,13 @@ int main() {
             LOG::ERR("Devmode error, starting game init");
     }
 
+    // |============================|
+    // |    Reading Config Files    |
+    // |============================|
+
+    // reading config files for terrain systems
+    SDL::MAIN::INIT::readTerrainConfig();
+
     // |=================|
     // |    Map Setup    |
     // |=================|

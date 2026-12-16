@@ -1,0 +1,70 @@
+# settings file for terrain system
+
+# general settings for terrain
+[general]
+    mapSize             = [1024, 512]   # mapSize in pixels
+    tileSize            = 32            # tile size without zoom factor in pixel
+    genericZoom         = 0.1           # the zoom thats always applyed
+    perlinNoiseScale    = 0.04          # perlin noise scale of the base layer (grass)
+
+# settings for lakes
+[water.lake]
+    [water.lake.general]
+        amount   = 20                   # amount of lakes that are being spawned
+        size     = 25                   # the avg size of the lakes (is being manipulated by shape)
+    [water.lake.shape]
+        perlinScale     = 0.075         # the scale of the perlin noise
+        smoothness       = 8.5           # smoothned of the edges
+        rotationOffset  = [0.85, 1.25]  # offset for the rotation
+        sizeOffset      = [0.8, 1.2]    # setting for the randomized size
+    [water.lake.shore]
+        width      = 5                  # avg shoreline width
+        multiplier = [0.8, 1.2]         # settings for randomized shoreline
+    [water.lake.shallowWater]
+        width       = 10                # avg width for the shallow water
+        multiplier  = [0.8, 1.2]        # settings for randomized shallwo water
+
+# settings for oceans
+[water.ocean]
+    [water.ocean.general]
+        amount   = 3                    # amount of oceans that are being spawned
+        size     = 85                   # the avg size of one ocean (is being manipulated by shape)
+    [water.ocean.shape]
+        perlinScale     = 0.055         # the scale of the perlin noise
+        smoothness       = 10.5          # smoothnes of the edges
+        rotationOffset  = [0.2, 1.8]    # offset for the rotation
+        sizeOffset      = [0.8, 1.5]    # setting for the randomized size
+    [water.ocean.shore]
+        width      = 6                  # avg shoreline width
+        multiplier = [1.0, 1.2]         # settings for randomized shoreline
+    [water.ocean.shallowWater]
+        width       = 15                # avg width for the shallow water
+        multiplier  = [0.8, 1.2]        # settings for randomized shallwo water
+
+# setting for deserts
+[desert]
+    [desert.general]
+        amount  = 2                     # the amount of deserts
+        size    = 60                    # the avg size of deserts
+    [desert.shape]
+        perlinScale     = 0.08          # the scale of the perlin noise
+        smoothness       = 10.5         # smoothnes of the edges
+        rotationOffset  = [0.3, 1.8]    # offset for the rotation
+        sizeOffset      = [1.0, 1.3]    # setting for the randomized size
+
+# setting for mountains
+[mountain]
+    [mountain.general]
+        amount   = 2                    # amount of mountains that are being spawned
+        size     = 40                   # the avg size of a mountain (is being manipulated by shape)
+    [mountain.shape]
+        perlinScale     = 0.055         # the scale of the perlin noise
+        smoothness       = 10.5          # smoothnes of the edges
+        rotationOffset  = [0.2, 1.8]    # offset for the rotation
+        sizeOffset      = [0.8, 1.5]    # setting for the randomized size
+    [mountain.low]
+        width      = 6                  # the size of the lower mountain part
+        multiplier = [1.0, 1.2]         # randomizer settings for a difrent width
+    [mountain.high]
+        width       = 15                # width of the higher mountain part
+        multiplier  = [0.8, 1.2]        # settings for randomized higher mountain part

@@ -1,13 +1,13 @@
-#include "../header/generalClasses.hpp"
+#include "../../header/generalClasses.hpp"
 
-#include "../header/terrain/advTerrain.hpp"
-#include "../header/terrain/terrainClasses.hpp"
+#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
 
 #include <random>
 
-#include "../header/UIClasses.hpp"
-#include "../header/debugLogging.hpp"
-#include "../header/toolbox/textureRelated.hpp"
+#include "../../header/UIClasses.hpp"
+#include "../../header/debugLogging.hpp"
+#include "../../header/toolbox/textureRelated.hpp"
 
 int SDL::WINDOW::init() {
 

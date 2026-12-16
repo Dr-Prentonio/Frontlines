@@ -11,8 +11,8 @@
 void TERRITORY::setupLayer() {
     LOG::INFO("Setup for secondary layer < STARTED >");
 
-    constexpr glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
-    constexpr int tileSize {ADV_TERRAIN::tileSize};
+    const glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
+    const int tileSize {ADV_TERRAIN::tileSize};
 
     // assign new layer same pos and sizes
     for (int y = {}; y < mapSize.y; y++) {

@@ -17,8 +17,8 @@ namespace TOOLBOX::MOUSE {
 
     inline glm::ivec2 findMouseTile() {
         // constants
-        static constexpr float tileSize = ADV_TERRAIN::tileSize;
-        static constexpr float genericZoom = ADV_TERRAIN::genericZoom;
+        static const float tileSize = ADV_TERRAIN::tileSize;
+        static const float genericZoom = ADV_TERRAIN::genericZoom;
 
         glm::ivec2 mousePos {};
         SDL_GetMouseState(&mousePos.x, &mousePos.y);

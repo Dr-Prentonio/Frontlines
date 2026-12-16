@@ -56,12 +56,15 @@ namespace SDL {
             int buildings();
             int ui();
 
+            void readTerrainConfig();
+
             inline uint32_t totalTime {};
         }
     }
 }
 
 // definition of the firste few colors
+// TODO: add a config for colors and make it so that you can choose your color
 #define Red         (SDL_Color){245, 0, 0, 125};
 #define Red_Border  (SDL_Color){245, 200, 200, 125};
 #define Clear       (SDL_Color){0, 0, 0, 0};
@@ -69,9 +72,9 @@ namespace SDL {
 // territory asignment
 namespace TERRITORY {
     struct territoryTile {
-        SDL_Rect rect {};  // size and pos of the tile
+        SDL_Rect rect {};           // size and pos of the tile
         SDL_Color color = Clear;    // color of the field
-        int ownerID {};    // the owner of this field
+        int ownerID {};             // the owner of this field
     };
 
     inline std::vector<territoryTile> layer {};
@@ -90,6 +93,5 @@ namespace TERRITORY {
 namespace MINING {
     void mouseClick();
 }
-
 
 #endif //STRATEGIE_GAME_GENERALCLASSES_HPP
