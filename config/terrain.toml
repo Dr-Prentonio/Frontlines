@@ -5,7 +5,7 @@
     mapSize             = [1024, 512]   # mapSize in pixels
     tileSize            = 32            # tile size without zoom factor in pixel
     genericZoom         = 0.1           # the zoom thats always applyed
-    perlinNoiseScale    = 0.04          # perlin noise scale of the base layer (grass)
+    perlinNoiseScale    = 0.06          # perlin noise scale of the base layer (grass)
 
 # settings for lakes
 [water.lake]
@@ -28,12 +28,12 @@
 [water.ocean]
     [water.ocean.general]
         amount   = 3                    # amount of oceans that are being spawned
-        size     = 85                   # the avg size of one ocean (is being manipulated by shape)
+        size     = 95                   # the avg size of one ocean (is being manipulated by shape)
     [water.ocean.shape]
-        perlinScale     = 0.055         # the scale of the perlin noise
-        smoothness       = 10.5          # smoothnes of the edges
+        perlinScale     = 0.05          # the scale of the perlin noise
+        smoothness      = 6.5           # smoothnes of the edges
         rotationOffset  = [0.2, 1.8]    # offset for the rotation
-        sizeOffset      = [0.8, 1.5]    # setting for the randomized size
+        sizeOffset      = [0.8, 1.0]    # setting for the randomized size
     [water.ocean.shore]
         width      = 6                  # avg shoreline width
         multiplier = [1.0, 1.2]         # settings for randomized shoreline
