@@ -6,7 +6,7 @@
 #define STRATEGIE_GAME_COLLISION_HPP
 
 #include <SDL2/SDL.h>
-#include "../terrain/advTerrain.hpp"
+#include "../map/advTerrain.hpp"
 
 namespace TOOLBOX::COLLISION {
 

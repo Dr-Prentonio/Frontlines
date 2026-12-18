@@ -2,11 +2,11 @@
 // Created by tobias on 18.10.26.
 //
 
-#include "../../header/buildingsClasses.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/debugLogging.hpp"
+#include "../../header/player/buildingsClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
 #include "../../header/toolbox/textureRelated.hpp"
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/map/advTerrain.hpp"
 #include "../../header/toolbox/collision.hpp"
 #include "../../header/toolbox/mouse.hpp"
 #include "../../header/toolbox/randomGen.hpp"

@@ -2,17 +2,17 @@
 // Created by tobias on 15.11.26.
 //
 
-#include "../header/generalClasses.hpp"
-#include "../header/terrain/terrainClasses.hpp"
-#include "../header/terrain/advTerrain.hpp"
+#include "../header/misc/generalClasses.hpp"
+#include "../header/map/terrainClasses.hpp"
+#include "../header/map/advTerrain.hpp"
 #include "../header/toolbox/collision.hpp"
 #include "../header/toolbox/mouse.hpp"
 #include "../header/toolbox/randomGen.hpp"
 #include "../header/toolbox/uncatagorized.hpp"
 
 void MINING::mouseClick() {
-    glm::ivec2 mousePos     = TOOLBOX::MOUSE::findMousePos();
-    glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
+    const glm::ivec2 mousePos     = TOOLBOX::MOUSE::findMousePos();
+    const glm::ivec2 mouseGridPos {mousePos * ADV_TERRAIN::tileSize};
 
     bool finalBreak {};
 

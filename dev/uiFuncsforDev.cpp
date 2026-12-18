@@ -2,8 +2,8 @@
 // Created by tobias on 23.10.26.
 //
 
-#include "../header/debugLogging.hpp"
-#include "../header/devModeClasses.hpp"
+#include "../header/dev/debugLogging.hpp"
+#include "../header/dev/devModeClasses.hpp"
 
 void DEVMODE::UI::drawCheckBox(
     SDL_Renderer* rend,

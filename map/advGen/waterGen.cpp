@@ -2,9 +2,9 @@
 // Created by tobias on 23.11.26.
 //
 
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/map/advTerrain.hpp"
 #include "../../header/toolbox/randomGen.hpp"
-#include "../../header/debugLogging.hpp"
+#include "../../header/dev/debugLogging.hpp"
 
 #include <glm/gtc/noise.hpp>
 

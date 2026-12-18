@@ -8,11 +8,9 @@
 // SDL2 Includes
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
-#include <SDL2/SDL_image.h>
 
 #include <iostream>
 
-#include "generalClasses.hpp"
 #include "glm/glm.hpp"
 
 // TODO: Cleanup this namespace

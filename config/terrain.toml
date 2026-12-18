@@ -1,6 +1,6 @@
-# settings file for terrain system
+# settings file for map system
 
-# general settings for terrain
+# general settings for map
 [general]
     mapSize             = [1024, 512]   # mapSize in pixels
     tileSize            = 32            # tile size without zoom factor in pixel

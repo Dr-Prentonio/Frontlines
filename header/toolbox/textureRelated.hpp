@@ -6,8 +6,8 @@
 #define STRATEGIE_GAME_TEXTURERELATED_HPP
 
 #include <SDL2/SDL.h>
-#include "../debugLogging.hpp"
-#include "../UIClasses.hpp"
+#include "../dev/debugLogging.hpp"
+#include "../misc/UIClasses.hpp"
 
 namespace TOOLBOX::TEX_RELATED {
 

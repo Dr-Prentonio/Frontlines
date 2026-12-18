@@ -4,18 +4,86 @@
 #include <SDL2/SDL.h>
 
 // own classes
-#include "../header/generalClasses.hpp"
-#include "../header/buildingsClasses.hpp"
-#include "../header/devModeClasses.hpp"
-#include "../header/debugLogging.hpp"
-#include "../header/terrain/terrainClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/player/buildingsClasses.hpp"
+#include "../../header/dev/devModeClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/misc/mainmenu.hpp"
+#include "../../header/map/terrainClasses.hpp"
 
 //
 // GRR FOR loops Very VERRY bad grr
 //
 
+namespace {
+    int devmodeManager() {
+        // init
+        if (DEVMODE::init() != 0) {
+            LOG::INIT_ERR("Devmode couldnt be initialized");
+            return -1;
+        }
+
+        LOG::INIT_SUCCESS("Devmode initialized and starting");
+
+        DEVMODE::loop();
+
+        if (DEVMODE::UI::checkBoxes.at(0).checked) {
+            auto& res = PLAYER::resources;
+
+            // amount of everything
+            constexpr int amount = 1'000'000;
+
+            // res
+            res.clothes = amount;
+            res.oil     = amount;
+            res.steel   = amount;
+            res.stone   = amount;
+            res.wood    = amount;
+            res.weapons = amount;
+            res.money   = amount;
+
+            PLAYER::citizen.citizen = amount;
+            PLAYER::military.troops = amount;
+        }
+
+        LOG::INFO("Devmode stoped, starting Game");
+
+        // set the window back to its original size
+        SDL_SetWindowSize(SDL::WINDOW::win, SDL::WINDOW::scale.x, SDL::WINDOW::scale.y);
+        SDL_SetWindowPosition(SDL::WINDOW::win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+        SDL_SetWindowTitle(SDL::WINDOW::win, SDL::WINDOW::title);
+
+        return 0;
+    }
+
+    // this func ends the game and saves the current map as an png
+    void createTestPNG() {
+        SDL_Renderer* rend {SDL::WINDOW::rend};
+
+        int width, height;
+        SDL_QueryTexture(TERRAIN::LOD::LoD3, nullptr, nullptr, &width, &height);
+
+        SDL_Surface* temp = SDL_CreateRGBSurfaceWithFormat(
+            0,
+            width,
+            height,
+            32,
+            SDL_PIXELFORMAT_RGBA8888);
+        if (temp == nullptr) {
+            LOG::INIT_ERR("Failed to create surface");
+        }
+
+        SDL_SetRenderTarget(rend, TERRAIN::LOD::LoD3);
+        SDL_RenderReadPixels(rend, nullptr, temp->format->format, temp->pixels, temp->pitch);
+
+        IMG_SavePNG(temp, "docs/mapDesign/testFile5.png");
+
+        SDL_FreeSurface(temp);
+    }
+}
+
 // cleanup func
-void cleanup() {
+void SDL::MAIN::cleanup() {
     LOG::INFO("Cleaning Up");
 
     SDL_DestroyTexture(TERRITORY::layerTexture);
@@ -34,7 +102,7 @@ void cleanup() {
     SDL_DestroyTexture(BUILDING::CITY::cityTex);
     SDL_DestroyTexture(BUILDING::MILITARYCAMP::campTex);
 
-    // free terrain icons
+    // free map icons
     SDL_DestroyTexture(TERRAIN::FOLIAGE::GENERAL::textures.cotton);
     SDL_DestroyTexture(TERRAIN::FOLIAGE::GENERAL::textures.spruce);
     SDL_DestroyTexture(TERRAIN::FOLIAGE::GENERAL::textures.oak);
@@ -45,83 +113,19 @@ void cleanup() {
     SDL_DestroyTexture(UI::TOOL::BUILDTOOL::textures.city);
     SDL_DestroyTexture(UI::TOOL::BUILDTOOL::textures.factory);
 
-    SDL_DestroyRenderer(SDL::WINDOW::rend);
-    SDL_DestroyWindow(SDL::WINDOW::win);
+    SDL_DestroyRenderer(WINDOW::rend);
+    SDL_DestroyWindow(WINDOW::win);
 
     LOG::INFO("Cleaning up done");
 }
 
-int devmodeManager() {
-    // init
-    if (DEVMODE::init() != 0) {
-        LOG::INIT_ERR("Devmode couldnt be initialized");
-        return -1;
-    }
-
-    LOG::INIT_SUCCESS("Devmode initialized and starting");
-
-    DEVMODE::loop();
-
-    if (DEVMODE::UI::checkBoxes.at(0).checked) {
-        auto& res = PLAYER::resources;
-
-        // amount of everything
-        constexpr int amount = 1'000'000;
-
-        // res
-        res.clothes = amount;
-        res.oil     = amount;
-        res.steel   = amount;
-        res.stone   = amount;
-        res.wood    = amount;
-        res.weapons = amount;
-        res.money   = amount;
-
-        PLAYER::citizen.citizen = amount;
-        PLAYER::military.troops = amount;
-    }
-
-    LOG::INFO("Devmode stoped, starting Game");
-
-    // set the window back to its original size
-    SDL_SetWindowSize(SDL::WINDOW::win, SDL::WINDOW::scale.x, SDL::WINDOW::scale.y);
-    SDL_SetWindowPosition(SDL::WINDOW::win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-    SDL_SetWindowTitle(SDL::WINDOW::win, SDL::WINDOW::title);
-
-    return 0;
-}
-
-// this func ends the game and saves the current map as an png
-void createTestPNG() {
-    SDL_Renderer* rend {SDL::WINDOW::rend};
-
-    int width, height;
-    SDL_QueryTexture(TERRAIN::LOD::LoD3, nullptr, nullptr, &width, &height);
-
-    SDL_Surface* temp = SDL_CreateRGBSurfaceWithFormat(
-        0,
-        width,
-        height,
-        32,
-        SDL_PIXELFORMAT_RGBA8888);
-    if (temp == nullptr) {
-        LOG::INIT_ERR("Failed to create surface");
-    }
-
-    SDL_SetRenderTarget(rend, TERRAIN::LOD::LoD3);
-    SDL_RenderReadPixels(rend, nullptr, temp->format->format, temp->pixels, temp->pitch);
-
-    IMG_SavePNG(temp, "docs/mapDesign/testFile5.png");
-
-    SDL_FreeSurface(temp);
-    cleanup();
-    exit(0);
-}
-
 int main() {
 
-    bool run {true};    // main game loop
-    bool devMode {true}; // enable / disable the developer Mode
+    bool run {true};                // main game loop
+    bool devMode {true};            // enable / disable the developer Mode
+    bool createMapPNG {false};      // enable / disable printing the map tex as an image
+    bool startInMainMenu {false};   // enable / disable the main menu uppon startup
+
     SDL_Event event {};
 
     // |=============================|
@@ -140,22 +144,36 @@ int main() {
 
     // developer mode (has its own rend and window)
     if (devMode) {
-        if (devmodeManager() != 0)
+        if (devmodeManager() != 0) {
             LOG::ERR("Devmode error, starting game init");
+        }
+    }
+
+    // |===================================|
+    // |    Starting into the main menu    |
+    // |===================================|
+
+    // uses the renderer and same window
+    if (startInMainMenu) {
+        if (MAIN_MENU::loop() != 0) {
+            LOG::INFO("Main menu called closing game");
+            SDL::MAIN::cleanup();
+            return 0;
+        }
     }
 
     // |============================|
     // |    Reading Config Files    |
     // |============================|
 
-    // reading config files for terrain systems
+    // reading config files for map systems
     SDL::MAIN::INIT::readTerrainConfig();
 
     // |=================|
     // |    Map Setup    |
     // |=================|
 
-    // terrain init (new)
+    // map init (new)
     SDL::MAIN::INIT::terrain();
 
     // generate random forests etc
@@ -164,7 +182,8 @@ int main() {
     // generate lods and minimaps
     SDL::MAIN::INIT::lod();
 
-    // createTestPNG();
+    // creates an png of the maps texture
+    if (createMapPNG) createTestPNG();
 
     // setup the player territory layer
     TERRITORY::setupLayer();
@@ -183,6 +202,7 @@ int main() {
     // ui inits
     if (SDL::MAIN::INIT::ui() != 0) return -1;
 
+    SDL::MAIN::INIT::makePlayerResources();
 
     // total time review
     LOG::INFO("Init Done, total time took: " RED + std::to_string(SDL::MAIN::INIT::totalTime) + "ms");
@@ -224,7 +244,7 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(8));
     }
 
-    cleanup();
+    SDL::MAIN::cleanup();
 
     return 0;
 }

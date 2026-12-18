@@ -1,6 +1,6 @@
-#include "../header/generalClasses.hpp"
-#include "../header/UIClasses.hpp"
-#include "../header/buildingsClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/player/buildingsClasses.hpp"
 
 void SDL::MAIN::input(SDL_Event &e) {
 

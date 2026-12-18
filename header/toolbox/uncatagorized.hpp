@@ -6,11 +6,11 @@
 #define STRATEGIE_GAME_UNCATAGORIZED_HPP
 
 // HEADER
-#include "../playerHeader.hpp"
-#include "../terrain/advTerrain.hpp"
-#include "../generalClasses.hpp"
-#include "../debugLogging.hpp"
-#include "../UIClasses.hpp"
+#include "../player/playerHeader.hpp"
+#include "../map/advTerrain.hpp"
+#include "../misc/generalClasses.hpp"
+#include "../dev/debugLogging.hpp"
+#include "../misc/UIClasses.hpp"
 
 // SDL
 #include <SDL2/SDL.h>

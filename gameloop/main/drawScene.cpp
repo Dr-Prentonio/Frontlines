@@ -1,11 +1,11 @@
 #include <map>
 
-#include "../header/generalClasses.hpp"
-#include "../header/UIClasses.hpp"
-#include "../header/buildingsClasses.hpp"
-#include "../header/terrain/advTerrain.hpp"
-#include "../header/terrain/terrainClasses.hpp"
-#include "../header/toolbox/uncatagorized.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/player/buildingsClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
+#include "../../header/map/terrainClasses.hpp"
+#include "../../header/toolbox/uncatagorized.hpp"
 
 void SDL::MAIN::draw(SDL_Event &e) {
     float playerZoom {PLAYER::zoom};
@@ -17,7 +17,7 @@ void SDL::MAIN::draw(SDL_Event &e) {
     SDL_RenderClear(rend);
 
     // use drect only for textures that have the world size such as
-    // terrain tex or the player level tex
+    // map tex or the player level tex
     SDL_Rect mapOffset {
         static_cast<int>(PLAYER::camOffset.x * playerZoom),
         static_cast<int>(PLAYER::camOffset.y * playerZoom),

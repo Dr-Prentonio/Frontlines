@@ -2,9 +2,9 @@
 // Created by tobias on 10.12.26.
 //
 
-#include "../../header/generalClasses.hpp"
-#include "../../header/debugLogging.hpp"
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/map/advTerrain.hpp"
 
 #include <random>
 

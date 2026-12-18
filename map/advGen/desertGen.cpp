@@ -2,8 +2,8 @@
 // Created by tobias on 23.11.26.
 //
 
-#include "../../header/terrain/advTerrain.hpp"
-#include "../../header/debugLogging.hpp"
+#include "../../header/map/advTerrain.hpp"
+#include "../../header/dev/debugLogging.hpp"
 #include "../../header/toolbox/collision.hpp"
 #include "../../header/toolbox/randomGen.hpp"
 

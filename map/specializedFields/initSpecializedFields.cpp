@@ -2,10 +2,10 @@
 // Created by tobias on 24.10.26.
 //
 
-#include "../../header/debugLogging.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/map/terrainClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
 #include "../../header/toolbox/textureRelated.hpp"
 
 void TERRAIN::FOLIAGE::GENERAL::init() {

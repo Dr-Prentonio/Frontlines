@@ -2,10 +2,9 @@
 // Created by tobias on 10.12.26.
 //
 
-#include "../../header/UIClasses.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/map/terrainClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
 
 #include <random>
 #include <vector>

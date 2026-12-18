@@ -1,9 +1,9 @@
-#include "../../header/buildingsClasses.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/debugLogging.hpp"
+#include "../../header/player/buildingsClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
 #include "../../header/toolbox/textureRelated.hpp"
 #include "../../header/toolbox/uncatagorized.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/map/terrainClasses.hpp"
 #include "../../header/toolbox/collision.hpp"
 #include "../../header/toolbox/mouse.hpp"
 

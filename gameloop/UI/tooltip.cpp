@@ -2,9 +2,9 @@
 // Created by tobias on 04.11.26.
 //
 
-#include "../../header/UIClasses.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/map/terrainClasses.hpp"
 #include "../../header/toolbox/collision.hpp"
 #include "../../header/toolbox/mouse.hpp"
 #include "glm/glm.hpp"
@@ -99,7 +99,7 @@ void UI::TOOLTIP::surfaceMode(SDL_Renderer* rend) {
 }
 
 void UI::TOOLTIP::manager() {
-    // we need to figure out if mouse is on terrain surface, flora, or buildings
+    // we need to figure out if mouse is on map surface, flora, or buildings
 
     glm::ivec2 mouseGridPos = TOOLBOX::MOUSE::findMousePos() * ADV_TERRAIN::tileSize;
 
@@ -108,7 +108,7 @@ void UI::TOOLTIP::manager() {
     std::string troopCost {};
     std::string ownerID {};
 
-    // surface terrain layer (its on top cuz its always going to be true)
+    // surface map layer (its on top cuz its always going to be true)
     [&]{
         // tooltip
         glm::ivec2 pos {};

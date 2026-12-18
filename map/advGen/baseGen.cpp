@@ -2,9 +2,9 @@
 // Created by tobias on 21.11.26.
 //
 
-#include "../../header/terrain/advTerrain.hpp"
-#include "../../header/debugLogging.hpp"
-#include "../../header/generalClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/misc/generalClasses.hpp"
 #include "../../header/toolbox/randomGen.hpp"
 
 // render water tiles (helper)

@@ -1,12 +1,12 @@
-#include "../../header/generalClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
 
-#include "../../header/terrain/advTerrain.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
+#include "../../header/map/terrainClasses.hpp"
 
 #include <random>
 
-#include "../../header/UIClasses.hpp"
-#include "../../header/debugLogging.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
 #include "../../header/toolbox/textureRelated.hpp"
 
 int SDL::WINDOW::init() {
@@ -80,7 +80,7 @@ int SDL::WINDOW::init() {
     return 0;
 }
 
-// terrain init (eg grass)
+// map init (eg grass)
 void SDL::MAIN::INIT::terrain() {
     const uint32_t timeOld = SDL_GetTicks();
 
@@ -92,10 +92,10 @@ void SDL::MAIN::INIT::terrain() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for terrain init: " + std::to_string(time) + RESET);
+    LOG::INFO(RED "Milliseconds for map init: " + std::to_string(time) + RESET);
 }
 
-// sub terrain init (eg forests)
+// sub map init (eg forests)
 void SDL::MAIN::INIT::subTerrain() {
     const uint32_t timeOld = SDL_GetTicks();
 
@@ -112,7 +112,7 @@ void SDL::MAIN::INIT::subTerrain() {
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;
-    LOG::INFO(RED "Milliseconds for sub terrain init: " + std::to_string(time) + RESET);
+    LOG::INFO(RED "Milliseconds for sub map init: " + std::to_string(time) + RESET);
 }
 
 // makes the map lods
@@ -188,4 +188,16 @@ int SDL::MAIN::INIT::ui() {
     LOG::INFO(RED "Milliseconds for UI init: " + std::to_string(time) + RESET);
 
     return 0;
+}
+
+// initalizes the resources that the player needs to play the game
+void SDL::MAIN::INIT::makePlayerResources() {
+    auto& res = PLAYER::resources;
+
+    if (res.money <= 0) {
+        res.money = 500;
+        res.steel = 150;
+        res.stone = 200;
+        res.wood  = 200;
+    }
 }

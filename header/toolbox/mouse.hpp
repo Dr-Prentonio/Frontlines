@@ -5,9 +5,9 @@
 #ifndef STRATEGIE_GAME_MOUSE_HPP
 #define STRATEGIE_GAME_MOUSE_HPP
 
-#include "../terrain/advTerrain.hpp"
-#include "../debugLogging.hpp"
-#include "../playerHeader.hpp"
+#include "../map/advTerrain.hpp"
+#include "../dev/debugLogging.hpp"
+#include "../player/playerHeader.hpp"
 
 namespace TOOLBOX::MOUSE {
 

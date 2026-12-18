@@ -12,7 +12,7 @@
 #include "glm/glm.hpp"
 #include <glm/gtc/round.hpp>
 
-// everything terrain related
+// everything map related
 namespace TERRAIN {
 
     // LoDs

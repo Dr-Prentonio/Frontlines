@@ -4,11 +4,11 @@
 
 #include <random>
 
-#include "../../header/debugLogging.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/terrain/terrainClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/map/terrainClasses.hpp"
 
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/map/advTerrain.hpp"
 #include "../../header/toolbox/collision.hpp"
 #include "../../header/toolbox/randomGen.hpp"
 
@@ -96,7 +96,7 @@ namespace LOCAL {
                         kniga.y >= mapSize.y - 1)
                         continue;
 
-                    // check terrain type underneath
+                    // check map type underneath
                     int index {kniga.x + kniga.y * mapSize.x};
 
                     if (ADV_TERRAIN::mapTiles[index].type <= ADV_TERRAIN::TerrainType::SHORE or

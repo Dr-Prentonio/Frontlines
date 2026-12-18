@@ -6,7 +6,7 @@
 #include <chrono>
 #include <fstream>
 
-#include "buildingsClasses.hpp"
+#include "../player/buildingsClasses.hpp"
 #include "UIClasses.hpp"
 
 namespace ch = std::chrono;
@@ -46,6 +46,8 @@ namespace SDL {
         void draw(SDL_Event &e);
         void input(SDL_Event &e);
 
+        void cleanup();
+
         // initialization funcs for
         // diffrent bs
         namespace INIT {
@@ -56,7 +58,8 @@ namespace SDL {
             int buildings();
             int ui();
 
-            void readTerrainConfig();
+            int readTerrainConfig();
+            void makePlayerResources();
 
             inline uint32_t totalTime {};
         }

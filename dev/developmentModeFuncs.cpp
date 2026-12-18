@@ -4,16 +4,16 @@
 
 #include <thread>
 
-#include "../header/devModeClasses.hpp"
-#include "../header/debugLogging.hpp"
-#include "../header/generalClasses.hpp"
+#include "../header/dev/devModeClasses.hpp"
+#include "../header/dev/debugLogging.hpp"
+#include "../header/misc/generalClasses.hpp"
 #include "../header/toolbox/collision.hpp"
 
 int DEVMODE::init() {
 
     window.win = SDL::WINDOW::win;
     if (window.win == nullptr) {
-        std::string err = SDL_GetError();
+        const std::string err = SDL_GetError();
         LOG::INIT_ERR("Couldnt create dev window: " + err);
         return -1;
     }
@@ -23,7 +23,7 @@ int DEVMODE::init() {
 
     window.rend = SDL::WINDOW::rend;
     if (window.rend == nullptr) {
-        std::string err = SDL_GetError();
+        const std::string err = SDL_GetError();
         LOG::INIT_ERR("Couldnt create renderer: " + err);
         return -1;
     }
@@ -36,7 +36,7 @@ int DEVMODE::init() {
 
     LOG::INIT_SUCCESS("TTF init successfull");
 
-    std::string font = "assets/Font/TerminessNerdFont-Bold.ttf";
+    const std::string font = "assets/Font/TerminessNerdFont-Bold.ttf";
     UI::TEXT::labelFont = TTF_OpenFont(font.c_str(), 24);
 
     if (UI::TEXT::labelFont == nullptr) {

@@ -8,17 +8,17 @@
 #include <glm/glm.hpp>
 #include <SDL2/SDL.h>
 
-// advanced terrain is the newer 2.0 version of the terrain
-// old terrain generation can be found in terrainClasses.hpp and
+// advanced map is the newer 2.0 version of the map
+// old map generation can be found in terrainClasses.hpp and
 // map/terrainFuncs.cpp.bak
 
 namespace ADV_TERRAIN {
 
-    // terrain settings
+    // map settings
     inline glm::ivec2 mapSize       {}; // amount of tiles
     inline int tileSize             {}; // size of tile both for x and y (suppose to be square)
     inline float genericZoom        {}; // this is used to zoom out of the map so that 1.0f player zoom isnt the original tiles size
-    inline float perlinNoiseScale   {}; // scale of perlin noise for terrain
+    inline float perlinNoiseScale   {}; // scale of perlin noise for map
 
     // var
     inline int seed;
@@ -94,7 +94,7 @@ namespace ADV_TERRAIN {
 
     inline Colors color {};
 
-    // important terrain thingies
+    // important map thingies
     enum class TerrainType {
         DEEP_SEA,
         SEA,

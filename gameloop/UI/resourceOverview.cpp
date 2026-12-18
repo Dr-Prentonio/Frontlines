@@ -2,7 +2,8 @@
 // Created by tobias on 03.12.26.
 //
 
-#include "../../header/UIClasses.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
 
 // TODO: make the layout for the text from 4x3 to 2x5
 void UI::RESOURCES::GENERAL::draw() {
@@ -11,9 +12,6 @@ void UI::RESOURCES::GENERAL::draw() {
     // used for the big portion of the text
     static SDL_Rect advInfoRect {};
     static SDL_Rect basicInfoRect {};
-
-    // how much space is between rect and screen border
-    constexpr int screenOffset {3};
 
     const SDL_Rect newRect {
         10,

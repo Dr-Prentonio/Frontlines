@@ -2,12 +2,12 @@
 // Created by Tobias on 14.12.26.
 //
 
-#include "../../header/debugLogging.hpp"
-#include "../../header/generalClasses.hpp"
-#include "../../header/terrain/advTerrain.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
 #include "../../header/toolbox/tomlHelpers.hpp"
 
-void SDL::MAIN::INIT::readTerrainConfig() {
+int SDL::MAIN::INIT::readTerrainConfig() {
 
     // alias's
     namespace TOML = TOOLBOX::TOML::READ;
@@ -15,14 +15,23 @@ void SDL::MAIN::INIT::readTerrainConfig() {
 
     constexpr bool debugMode = true;
 
-    const toml::table file = toml::parse_file("./config/terrain.toml");
+    toml::table file {};
+    constexpr std::string_view path {"./config/terrain.toml"};
+
+    try {
+        file = toml::parse_file(path);
+    }
+    catch (std::exception& e) {
+        LOG::ERR(e.what() + std::string(": ") + std::string(path));
+        return -1;
+    }
 
     //
     //  Dont replace fallback CUZ theyre just so the game starts,
     //  if settings get tweaked just ignore these
     //
 
-    // general terrain infos
+    // general map infos
     {
         LOG::LOG_DUMPER("Started Reading Base Terrain Config", LOG::LogType::INFO);
 
@@ -134,5 +143,7 @@ void SDL::MAIN::INIT::readTerrainConfig() {
         LOG::LOG_DUMPER("Done Reading Mountain Config", LOG::LogType::INFO);
     }
 
-    LOG::INFO("Done reading terrain config");
+    LOG::INFO("Done reading map config");
+
+    return 0;
 }

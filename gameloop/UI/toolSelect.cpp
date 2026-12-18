@@ -2,9 +2,9 @@
 // Created by tobias on 09.11.26.
 //
 
-#include "../../header/debugLogging.hpp"
-#include "../../header/UIClasses.hpp"
-#include "../../header/generalClasses.hpp"
+#include "../../header/dev/debugLogging.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/misc/generalClasses.hpp"
 #include "../../header/toolbox/collision.hpp"
 #include "../../header/toolbox/textureRelated.hpp"
 #include "../../header/toolbox/uncatagorized.hpp"
