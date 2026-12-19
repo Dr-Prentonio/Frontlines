@@ -2,10 +2,10 @@
 // Created by Tobias on 14.12.26.
 //
 
-#include "../../header/dev/debugLogging.hpp"
-#include "../../header/misc/generalClasses.hpp"
-#include "../../header/map/advTerrain.hpp"
-#include "../../header/toolbox/tomlHelpers.hpp"
+#include "../header/dev/debugLogging.hpp"
+#include "../header/misc/generalClasses.hpp"
+#include "../header/map/advTerrain.hpp"
+#include "../header/toolbox/tomlHelpers.hpp"
 
 int MAIN::MAIN::INIT::readTerrainConfig() {
 

@@ -2,12 +2,12 @@
 // Created by tobias on 09.11.26.
 //
 
-#include "../../header/dev/debugLogging.hpp"
-#include "../../header/misc/UIClasses.hpp"
-#include "../../header/misc/generalClasses.hpp"
-#include "../../header/toolbox/collision.hpp"
-#include "../../header/toolbox/textureRelated.hpp"
-#include "../../header/toolbox/uncatagorized.hpp"
+#include "../header/dev/debugLogging.hpp"
+#include "../header/misc/UIClasses.hpp"
+#include "../header/misc/generalClasses.hpp"
+#include "../header/toolbox/collision.hpp"
+#include "../header/toolbox/textureRelated.hpp"
+#include "../header/toolbox/uncatagorized.hpp"
 
 // TODO: improve func (eg color managment)
 void UI::TOOL::mouseAction(const SDL_Rect& collisionRect, bool& clickState, Uint32& timer, SDL_Event& e) {

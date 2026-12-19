@@ -1,13 +1,13 @@
-#include "../../header/misc/generalClasses.hpp"
+#include "../header/misc/generalClasses.hpp"
 
-#include "../../header/map/advTerrain.hpp"
-#include "../../header/map/terrainClasses.hpp"
+#include "../header/map/advTerrain.hpp"
+#include "../header/map/terrainClasses.hpp"
 
 #include <random>
 
-#include "../../header/misc/UIClasses.hpp"
-#include "../../header/dev/debugLogging.hpp"
-#include "../../header/toolbox/textureRelated.hpp"
+#include "../header/misc/UIClasses.hpp"
+#include "../header/dev/debugLogging.hpp"
+#include "../header/toolbox/textureRelated.hpp"
 
 int MAIN::WINDOW::init() {
 

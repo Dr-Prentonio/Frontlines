@@ -2,7 +2,7 @@
 // Created by tobias on 13.10.26.
 //
 
-#include "../../header/misc/generalClasses.hpp"
+#include "../header/misc/generalClasses.hpp"
 #include "glm/glm.hpp"
 
 void UI::MINIMAP::draw() {

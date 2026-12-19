@@ -1,11 +1,11 @@
 #include <map>
 
-#include "../../header/misc/generalClasses.hpp"
-#include "../../header/misc/UIClasses.hpp"
-#include "../../header/player/buildingsClasses.hpp"
-#include "../../header/map/advTerrain.hpp"
-#include "../../header/map/terrainClasses.hpp"
-#include "../../header/toolbox/uncatagorized.hpp"
+#include "../header/misc/generalClasses.hpp"
+#include "../header/misc/UIClasses.hpp"
+#include "../header/player/buildingsClasses.hpp"
+#include "../header/map/advTerrain.hpp"
+#include "../header/map/terrainClasses.hpp"
+#include "../header/toolbox/uncatagorized.hpp"
 
 void MAIN::MAIN::draw(SDL_Event &e) {
     float playerZoom {PLAYER::zoom};

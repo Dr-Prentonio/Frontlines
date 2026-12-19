@@ -4,12 +4,12 @@
 #include <SDL2/SDL.h>
 
 // own classes
-#include "../../header/misc/generalClasses.hpp"
-#include "../../header/player/buildingsClasses.hpp"
-#include "../../header/dev/devModeClasses.hpp"
-#include "../../header/dev/debugLogging.hpp"
-#include "../../header/misc/mainmenu.hpp"
-#include "../../header/map/terrainClasses.hpp"
+#include "../header/misc/generalClasses.hpp"
+#include "../header/player/buildingsClasses.hpp"
+#include "../header/dev/devModeClasses.hpp"
+#include "../header/dev/debugLogging.hpp"
+#include "../header/misc/mainmenu.hpp"
+#include "../header/map/terrainClasses.hpp"
 
 //
 // GRR FOR loops Very VERRY bad grr

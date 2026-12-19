@@ -5,7 +5,7 @@
 #include <SDL2/SDL.h>
 #include <iostream>
 
-#include "../../header/misc/mainmenu.hpp"
+#include "../header/misc/mainmenu.hpp"
 
 void MAIN_MENU::MAIN::input(SDL_Event& event) {
 

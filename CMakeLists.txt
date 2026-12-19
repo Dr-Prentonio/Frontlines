@@ -11,18 +11,18 @@ find_package(SDL2_ttf REQUIRED CONFIG)
 add_executable(strategie_game
 
         # MAIN
-        src/gameloop/init/readingConfig.cpp
-        src/gameloop/init/initFuncs.cpp
-        src/gameloop/main/main.cpp
-        src/gameloop/main/drawScene.cpp
-        src/gameloop/main/inputFuncs.cpp
-        src/gameloop/UI/uiFuncs.cpp
-        src/gameloop/UI/tooltip.cpp
-        src/gameloop/UI/toolSelect.cpp
-        src/gameloop/UI/resourceOverview.cpp
-        src/gameloop/mainmenu/draw.cpp
-        src/gameloop/mainmenu/input.cpp
-        src/gameloop/mainmenu/mainmenu.cpp
+        src/init/readingConfig.cpp
+        src/init/initFuncs.cpp
+        src/main/main.cpp
+        src/main/drawScene.cpp
+        src/main/inputFuncs.cpp
+        src/UI/uiFuncs.cpp
+        src/UI/tooltip.cpp
+        src/UI/toolSelect.cpp
+        src/UI/resourceOverview.cpp
+        src/mainmenu/draw.cpp
+        src/mainmenu/input.cpp
+        src/mainmenu/mainmenu.cpp
 
         # HEADERS
         src/header/misc/generalClasses.hpp

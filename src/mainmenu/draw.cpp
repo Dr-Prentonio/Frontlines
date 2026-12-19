@@ -6,7 +6,7 @@
 
 #include <SDL2/SDL.h>
 
-#include "../../header/misc/mainmenu.hpp"
+#include "../header/misc/mainmenu.hpp"
 
 void MAIN_MENU::MAIN::draw(SDL_Renderer* rend) {
     SDL_RenderClear(rend);

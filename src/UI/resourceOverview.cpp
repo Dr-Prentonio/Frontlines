@@ -2,8 +2,8 @@
 // Created by tobias on 03.12.26.
 //
 
-#include "../../header/misc/UIClasses.hpp"
-#include "../../header/misc/generalClasses.hpp"
+#include "../header/misc/UIClasses.hpp"
+#include "../header/misc/generalClasses.hpp"
 
 // TODO: make the layout for the text from 4x3 to 2x5
 void UI::RESOURCE_OVERVIEW::draw() {

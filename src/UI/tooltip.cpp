@@ -2,11 +2,11 @@
 // Created by tobias on 04.11.26.
 //
 
-#include "../../header/misc/UIClasses.hpp"
-#include "../../header/misc/generalClasses.hpp"
-#include "../../header/map/terrainClasses.hpp"
-#include "../../header/toolbox/collision.hpp"
-#include "../../header/toolbox/mouse.hpp"
+#include "../header/misc/UIClasses.hpp"
+#include "../header/misc/generalClasses.hpp"
+#include "../header/map/terrainClasses.hpp"
+#include "../header/toolbox/collision.hpp"
+#include "../header/toolbox/mouse.hpp"
 #include "glm/glm.hpp"
 
 // |===============|

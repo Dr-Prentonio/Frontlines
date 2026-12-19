@@ -5,8 +5,8 @@
 #include <SDL2/SDL.h>
 #include <thread>
 
-#include "../../header/misc/mainmenu.hpp"
-#include "../../header/misc/generalClasses.hpp"
+#include "../header/misc/mainmenu.hpp"
+#include "../header/misc/generalClasses.hpp"
 
 int MAIN_MENU::loop() {
     bool running {true};
