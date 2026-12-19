@@ -1,0 +1,110 @@
+#include <map>
+
+#include "../../header/misc/generalClasses.hpp"
+#include "../../header/misc/UIClasses.hpp"
+#include "../../header/player/buildingsClasses.hpp"
+#include "../../header/map/advTerrain.hpp"
+#include "../../header/map/terrainClasses.hpp"
+#include "../../header/toolbox/uncatagorized.hpp"
+
+void MAIN::MAIN::draw(SDL_Event &e) {
+    float playerZoom {PLAYER::zoom};
+
+    // window size and renderer
+    const glm::ivec2& windowScale {WINDOW::scale};
+    SDL_Renderer* rend {WINDOW::rend};
+
+    SDL_RenderClear(rend);
+
+    // use drect only for textures that have the world size such as
+    // map tex or the player level tex
+    SDL_Rect mapOffset {
+        static_cast<int>(PLAYER::camOffset.x * playerZoom),
+        static_cast<int>(PLAYER::camOffset.y * playerZoom),
+        static_cast<int>(0.1 * (ADV_TERRAIN::sizeOfMapTexture.x * playerZoom)),
+        static_cast<int>(0.1 * (ADV_TERRAIN::sizeOfMapTexture.y * playerZoom))
+    };
+
+    // player cant escape the map
+    if (PLAYER::camOffset.x > 0) {
+        mapOffset.x = 0; PLAYER::touchesBorderLeft = true;
+    }
+    else PLAYER::touchesBorderLeft = false;
+
+    if (PLAYER::camOffset.y > 0) {
+        mapOffset.y = 0; PLAYER::touchesBorderTop = true;
+    }
+    else PLAYER::touchesBorderTop = false;
+
+    if (mapOffset.x < windowScale.x - mapOffset.w) {
+        mapOffset.x = windowScale.x - mapOffset.w;
+        PLAYER::touchesBorderRight = true;
+    }
+    else PLAYER::touchesBorderRight = false;
+
+    if (mapOffset.y < windowScale.y - mapOffset.h) {
+        mapOffset.y = windowScale.y - mapOffset.h;
+        PLAYER::touchesBorderBottom = true;
+    }
+    else PLAYER::touchesBorderBottom = false;
+
+    // |====================|
+    // |    Static Layer    |
+    // |––––––––––––––––––––|
+    // |    Terrain LoDs    |
+    // |====================|
+
+    // player zoom 1.0f - 8.0f (level of detail)
+    if (playerZoom <= 2.0f)         SDL_RenderCopy(rend, TERRAIN::LOD::LoD3, nullptr, &mapOffset);
+    else if (playerZoom <= 4.0f)    SDL_RenderCopy(rend, TERRAIN::LOD::LoD2, nullptr, &mapOffset);
+    else                            SDL_RenderCopy(rend, TERRAIN::LOD::LoD1, nullptr, &mapOffset);
+
+
+    // |===========================|
+    // |          LAYER 2          |
+    // |===========================|
+
+    // Player Territory Texture
+    SDL_RenderCopy(rend, TERRITORY::layerTexture,   nullptr, &mapOffset);
+
+    // Player Factory Texture
+    for (const auto factory : BUILDING::FACTORY::factorys) {
+        SDL_Rect temp {};
+
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(factory.facRect, mapOffset);
+        SDL_RenderCopy(rend, factory.facTex, nullptr, &temp);
+
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(factory.levelRect, mapOffset);
+        SDL_RenderCopy(rend, factory.levelTex, nullptr, &temp);
+    }
+
+    // Player City Texture
+    for (const auto city : BUILDING::CITY::citys) {
+        SDL_Rect temp {};
+
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.cityRect, mapOffset);
+        SDL_RenderCopy(rend, BUILDING::CITY::cityTex, nullptr, &temp);
+
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.levelRect, mapOffset);
+        SDL_RenderCopy(rend, city.levelTex, nullptr, &temp);
+    }
+
+    // Player Military camp Texture
+    for (const auto camp : BUILDING::MILITARYCAMP::camps) {
+        SDL_Rect temp {};
+
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.iconRect, mapOffset);
+        SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &temp);
+
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.levelRect, mapOffset);
+        SDL_RenderCopy(rend, camp.levelTex, nullptr, &temp);
+    }
+
+    //
+    // LAYER 3
+    //
+
+    UI::UIManager(rend, e);
+
+    SDL_RenderPresent(rend);
+}

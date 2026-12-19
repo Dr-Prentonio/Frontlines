@@ -1,0 +1,229 @@
+#include "../../header/generalClasses.hpp"
+#include "../../header/debugLogging.hpp"
+#include "../../header/UIClasses.hpp"
+#include <random>
+
+#include "../../header/generalFuncs.hpp"
+#include "../../header/terrain/terrainClasses.hpp"
+
+void TERRITORY::setupLayer() {
+    LOG::INFO("Setup for secondary layer < STARTED >");
+
+    constexpr glm::ivec2 mapSize {ADV_TERRAIN::mapSize};
+    constexpr int tileSize {ADV_TERRAIN::tileSize};
+
+    // assign new layer same pos and sizes
+    for (int y = {}; y < mapSize.y; y++) {
+        for (int x = {}; x < mapSize.x; x++) {
+
+            territoryTile tile {};
+            tile.rect = {
+                x * tileSize,
+                y * tileSize,
+                tileSize,
+                tileSize};
+
+            layer.push_back(tile);
+        }
+    }
+
+    SDL_Renderer* rend {SDL::WINDOW::rend};
+
+    layerTexture = SDL_CreateTexture(
+        rend,
+        SDL_PIXELFORMAT_RGBA8888,
+        SDL_TEXTUREACCESS_TARGET,
+        mapSize.x * tileSize,
+        mapSize.y * tileSize
+    );
+
+    SDL_SetTextureBlendMode(layerTexture, SDL_BLENDMODE_BLEND);
+
+    SDL_SetRenderTarget(rend, layerTexture);
+    SDL_SetRenderDrawColor(rend, 0, 0, 0, 0);
+    SDL_RenderClear(rend);
+
+    for (int i = {}; i < layer.size(); i++) {
+
+        SDL_SetRenderDrawColor(rend, 0, 0, 0, 0);
+        SDL_RenderFillRect(rend, &layer[i].rect);
+    }
+    SDL_SetRenderTarget(rend, nullptr);
+
+    LOG::INFO("Setup for secondary layer < DONE >");
+}
+
+//
+// ================================================
+//
+// default print size = window scale / map size  <-- how big are the tiles by default
+// current tile size = default * zoom
+//
+// ================================================
+//
+// float defaultSize = window.scale / mapSize;
+// float currentSize = defaultSize * player.zoom;
+//
+// for (int y = 0; y < mapSize.y; y++) {
+//      for (int x = 0; x < mapSize.x; x++) {
+//
+//          glm::vec2 newPos = {
+//               currentSize * x,
+//               currentSize * y
+//          };
+//      }
+// }
+//
+
+// |================|
+// | START POSITION |
+// |================|
+
+// spawns a circle (start territory)
+void TERRITORY::spawnTerritory(const glm::vec2 pos, const int size) {
+
+    for (int y = -size; y <= size; y++) {
+        for (int x = -size; x <= size; x++) {
+
+            int distance2 {(x * x) + (y * y)};
+
+            if (distance2 <= (size * size)) {
+                glm::ivec2 tilePos { pos.x + x, pos.y + y };
+                int tileIndex {tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x};
+
+                if (tilePos.x < 0 ||
+                    tilePos.x >= ADV_TERRAIN::mapSize.x ||
+                    tilePos.y < 0 ||
+                    tilePos.y >= ADV_TERRAIN::mapSize.y) {
+
+                    continue;
+                }
+
+                // is the territory on water?
+                if (ADV_TERRAIN::mapTiles[tileIndex].type > ADV_TERRAIN::TerrainType::SEA) {
+
+                    // its now owned
+                    layer[tileIndex].color = Red;
+                    layer[tileIndex].ownerID = 1;       // owner id
+
+                    // |=========================|
+                    // | Performance Calculation |
+                    // |=========================|
+
+                    PLAYER::OwnedTiles ownedTiles {};
+
+                    int width  {ADV_TERRAIN::mapSize.x};
+                    int height {ADV_TERRAIN::mapSize.y};
+                    auto type {ADV_TERRAIN::TerrainType::GRASS};
+                    int ownerID {};
+
+                    int xx {tilePos.x};
+                    int yy {tilePos.y};
+
+                    if (xx < width - 1) {
+                        // RIGHT
+                        int rightIndex {(xx + 1) + yy * width};
+                        type = ADV_TERRAIN::mapTiles.at(rightIndex).type;
+                        ownerID = layer.at(rightIndex).ownerID;
+
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
+                            ownedTiles.rightBlocked = true;
+                        }
+                    }
+
+                    if (xx > 0) {
+                        // LEFT
+                        int leftIndex {(xx - 1) + yy * width};
+                        type = ADV_TERRAIN::mapTiles.at(leftIndex).type;
+                        ownerID = layer.at(leftIndex).ownerID;
+
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
+                            ownedTiles.leftBlocked = true;
+                        }
+                    }
+
+                    if (yy > 0) {
+                        // TOP
+                        int topIndex {xx + (yy - 1) * width};
+                        type = ADV_TERRAIN::mapTiles.at(topIndex).type;
+                        ownerID = layer.at(topIndex).ownerID;
+
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
+                            ownedTiles.topBlocked = true;
+                        }
+                    }
+
+                    if (yy < height - 1) {
+                        // BOTTOM
+                        int bottomIndex {xx + (yy + 1) * width};
+                        type = ADV_TERRAIN::mapTiles.at(bottomIndex).type;
+                        ownerID = layer.at(bottomIndex).ownerID;
+
+                        if (type <= ADV_TERRAIN::TerrainType::SEA or ownerID == 1) {
+                            ownedTiles.bottomBlocked = true;
+                        }
+                    }
+
+                    if (ownedTiles.rightBlocked &&
+                        ownedTiles.leftBlocked &&
+                        ownedTiles.topBlocked &&
+                        ownedTiles.bottomBlocked) {
+
+                        ownedTiles.fullBoxed = true;
+                    }
+
+                    ownedTiles.pos.x = tilePos.x;
+                    ownedTiles.pos.y = tilePos.y;
+
+                    ownedTiles.worldIndex = tileIndex;
+
+                    PLAYER::playerTiles.push_back(ownedTiles);
+
+                    //
+                    //
+                    //
+
+                    SDL_Renderer* rend {SDL::WINDOW::rend};
+
+                    SDL_SetRenderDrawBlendMode(rend, SDL_BLENDMODE_BLEND);
+
+                    SDL_SetRenderTarget(rend, layerTexture);
+                    SDL_SetRenderDrawColor(rend,
+                        layer[tileIndex].color.r, layer[tileIndex].color.g,
+                        layer[tileIndex].color.b, layer[tileIndex].color.a);
+                    SDL_RenderFillRect(rend, &layer[tileIndex].rect);
+
+                    SDL_SetRenderTarget(rend, nullptr);
+                }
+            }
+        }
+    }
+}
+
+//
+//  ITTS WORKINGGGGG
+//
+//  have to add troops to the system so that you cant expand infinitly
+//
+
+void TERRITORY::updateLayer() {
+    if (mouseClick) {
+
+        glm::ivec2 tilePos = TOOLBOX::findMousePos();
+
+        // check if tile is inside the world
+        if (!TOOLBOX::tileOutOfBounds(tilePos)) {
+
+            int tileIndex = tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x;
+
+            if (PLAYER::playerOwnsAKingdom == false and ADV_TERRAIN::mapTiles.at(tileIndex).type > ADV_TERRAIN::TerrainType::SEA) {
+                spawnTerritory(tilePos, 6);
+                PLAYER::playerOwnsAKingdom = true;
+            } else {
+                if (PLAYER::military.troops <= 0) return;
+                expandTerritory();
+            }
+        }
+        mouseClick = false;
+    }
+}
