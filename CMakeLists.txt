@@ -10,56 +10,57 @@ find_package(SDL2_ttf REQUIRED CONFIG)
 
 add_executable(strategie_game
 
-        # GAME LOOP RELATED
-        gameloop/main/main.cpp
-        gameloop/init/initFuncs.cpp
-        gameloop/main/drawScene.cpp
-        gameloop/main/inputFuncs.cpp
-        gameloop/UI/uiFuncs.cpp
-        gameloop/UI/tooltip.cpp
-        gameloop/UI/toolSelect.cpp
-        gameloop/UI/resourceOverview.cpp
+        # MAIN
+        src/gameloop/init/readingConfig.cpp
+        src/gameloop/init/initFuncs.cpp
+        src/gameloop/main/main.cpp
+        src/gameloop/main/drawScene.cpp
+        src/gameloop/main/inputFuncs.cpp
+        src/gameloop/UI/uiFuncs.cpp
+        src/gameloop/UI/tooltip.cpp
+        src/gameloop/UI/toolSelect.cpp
+        src/gameloop/UI/resourceOverview.cpp
+        src/gameloop/mainmenu/draw.cpp
+        src/gameloop/mainmenu/input.cpp
+        src/gameloop/mainmenu/mainmenu.cpp
 
-        # MAIN HEADERS
-        header/misc/generalClasses.hpp
-        header/misc/UIClasses.hpp
-        header/player/buildingsClasses.hpp
-        header/map/terrainClasses.hpp
-        header/dev/devModeClasses.hpp
-        header/dev/debugLogging.hpp
-        header/map/advTerrain.hpp
-        header/player/playerHeader.hpp
-        header/toolbox/randomGen.hpp
-        header/toolbox/collision.hpp
-        header/toolbox/mouse.hpp
-        header/toolbox/textureRelated.hpp
-        header/toolbox/uncatagorized.hpp
+        # HEADERS
+        src/header/misc/generalClasses.hpp
+        src/header/misc/UIClasses.hpp
+        src/header/player/buildingsClasses.hpp
+        src/header/map/terrainClasses.hpp
+        src/header/dev/devModeClasses.hpp
+        src/header/dev/debugLogging.hpp
+        src/header/map/advTerrain.hpp
+        src/header/player/playerHeader.hpp
+        src/header/toolbox/randomGen.hpp
+        src/header/toolbox/collision.hpp
+        src/header/toolbox/mouse.hpp
+        src/header/toolbox/textureRelated.hpp
+        src/header/toolbox/uncatagorized.hpp
+        src/header/misc/mainmenu.hpp
+        src/header/toolbox/tomlHelpers.hpp
 
         # MAP RELATED
-        map/specializedFields/initSpecializedFields.cpp
-        map/specializedFields/generateSpecializedFields.cpp
-        map/advGen/baseGen.cpp
-        map/advGen/waterGen.cpp
-        map/advGen/desertGen.cpp
-        map/advGen/mountainGen.cpp
+        src/map/specializedFields/initSpecializedFields.cpp
+        src/map/specializedFields/generateSpecializedFields.cpp
+        src/map/advGen/baseGen.cpp
+        src/map/advGen/waterGen.cpp
+        src/map/advGen/desertGen.cpp
+        src/map/advGen/mountainGen.cpp
 
         # PLAYER RELATED
-        player/building/factorysFuncs.cpp
-        player/building/civilizationFuncs.cpp
-        player/mining.cpp
-        player/territory/setup.cpp
-        player/territory/updateTerritory.cpp
+        src/player/building/factorysFuncs.cpp
+        src/player/building/civilizationFuncs.cpp
+        src/player/mining.cpp
+        src/player/territory/setup.cpp
+        src/player/territory/updateTerritory.cpp
 
         # DEV FUNCS
-        dev/uiFuncsforDev.cpp
-        dev/developmentModeFuncs.cpp
-        gameloop/init/readingConfig.cpp
-        header/toolbox/tomlHelpers.hpp
-        gameloop/mainmenu/mainmenu.cpp
-        header/misc/mainmenu.hpp
-        gameloop/mainmenu/draw.cpp
-        gameloop/mainmenu/input.cpp
+        src/dev/uiFuncsforDev.cpp
+        src/dev/developmentModeFuncs.cpp
 
+        # unsorted
 )
 
 target_link_libraries(strategie_game PRIVATE
