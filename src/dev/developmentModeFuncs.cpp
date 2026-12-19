@@ -180,14 +180,13 @@ int DEV_MODE::loop() {
                 }
 
                 if (event.key.keysym.sym == SDLK_RETURN) {
+                    UI::checkBoxes.at(0).checked = false;
                     return 0;
                 }
 
                 // if space is pressed use basic preset
                 if (event.key.keysym.sym == SDLK_SPACE) {
-
                     UI::checkBoxes.at(0).checked = true;
-
                     return 0;
                 }
             }
