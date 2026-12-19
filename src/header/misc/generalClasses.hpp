@@ -29,8 +29,8 @@ namespace MAIN {
         inline SDL_Renderer* rend {};
         inline SDL_Window* win {};
 
-        inline const glm::ivec2 scale {1920, 1080};
-        inline const char* title {"Strategie Game"};
+        inline glm::ivec2 scale {1920, 1080};
+        inline std::string title {"Frontlines"};
 
         inline SDL_Surface* icon {};
 

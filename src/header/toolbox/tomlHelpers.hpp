@@ -157,6 +157,35 @@ namespace TOOLBOX::TOML::READ {
 
         return value;
     }
+
+    // table: toml file to use
+    // key: the line to search eg: desert.shape = 3
+    // fallback: if reading fails it will auto toggle to this
+    // debug: decides if it gives back error a message or not BUT it replaces fallback with -1
+    inline std::string string(
+        const toml::table& table,
+        const std::string_view key,
+        std::string fallback = "",
+        const bool debug = false
+        ) {
+
+        std::string debugString {};
+
+        if (debug) {
+            fallback = "XXX-XXX";
+            debugString = "<<< DEBUG MODE >>> ";
+        }
+
+        const std::string value {table.at_path(key).value_or(fallback)};
+
+        LOG::LOG_DUMPER(debugString + "Reading string " + std::string(key) + " with value " + value, LOG::LogType::INFO);
+
+        if (debug and value == fallback) {
+            LOG::WARN("Failed reading config " + std::string(key));
+        }
+
+        return value;
+    }
 }
 
 #endif //STRATEGIE_GAME_TOMLHELPERS_HPP

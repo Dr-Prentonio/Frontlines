@@ -1,0 +1,6 @@
+# config for random bs
+
+[window]
+    scale = [1920, 1080]    # setting for window res
+    title = "Frontlines"    # title of game
+    devMode = 1             # if game starts in the developer mode settings (1 = true, 0 = false)

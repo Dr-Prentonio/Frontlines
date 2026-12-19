@@ -10,6 +10,8 @@
 #include "../header/dev/debugLogging.hpp"
 #include "../header/misc/mainmenu.hpp"
 #include "../header/map/terrainClasses.hpp"
+#include "../header/toolbox/collision.hpp"
+#include "../header/toolbox/tomlHelpers.hpp"
 
 //
 // GRR FOR loops Very VERRY bad grr
@@ -54,7 +56,7 @@ namespace {
         // set the window back to its original size
         SDL_SetWindowSize(MAIN::WINDOW::win, MAIN::WINDOW::scale.x, MAIN::WINDOW::scale.y);
         SDL_SetWindowPosition(MAIN::WINDOW::win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-        SDL_SetWindowTitle(MAIN::WINDOW::win, MAIN::WINDOW::title);
+        SDL_SetWindowTitle(MAIN::WINDOW::win, MAIN::WINDOW::title.c_str());
 
         return 0;
     }
@@ -132,7 +134,6 @@ void MAIN::MAIN::cleanup() {
 int main() {
 
     bool run {true};                // main game loop
-    bool devMode {true};            // enable / disable the developer Mode
     bool createMapPNG {false};      // enable / disable printing the map tex as an image
     bool startInMainMenu {false};   // enable / disable the main menu uppon startup
 
@@ -153,7 +154,7 @@ int main() {
     // |===============================|
 
     // developer mode (has its own rend and window)
-    if (devMode) {
+    if (TOOLBOX::TOML::READ::int32(toml::parse_file("./config/general.toml"), "window.devMode", 0, true) == 1) {
         const int devReturn = devmodeManager();
 
         if (devReturn == -1) {

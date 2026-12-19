@@ -8,8 +8,13 @@
 #include "../header/misc/UIClasses.hpp"
 #include "../header/dev/debugLogging.hpp"
 #include "../header/toolbox/textureRelated.hpp"
+#include "../header/toolbox/tomlHelpers.hpp"
 
 int MAIN::WINDOW::init() {
+
+    const toml::table file = toml::parse_file("./config/general.toml");
+    title = TOOLBOX::TOML::READ::string(file, "window.title", "Frontlines", true);
+    scale = TOOLBOX::TOML::READ::ivec2(file, "window.scale", {1920, 1080}, true);
 
     // MAIN INIT
     LOG::INIT_SUCCESS("Begin MAIN init");
@@ -21,7 +26,7 @@ int MAIN::WINDOW::init() {
 
     // Init Window
     win = SDL_CreateWindow(
-        title,
+        title.c_str(),
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
         scale.x,
@@ -46,7 +51,7 @@ int MAIN::WINDOW::init() {
     rend = SDL_CreateRenderer(
         win,
         -1,
-        SDL_RENDERER_ACCELERATED
+        0
         );
     if (rend == nullptr) {
         LOG::INIT_ERR("MAIN renderer couldnt be created");

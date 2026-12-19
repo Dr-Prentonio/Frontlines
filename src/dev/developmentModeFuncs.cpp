@@ -120,9 +120,9 @@ void DEV_MODE::labelInit() {
             .h = 0
         },
         {
-            "< Escape > for exit\n"
+            "< Enter >  to start\n"
               "< Space >  for god-mode\n"
-              "< Enter >  for normal game-mode"
+              "< Shift >  for normal game-mode"
         },
         18
         );
@@ -179,7 +179,7 @@ int DEV_MODE::loop() {
                     return -1;
                 }
 
-                if (event.key.keysym.sym == SDLK_RETURN) {
+                if (event.key.keysym.sym == SDLK_LSHIFT) {
                     UI::checkBoxes.at(0).checked = false;
                     return 0;
                 }
@@ -187,6 +187,10 @@ int DEV_MODE::loop() {
                 // if space is pressed use basic preset
                 if (event.key.keysym.sym == SDLK_SPACE) {
                     UI::checkBoxes.at(0).checked = true;
+                    return 0;
+                }
+
+                if (event.key.keysym.sym == SDLK_RETURN) {
                     return 0;
                 }
             }
