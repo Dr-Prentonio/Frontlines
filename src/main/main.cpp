@@ -18,16 +18,19 @@
 namespace {
     int devmodeManager() {
         // init
-        if (DEVMODE::init() != 0) {
+        if (DEV_MODE::init() != 0) {
             LOG::INIT_ERR("Devmode couldnt be initialized");
             return -1;
         }
 
         LOG::INIT_SUCCESS("Devmode initialized and starting");
 
-        DEVMODE::loop();
+        if (DEV_MODE::loop() != 0) {
+            LOG::INFO("Devmode called closing, stoping");
+            return 69;
+        }
 
-        if (DEVMODE::UI::checkBoxes.at(0).checked) {
+        if (DEV_MODE::UI::checkBoxes.at(0).checked) {
             auto& res = PLAYER::resources;
 
             // amount of everything
@@ -151,10 +154,20 @@ int main() {
 
     // developer mode (has its own rend and window)
     if (devMode) {
-        if (devmodeManager() != 0) {
+        const int devReturn = devmodeManager();
+
+        if (devReturn == -1) {
             LOG::ERR("Devmode error, starting game init");
         }
+
+        if (devReturn == 69) {
+            LOG::INFO("Closing game");
+            MAIN::MAIN::cleanup();
+            return 0;
+        }
     }
+
+    return 0;
 
     // |===================================|
     // |    Starting into the main menu    |

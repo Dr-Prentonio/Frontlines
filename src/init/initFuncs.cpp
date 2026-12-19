@@ -33,7 +33,7 @@ int MAIN::WINDOW::init() {
         return -1;
     }
 
-    icon = IMG_Load("knigaCar.jpg");
+    icon = IMG_Load("assets/knigaCar.jpg");
 
     if (icon == nullptr) {
         std::string err = SDL_GetError();

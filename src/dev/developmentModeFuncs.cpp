@@ -9,26 +9,38 @@
 #include "../header/misc/generalClasses.hpp"
 #include "../header/toolbox/collision.hpp"
 
-int DEVMODE::init() {
+// initalize devmode window and so on
+int DEV_MODE::init() {
 
-    window.win = MAIN::WINDOW::win;
-    if (window.win == nullptr) {
+    // window
+    WINDOW::win = MAIN::WINDOW::win;
+
+    if (WINDOW::win == nullptr) {
         const std::string err = SDL_GetError();
         LOG::INIT_ERR("Couldnt create dev window: " + err);
         return -1;
     }
-    SDL_SetWindowSize(window.win, 400, 200);
-    SDL_SetWindowTitle(window.win, "Devmode - Settings");
+
+    SDL_SetWindowSize(WINDOW::win, 400, 200);
+    SDL_SetWindowTitle(WINDOW::win, "Developer Mode");
+    SDL_SetWindowSize(WINDOW::win, WINDOW::size.x, WINDOW::size.y);
+
     LOG::INIT_SUCCESS("Created window");
 
-    window.rend = MAIN::WINDOW::rend;
-    if (window.rend == nullptr) {
+
+    // renderer
+    WINDOW::rend = MAIN::WINDOW::rend;
+
+    if (WINDOW::rend == nullptr) {
         const std::string err = SDL_GetError();
         LOG::INIT_ERR("Couldnt create renderer: " + err);
         return -1;
     }
+
     LOG::INIT_SUCCESS("Created renderer");
 
+
+    // fonts
     if (TTF_Init() != 0) {
         LOG::INIT_ERR("Couldnt init TTF");
         return -1;
@@ -36,35 +48,38 @@ int DEVMODE::init() {
 
     LOG::INIT_SUCCESS("TTF init successfull");
 
-    const std::string font = "assets/Font/TerminessNerdFont-Bold.ttf";
+    const std::string font {"assets/Font/TerminessNerdFont-Bold.ttf"};
     UI::TEXT::labelFont = TTF_OpenFont(font.c_str(), 24);
 
     if (UI::TEXT::labelFont == nullptr) {
-        LOG::INIT_ERR("Couldnt open font file -> " + font + " >> " + TTF_GetError());
+        LOG::INIT_ERR("Couldnt open font file: " + font + " >> " + TTF_GetError());
     }
-    LOG::INIT_SUCCESS("Opened file " + font + " Successfully");
+
+    LOG::INIT_SUCCESS("Opened font " + font + " Successfully");
+
+
 
     return 0;
 }
 
-void DEVMODE::draw() {
-    SDL_Renderer* rend = window.rend;
+void DEV_MODE::draw() {
+    SDL_Renderer* rend = WINDOW::rend;
 
     SDL_SetRenderDrawColor(rend, 0,0,0,255);
     SDL_RenderClear(rend);
 
     // Draw all checkboxes
-    for (auto& checkBox : UI::checkBoxes) {
-        UI::drawCheckBox(rend, checkBox.drect, checkBox.checked);
+    for (const auto& checkBox : UI::checkBoxes) {
+        UI::drawCheckBox(checkBox);
     }
-    for (auto& label : UI::TEXT::labels) {
+    for (const auto& label : UI::TEXT::labels) {
         SDL_RenderCopy(rend, label.texture, nullptr, &label.drect);
     }
 
     SDL_RenderPresent(rend);
 }
 
-void DEVMODE::input(SDL_Event &e) {
+void DEV_MODE::input(SDL_Event &e) {
 
     if (e.type == SDL_MOUSEBUTTONDOWN) {
         if (e.button.button == SDL_BUTTON_LEFT) {
@@ -96,39 +111,84 @@ void DEVMODE::input(SDL_Event &e) {
     }
 }
 
-void DEVMODE::loop() {
+void DEV_MODE::labelInit() {
+    UI::TEXT::initLabel(
+        {
+            .x = 10,
+            .y = WINDOW::size.y - 18 * 3 - 10,
+            .w = 0,
+            .h = 0
+        },
+        {
+            "< Escape > for exit\n"
+              "< Space >  for god-mode\n"
+              "< Enter >  for normal game-mode"
+        },
+        18
+        );
 
-    static SDL_Event event;
-    bool run = true;
+    {
+        constexpr SDL_Rect rect {
+            .x = WINDOW::size.x - 220,
+            .y = WINDOW::size.y - 18 * 2 - 10,
+            .w = 0,
+            .h = 0
+        };
+        const std::string text {
+            "Version: Beta - 0.0.X\n"
+            "Made by Prentonio"
+        };
 
-    UI::initCheckBox((SDL_Rect){15,25,25,25}, true);
-    UI::initCheckBox((SDL_Rect){15,75,25,25}, true);
+        UI::TEXT::initLabel(rect, text, 18);
+    }
 
-    UI::TEXT::initLabel((SDL_Rect){60,25,0,0}, "Enable Dev - Mode");
-    UI::TEXT::initLabel((SDL_Rect){60,75,0,0}, "Enable Pre Generated Map");
-    UI::TEXT::initLabel((SDL_Rect){25,120,0,0}, "Space for new map and Godmode");
+    {
+        constexpr SDL_Rect rect {
+            .x = WINDOW::size.x - 260,
+            .y = 10,
+            .w = 0,
+            .h = 0
+        };
 
-    while (run) {
+        const std::string text {
+            "FRONTLINES\n"
+              "▔▔▔▔▔▔▔▔▔▔"
+        };
+
+        UI::TEXT::initLabel(rect, text, 48);
+    }
+}
+
+int DEV_MODE::loop() {
+    SDL_Event event {};
+
+    UI::initCheckBox({.x = 15, .y = 25, .w = 25, .h = 25}, " - God mode", true);
+    UI::initCheckBox({.x = 15, .y = 75, .w = 25, .h = 25}, " - Generate test Picture", false);
+    UI::initCheckBox({.x = 15, .y = 125, .w = 25, .h = 25}, " - Start in main menu", false);
+
+    labelInit();
+
+    while (true) {
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) {
-                run = false;
-                break;
+                return -1;
             }
 
             if (event.type == SDL_KEYDOWN) {
                 if (event.key.keysym.sym == SDLK_ESCAPE) {
-                    run = false;
-                    break;
+                    return -1;
+                }
+
+                if (event.key.keysym.sym == SDLK_RETURN) {
+                    return 0;
                 }
 
                 // if space is pressed use basic preset
                 if (event.key.keysym.sym == SDLK_SPACE) {
-                    run = false;
 
                     UI::checkBoxes.at(0).checked = true;
-                    UI::checkBoxes.at(1).checked = false;
 
-                    break;
+                    return 0;
                 }
             }
         }
@@ -138,14 +198,13 @@ void DEVMODE::loop() {
 
         std::this_thread::sleep_for(std::chrono::milliseconds(16));
     }
-
 }
 
-int DEVMODE::cleanup() {
+int DEV_MODE::cleanup() {
     LOG::INFO("Devmode cleanup");
 
-    SDL_DestroyRenderer(window.rend);
-    SDL_DestroyWindow(window.win);
+    SDL_DestroyRenderer(WINDOW::rend);
+    SDL_DestroyWindow(WINDOW::win);
 
     return 0;
 }

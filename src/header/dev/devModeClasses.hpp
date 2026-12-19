@@ -11,48 +11,43 @@
 
 #include <iostream>
 
-namespace DEVMODE {
+namespace DEV_MODE {
 
     // main loop funcs
     int init();
-    void loop();
+    void labelInit();
+    int loop();
     void draw();
     void input(SDL_Event &e);
     int cleanup();
 
-//    void readOutput();  // also deletes old textures
-//    int useStaticMaps();
-
     // window
-    struct Window {
+    namespace WINDOW {
+        constexpr glm::ivec2 size {800,400};
 
-        glm::ivec2 size {400,200};
-
-        SDL_Window* win     {};
-        SDL_Renderer* rend  {};
+        inline SDL_Window* win     {};
+        inline SDL_Renderer* rend  {};
     };
-
-    inline Window window {};
 
     // some basic ui funcs
     namespace UI {
+
         struct CheckBoxClass {
-
-            // if checkBox is being checked
-            SDL_Rect drect {};
             bool checked {};
-
+            SDL_Rect drect {};
+            std::string description;
         };
 
         // checkBox 0 = god mode
-        // checkBox 1 = static map
         inline std::vector<CheckBoxClass> checkBoxes {};
 
-        void initCheckBox(SDL_Rect drect, bool checked);
-        void drawCheckBox(
-            SDL_Renderer* rend,
-            SDL_Rect drect,
-            bool isChecked);
+        void initCheckBox(
+            const SDL_Rect& drect,
+            const std::string& description,
+            bool preChecked = false
+            );
+
+        void drawCheckBox(const CheckBoxClass& checkBox);
 
         namespace TEXT {
 
@@ -65,7 +60,11 @@ namespace DEVMODE {
 
             inline std::vector<LabelClass> labels {};
 
-            void initLabel(SDL_Rect drect, std::string text);
+            void initLabel(
+                const SDL_Rect& drect,
+                const std::string& text,
+                int textScale = 24
+                );
         }
     }
 }

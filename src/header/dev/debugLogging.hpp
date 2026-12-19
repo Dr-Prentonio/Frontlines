@@ -114,10 +114,15 @@ namespace LOG {
         if (!firstRun) {
             namespace fs = std::filesystem;
 
-            fs::path dir {"logs"};
+            const fs::path dir {"logs"};
 
-            if (!fs::exists(dir) or !fs::is_directory(dir)) {
-                ERR("Directory 'logs' not found / isnt a directory. Cannot run");
+            if (!fs::exists(dir)) {
+                ERR("Directory 'logs' not found, creating now");
+                fs::create_directory(dir);
+            }
+
+            if (!fs::is_directory(dir)) {
+                ERR("'Logs' isnt a directory, stoping (dont wanna overwrite files)");
                 return;
             }
 
