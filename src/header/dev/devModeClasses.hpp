@@ -28,44 +28,48 @@ namespace DEV_MODE {
         inline SDL_Window* win     {};
         inline SDL_Renderer* rend  {};
     };
+}
 
-    // some basic ui funcs
-    namespace UI {
 
-        struct CheckBoxClass {
-            bool checked {};
+
+// some basic ui funcs
+namespace DEV_MODE::UI {
+
+    struct CheckBoxClass {
+        bool checked {};
+        SDL_Rect drect {};
+        std::string description;
+    };
+
+    // checkBox 0 = god mode
+    // 1 = test pic
+    // 2 = main menu
+    inline std::vector<CheckBoxClass> checkBoxes {};
+
+    void initCheckBox(
+        const SDL_Rect& drect,
+        const std::string& description,
+        bool preChecked = false
+        );
+
+    void drawCheckBox(const CheckBoxClass& checkBox);
+
+    namespace TEXT {
+
+        inline TTF_Font* labelFont {};
+
+        struct LabelClass {
             SDL_Rect drect {};
-            std::string description;
+            SDL_Texture* texture {};
         };
 
-        // checkBox 0 = god mode
-        inline std::vector<CheckBoxClass> checkBoxes {};
+        inline std::vector<LabelClass> labels {};
 
-        void initCheckBox(
+        void initLabel(
             const SDL_Rect& drect,
-            const std::string& description,
-            bool preChecked = false
+            const std::string& text,
+            int textScale = 24
             );
-
-        void drawCheckBox(const CheckBoxClass& checkBox);
-
-        namespace TEXT {
-
-            inline TTF_Font* labelFont {};
-
-            struct LabelClass {
-                SDL_Rect drect {};
-                SDL_Texture* texture {};
-            };
-
-            inline std::vector<LabelClass> labels {};
-
-            void initLabel(
-                const SDL_Rect& drect,
-                const std::string& text,
-                int textScale = 24
-                );
-        }
     }
 }
 

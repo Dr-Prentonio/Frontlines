@@ -1,0 +1,28 @@
+# config file for all of the building types
+# here you can config the cost and other things of the buildings
+
+# config for the factorys
+[factory]
+    [factory.wood]
+        cost = { wood = 50, stone = 25, steel = 25, money = 150 }
+    [factory.stone]
+        cost = { wood = 70, stone = 30, steel = 30, money = 175 }
+    [factory.steel]
+        cost = { wood = 60, stone = 60, steel = 60, money = 200 }
+    [factory.clothing]
+        cost = { wood = 50, stone = 50, steel = 60, money = 200 }
+    [factory.oil]
+        cost = { wood = 75, stone = 150, steel = 250, money = 800 }
+    [factory.weapon]
+        cost = { wood = 75, stone = 150, steel = 225, money = 650 }
+
+# citys
+[city]
+    [city.normal]
+        cost = { wood = 75, stone = 75, steel = 150, money = 500}
+
+# military buildings
+[military]
+    [military.camp]
+        cost = { wood = 150, stone = 150, steel = 175, money = 500}
+

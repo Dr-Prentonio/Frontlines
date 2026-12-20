@@ -51,7 +51,7 @@ int MAIN::WINDOW::init() {
     rend = SDL_CreateRenderer(
         win,
         -1,
-        0
+        SDL_RENDERER_ACCELERATED
         );
     if (rend == nullptr) {
         LOG::INIT_ERR("MAIN renderer couldnt be created");
@@ -69,15 +69,13 @@ int MAIN::WINDOW::init() {
 
     namespace FONT = UI::FONTS;
 
-    FONT::terminessItalic   = TTF_OpenFont("assets/Font/TerminessNerdFont-Italic.ttf",  20);
     FONT::terminessNormal   = TTF_OpenFont("assets/Font/TerminessNerdFont-Regular.ttf", 24);
     FONT::terminessBold     = TTF_OpenFont("assets/Font/TerminessNerdFont-Bold.ttf",    24);
     FONT::robotoMonoBold    = TTF_OpenFont("assets/Font/RobotoMono-Bold.ttf",           22);
 
-    if (FONT::terminessItalic   == nullptr    ||
-        FONT::terminessBold     == nullptr      ||
+    if (FONT::terminessBold     == nullptr      ||
         FONT::terminessNormal   == nullptr    ||
-        FONT::terminessNormal   == nullptr    ) {
+        FONT::robotoMonoBold    == nullptr    ) {
 
         LOG::INIT_ERR(TTF_GetError());
     }
@@ -126,10 +124,21 @@ void MAIN::MAIN::INIT::subTerrain() {
 void MAIN::MAIN::INIT::lod() {
     const uint32_t timeOld = SDL_GetTicks();
 
+    namespace LOD = TERRAIN::LOD;
+    using namespace TOOLBOX::TEX_RELATED;
+
+    // raw map size
+    getTextureVramSize(ADV_TERRAIN::mapTexture, "raw map texture");
+
     // generate lods
-    TOOLBOX::TEX_RELATED::lodMaker(2, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD1);
-    TOOLBOX::TEX_RELATED::lodMaker(4, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD2);
-    TOOLBOX::TEX_RELATED::lodMaker(8, ADV_TERRAIN::mapTexture, TERRAIN::LOD::LoD3);
+    lodMaker(2, ADV_TERRAIN::mapTexture, LOD::LoD1);
+    getTextureVramSize(LOD::LoD1, "LoD1 - highest resolution");
+
+    lodMaker(4, ADV_TERRAIN::mapTexture, LOD::LoD2);
+    getTextureVramSize(LOD::LoD2, "LoD2 - middle resolution");
+
+    lodMaker(8, ADV_TERRAIN::mapTexture, LOD::LoD3);
+    getTextureVramSize(LOD::LoD3, "LoD3 - lowes resolution");
 
     const uint32_t time = SDL_GetTicks() - timeOld;
     totalTime += time;

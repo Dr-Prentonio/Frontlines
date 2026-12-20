@@ -24,6 +24,9 @@ namespace MAIN {
     // texture will be loaded
     inline bool useStaticMaps {};
 
+    inline bool makeTerrainPNG {false};
+    inline bool startInMainMenu {false};
+
     namespace WINDOW {
 
         inline SDL_Renderer* rend {};
@@ -59,6 +62,8 @@ namespace MAIN {
             int ui();
 
             int readTerrainConfig();
+            int readBuildingConfig();
+
             void makePlayerResources();
 
             inline uint32_t totalTime {};

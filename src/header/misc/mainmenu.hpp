@@ -10,7 +10,7 @@
 namespace MAIN_MENU {
 
     // main func of main menu, returns -1 if game should close
-    int loop();
+    int loop(SDL_Renderer *& rend, SDL_Event& event);
 
     namespace MAIN {
         void input(SDL_Event& event);
@@ -25,7 +25,7 @@ namespace MAIN_MENU {
             bool focused {};
         };
 
-        inline UI::TextBox textTest {};
+        inline TextBox textTest {};
     }
 }
 

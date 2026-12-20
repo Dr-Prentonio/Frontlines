@@ -8,6 +8,8 @@
 
 #include <random>
 
+#include "../../header/toolbox/textureRelated.hpp"
+
 void TERRITORY::setupLayer() {
     LOG::INFO("Setup for secondary layer < STARTED >");
 
@@ -51,6 +53,8 @@ void TERRITORY::setupLayer() {
         SDL_RenderFillRect(rend, &layer[i].rect);
     }
     SDL_SetRenderTarget(rend, nullptr);
+
+    TOOLBOX::TEX_RELATED::getTextureVramSize(layerTexture, "player interactive territory layer");
 
     LOG::INFO("Setup for secondary layer < DONE >");
 }

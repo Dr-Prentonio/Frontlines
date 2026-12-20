@@ -144,7 +144,7 @@ namespace LOG {
             }
 
             if (fileCount >= 20) {
-                INFO("Too many log files (over 20), removing latest");
+                WARN("Too many log files (over 20), removing latest");
 
                 try {
                     fs::remove(latestFile);

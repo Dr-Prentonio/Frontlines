@@ -18,6 +18,8 @@
 //
 
 namespace {
+
+    // returns 0 on success, -1 on error, 69 on closing the game
     int devmodeManager() {
         // init
         if (DEV_MODE::init() != 0) {
@@ -32,24 +34,38 @@ namespace {
             return 69;
         }
 
-        if (DEV_MODE::UI::checkBoxes.at(0).checked) {
-            auto& res = PLAYER::resources;
+        // read out the devmode
+        try {
+            namespace DEV_UI = DEV_MODE::UI;
 
-            // amount of everything
-            constexpr int amount = 1'000'000;
+            if (DEV_UI::checkBoxes.at(0).checked) {
+                auto& res = PLAYER::resources;
 
-            // res
-            res.clothes = amount;
-            res.oil     = amount;
-            res.steel   = amount;
-            res.stone   = amount;
-            res.wood    = amount;
-            res.weapons = amount;
-            res.money   = amount;
+                // amount of everything
+                constexpr int amount = 1'000'000;
 
-            PLAYER::citizen.citizen = amount;
-            PLAYER::military.troops = amount;
+                // res
+                res.clothes = amount;
+                res.oil     = amount;
+                res.steel   = amount;
+                res.stone   = amount;
+                res.wood    = amount;
+                res.weapons = amount;
+                res.money   = amount;
+
+                PLAYER::citizen.citizen = amount;
+                PLAYER::military.troops = amount;
+            }
+
+            if (DEV_UI::checkBoxes.at(1).checked) MAIN::makeTerrainPNG = true;
+            if (DEV_UI::checkBoxes.at(2).checked) MAIN::startInMainMenu = true;
         }
+        catch (std::exception& e) {
+            LOG::ERR("Error reading the devmode checkboxes, check if the checkboxes exist: " + std::string(e.what()));
+            return -1;
+        }
+
+        DEV_MODE::cleanup();
 
         LOG::INFO("Devmode stoped, starting Game");
 
@@ -81,7 +97,37 @@ namespace {
         SDL_SetRenderTarget(rend, TERRAIN::LOD::LoD3);
         SDL_RenderReadPixels(rend, nullptr, temp->format->format, temp->pixels, temp->pitch);
 
-        IMG_SavePNG(temp, "docs/mapDesign/testFile5.png");
+        namespace fs = std::filesystem;
+
+        const fs::path dir {"./docs/screenshots/"};
+
+        if (!fs::exists(dir)) {
+            LOG::WARN("Documents dir '" + std::string(dir) + "' doesnt exist, creating");
+            fs::create_directory(dir);
+        }
+
+        if (!fs::is_directory(dir)) {
+            LOG::ERR("Documents isnt a directory, cant create terrain picture");
+            return;
+        }
+
+        int fileCount {};
+
+        for (const auto& file : fs::directory_iterator(dir)) {
+            if (file.is_regular_file()) {
+                fileCount++;
+            }
+        }
+
+        ++fileCount;
+
+        if (fileCount >= 10) {
+            LOG::WARN("over 10 terrain screenshots, i recommend to delete a few");
+        }
+
+        const std::string fileName {"terrainScreenshot-" + std::to_string(fileCount) + ".png"};
+
+        IMG_SavePNG(temp, (std::string(dir) + fileName).c_str());
 
         SDL_FreeSurface(temp);
     }
@@ -122,7 +168,6 @@ void MAIN::MAIN::cleanup() {
     namespace FONT = UI::FONTS;
     TTF_CloseFont(FONT::terminessNormal);
     TTF_CloseFont(FONT::terminessBold);
-    TTF_CloseFont(FONT::terminessItalic);
     TTF_CloseFont(FONT::robotoMonoBold);
 
     SDL_DestroyRenderer(WINDOW::rend);
@@ -134,7 +179,6 @@ void MAIN::MAIN::cleanup() {
 int main() {
 
     bool run {true};                // main game loop
-    bool createMapPNG {false};      // enable / disable printing the map tex as an image
     bool startInMainMenu {false};   // enable / disable the main menu uppon startup
 
     SDL_Event event {};
@@ -160,8 +204,7 @@ int main() {
         if (devReturn == -1) {
             LOG::ERR("Devmode error, starting game init");
         }
-
-        if (devReturn == 69) {
+        else if (devReturn == 69) {
             LOG::INFO("Closing game");
             MAIN::MAIN::cleanup();
             return 0;
@@ -174,7 +217,7 @@ int main() {
 
     // uses the renderer and same window
     if (startInMainMenu) {
-        if (MAIN_MENU::loop() != 0) {
+        if (MAIN_MENU::loop(MAIN::WINDOW::rend, event) != 0) {
             LOG::INFO("Main menu called closing game");
             MAIN::MAIN::cleanup();
             return 0;
@@ -188,6 +231,12 @@ int main() {
     // reading config files for map systems
     if (MAIN::MAIN::INIT::readTerrainConfig() != 0) {
         LOG::ERR("Failed while reading terrain config");
+        MAIN::MAIN::cleanup();
+        return -1;
+    }
+
+    if (MAIN::MAIN::INIT::readBuildingConfig() != 0) {
+        LOG::ERR("Failed to read buildings config");
         MAIN::MAIN::cleanup();
         return -1;
     }
@@ -206,7 +255,7 @@ int main() {
     MAIN::MAIN::INIT::lod();
 
     // creates an png of the maps texture
-    if (createMapPNG) createTestPNG();
+    if (MAIN::makeTerrainPNG) createTestPNG();
 
     // setup the player territory layer
     TERRITORY::setupLayer();

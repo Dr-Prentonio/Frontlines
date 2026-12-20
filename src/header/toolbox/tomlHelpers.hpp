@@ -39,7 +39,7 @@ namespace TOOLBOX::TOML::READ {
         const toml::table& table,
         const std::string_view key,
         int fallback = 0,
-        const bool debug = false
+        const bool debug = true
         ) {
 
             std::string debugString {};
@@ -68,7 +68,7 @@ namespace TOOLBOX::TOML::READ {
         const toml::table& table,
         const std::string_view key,
         float fallback = 0,
-        const bool debug = false
+        const bool debug = true
         ) {
 
         std::string debugString {};
@@ -97,7 +97,7 @@ namespace TOOLBOX::TOML::READ {
         const toml::table& table,
         const std::string_view key,
         glm::ivec2 fallback = {0, 0},
-        const bool debug = false
+        const bool debug = true
         ) {
 
         const auto* array = table.at_path(key).as_array();
@@ -132,7 +132,7 @@ namespace TOOLBOX::TOML::READ {
         const toml::table& table,
         const std::string_view key,
         glm::vec2 fallback = {0, 0},
-        const bool debug = false
+        const bool debug = true
         ) {
         const auto* array = table.at_path(key).as_array();
         if (!array) return fallback;
@@ -166,7 +166,7 @@ namespace TOOLBOX::TOML::READ {
         const toml::table& table,
         const std::string_view key,
         std::string fallback = "",
-        const bool debug = false
+        const bool debug = true
         ) {
 
         std::string debugString {};

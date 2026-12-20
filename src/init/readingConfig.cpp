@@ -141,3 +141,90 @@ int MAIN::MAIN::INIT::readTerrainConfig() {
 
     return 0;
 }
+
+int MAIN::MAIN::INIT::readBuildingConfig() {
+
+    namespace TOML = TOOLBOX::TOML::READ;
+
+    toml::table file {};
+    if (TOOLBOX::TOML::GENERAL::openFile("./config/buildings.toml", file) != 0) {
+        return -1;
+    }
+
+    // reading out the factory costs
+    {
+        namespace FAC = BUILDING::FACTORY;
+
+        LOG::LOG_DUMPER("started reading factory costs", LOG::LogType::INFO);
+
+        // wood facs
+        FAC::costs.woodFac.wood  = TOML::int32(file, "factory.wood.cost.wood");
+        FAC::costs.woodFac.stone = TOML::int32(file, "factory.wood.cost.stone");
+        FAC::costs.woodFac.steel = TOML::int32(file, "factory.wood.cost.steel");
+        FAC::costs.woodFac.money = TOML::int32(file, "factory.wood.cost.money");
+
+        // stone fac
+        FAC::costs.stoneFac.wood  = TOML::int32(file, "factory.stone.cost.wood");
+        FAC::costs.stoneFac.stone = TOML::int32(file, "factory.stone.cost.stone");
+        FAC::costs.stoneFac.steel = TOML::int32(file, "factory.stone.cost.steel");
+        FAC::costs.stoneFac.money = TOML::int32(file, "factory.stone.cost.money");
+
+        // steel fac
+        FAC::costs.steelFac.wood  = TOML::int32(file, "factory.steel.cost.wood");
+        FAC::costs.steelFac.stone = TOML::int32(file, "factory.steel.cost.stone");
+        FAC::costs.steelFac.steel = TOML::int32(file, "factory.steel.cost.steel");
+        FAC::costs.steelFac.money = TOML::int32(file, "factory.steel.cost.money");
+
+        // clothing facs
+        FAC::costs.clothingFac.wood  = TOML::int32(file, "factory.clothing.cost.wood");
+        FAC::costs.clothingFac.stone = TOML::int32(file, "factory.clothing.cost.stone");
+        FAC::costs.clothingFac.steel = TOML::int32(file, "factory.clothing.cost.steel");
+        FAC::costs.clothingFac.money = TOML::int32(file, "factory.clothing.cost.money");
+
+        // oil fac
+        FAC::costs.oilFac.wood  = TOML::int32(file, "factory.oil.cost.wood");
+        FAC::costs.oilFac.stone = TOML::int32(file, "factory.oil.cost.stone");
+        FAC::costs.oilFac.steel = TOML::int32(file, "factory.oil.cost.steel");
+        FAC::costs.oilFac.money = TOML::int32(file, "factory.oil.cost.money");
+
+        // weapon fac
+        FAC::costs.weaponFac.wood  = TOML::int32(file, "factory.weapon.cost.wood");
+        FAC::costs.weaponFac.stone = TOML::int32(file, "factory.weapon.cost.stone");
+        FAC::costs.weaponFac.steel = TOML::int32(file, "factory.weapon.cost.steel");
+        FAC::costs.weaponFac.money = TOML::int32(file, "factory.weapon.cost.money");
+
+        LOG::LOG_DUMPER("done reading factory costs", LOG::LogType::INFO);
+    }
+
+    // reading out the city costs
+    {
+        namespace CITY = BUILDING::CITY;
+
+        LOG::LOG_DUMPER("started reading city cost configs", LOG::LogType::INFO);
+
+        CITY::cost.wood  = TOML::int32(file, "city.normal.cost.wood");
+        CITY::cost.stone = TOML::int32(file, "city.normal.cost.stone");
+        CITY::cost.steel = TOML::int32(file, "city.normal.cost.steel");
+        CITY::cost.money = TOML::int32(file, "city.normal.cost.money");
+
+        LOG::LOG_DUMPER("done reading city cost configs", LOG::LogType::INFO);
+    }
+
+    // reading out military camp costs
+    {
+        namespace CAMP = BUILDING::MILITARYCAMP;
+
+        LOG::LOG_DUMPER("started reading military camp costs", LOG::LogType::INFO);
+
+        CAMP::cost.wood  = TOML::int32(file, "military.camp.cost.wood");
+        CAMP::cost.stone = TOML::int32(file, "military.camp.cost.stone");
+        CAMP::cost.steel = TOML::int32(file, "military.camp.cost.steel");
+        CAMP::cost.money = TOML::int32(file, "military.camp.cost.money");
+
+        LOG::LOG_DUMPER("done reading military camp costs", LOG::LogType::INFO);
+    }
+
+    LOG::INFO("Done reading building costs configs");
+
+    return 0;
+}

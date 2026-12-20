@@ -9,7 +9,7 @@ void DEV_MODE::UI::drawCheckBox(const CheckBoxClass& checkBox) {
     SDL_Renderer* rend {WINDOW::rend};
 
     // render text as an tex
-    SDL_Surface* tempSur = TTF_RenderUTF8_Solid(
+    SDL_Surface* tempSur = TTF_RenderUTF8_Blended(
         TEXT::labelFont,
         checkBox.description.c_str(),
         (SDL_Color){85,85,85,255}
@@ -99,7 +99,7 @@ void DEV_MODE::UI::TEXT::initLabel(const SDL_Rect& drect, const std::string& tex
     TTF_SetFontSize(labelFont, textScale);
 
     // render text as an tex
-    SDL_Surface* tempSur = TTF_RenderUTF8_Solid_Wrapped(
+    SDL_Surface* tempSur = TTF_RenderUTF8_Blended_Wrapped(
         labelFont,
         text.c_str(),
         (SDL_Color){85,85,85,255},

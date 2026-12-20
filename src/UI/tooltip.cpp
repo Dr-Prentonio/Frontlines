@@ -34,7 +34,7 @@ void UI::TOOLTIP::surfaceMode(SDL_Renderer* rend) {
 
     // text surface
     SDL_Surface* textSurface = TTF_RenderUTF8_Blended_Wrapped(
-        FONTS::terminessItalic,
+        FONTS::terminessNormal,
         text.c_str(),
         {255,255,255,255},
         wrapLength

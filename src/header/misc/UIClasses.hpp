@@ -27,7 +27,6 @@ namespace UI {
     }
 
     namespace FONTS {
-        inline TTF_Font* terminessItalic   {};
         inline TTF_Font* terminessNormal   {};
         inline TTF_Font* terminessBold     {};
         inline TTF_Font* robotoMonoBold    {};

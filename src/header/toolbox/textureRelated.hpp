@@ -157,6 +157,27 @@ namespace TOOLBOX::TEX_RELATED {
         return textTex;
     }
 
+    // |===============================|
+    // |    Size in KB for Textures    |
+    // |===============================|
+
+    // gets the size of an sdl_texture in the vram in megabytes (MB)
+    inline double getTextureVramSize(SDL_Texture*& tex, const std::string& textureName = "Name not set", const bool logging = true) {
+        Uint32 format;
+        int width, height;
+
+        if (SDL_QueryTexture(tex, &format, nullptr, &width, &height) != 0) {
+            LOG::ERR("Couldnt query tex: " + std::string(SDL_GetError()));
+            return 0;
+        }
+
+        const int perPixel = SDL_BYTESPERPIXEL(format);
+        const size_t vramSize = static_cast<size_t>(width) * height * perPixel;
+        const double vramMB = static_cast<double>(vramSize) / (1024.0 * 1024.0);
+
+        if (logging) LOG::INFO("Size of texture '" + textureName + "' in vram is " + std::to_string(vramMB) + "MB");
+        return vramMB;
+    }
 }
 
 #endif //STRATEGIE_GAME_TEXTURERELATED_HPP

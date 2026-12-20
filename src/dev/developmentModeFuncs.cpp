@@ -48,11 +48,12 @@ int DEV_MODE::init() {
 
     LOG::INIT_SUCCESS("TTF init successfull");
 
-    const std::string font {"assets/Font/TerminessNerdFont-Bold.ttf"};
+    const std::string font {"assets/Font/FrontlinesFont-Medium.ttf"};
     UI::TEXT::labelFont = TTF_OpenFont(font.c_str(), 24);
 
     if (UI::TEXT::labelFont == nullptr) {
         LOG::INIT_ERR("Couldnt open font file: " + font + " >> " + TTF_GetError());
+        return -1;
     }
 
     LOG::INIT_SUCCESS("Opened font " + font + " Successfully");
@@ -115,7 +116,7 @@ void DEV_MODE::labelInit() {
     UI::TEXT::initLabel(
         {
             .x = 10,
-            .y = WINDOW::size.y - 18 * 3 - 10,
+            .y = WINDOW::size.y - 18 * 3 - 15,
             .w = 0,
             .h = 0
         },
@@ -129,13 +130,13 @@ void DEV_MODE::labelInit() {
 
     {
         constexpr SDL_Rect rect {
-            .x = WINDOW::size.x - 220,
+            .x = WINDOW::size.x - 180,
             .y = WINDOW::size.y - 18 * 2 - 10,
             .w = 0,
             .h = 0
         };
         const std::string text {
-            "Version: Beta - 0.0.X\n"
+            "Version: Beta - 0.1.X\n"
             "Made by Prentonio"
         };
 
@@ -206,8 +207,11 @@ int DEV_MODE::loop() {
 int DEV_MODE::cleanup() {
     LOG::INFO("Devmode cleanup");
 
-    SDL_DestroyRenderer(WINDOW::rend);
-    SDL_DestroyWindow(WINDOW::win);
+    for (auto& label : UI::TEXT::labels) {
+        SDL_DestroyTexture(label.texture);
+    }
+
+    TTF_CloseFont(UI::TEXT::labelFont);
 
     return 0;
 }
