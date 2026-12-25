@@ -27,6 +27,15 @@ namespace MAIN {
     inline bool makeTerrainPNG {false};
     inline bool startInMainMenu {false};
 
+    // for debug view
+    namespace DEBUG {
+        inline glm::ivec2 windowSize {};
+        inline glm::ivec2 mousePositionRaw {};
+        inline glm::ivec2 mousePositionWorld {};
+        inline int seed {};
+        inline float zoom {};
+    }
+
     namespace WINDOW {
 
         inline SDL_Renderer* rend {};

@@ -42,9 +42,11 @@ namespace UI {
 
     // minimap
     namespace MINIMAP {
-
         inline SDL_Texture* minimap {};
         inline glm::ivec2 texSize {};
+
+        // position is not used by the minimap but by other ui elements for allignment
+        inline SDL_Rect position {};
 
         // generate the minimap
         void draw();
@@ -53,7 +55,6 @@ namespace UI {
     // tooltip
     // TODO: improve tooltip to also include ui information and add a timer that after 3 sec the tooltip automaticly shows up
     namespace TOOLTIP {
-
         inline bool enable {};
         inline std::string text {};
         inline std::string title {};
@@ -61,6 +62,17 @@ namespace UI {
         // surface mode shows information about specialized fields ig
         void surfaceMode(SDL_Renderer* rend);
         void manager();
+    }
+
+    // debug overview to view some data
+    // TODO: improve debug view
+    namespace DEBUG {
+        inline bool enable {};
+
+        inline SDL_Texture* debugText;
+
+        void getInfo();
+        void draw();
     }
 
     // for tools
@@ -90,7 +102,7 @@ namespace UI {
             inline Textures_Def textures {};
 
             // default should be war but for debuging it might be build
-            inline ToolIndex index {ToolIndex::build};
+            inline ToolIndex index {ToolIndex::war};
 
             int init();
             void drawBar(SDL_Event &e);
@@ -124,6 +136,7 @@ namespace UI {
         }
     }
 }
+
 
 
 #endif //STRATEGIE_GAME_UICLASSES_HPP

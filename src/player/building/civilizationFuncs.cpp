@@ -51,14 +51,6 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
     // check player rec
     if (!comparePlayerRes(cost)) return;
 
-    // check for collisions
-    for (const auto boo : FACTORY::factorys) {
-        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, boo.hitbox)) return;
-    }
-    for (const auto foo : MILITARYCAMP::camps) {
-        if (TOOLBOX::COLLISION::checkHitboxCollision(building.hitbox, foo.hitbox)) return;
-    }
-
     // update player
     ++PLAYER::citizen.citysTotal;
     PLAYER::citizen.citizen += 100;
@@ -70,7 +62,7 @@ void BUILDING::CITY::spawnNew(glm::ivec2 mousePos, bool debug) {
     // |============|
 
     // make city rect
-    building.cityRect = {
+    building.rect = {
         tempPos.x,
         tempPos.y,
         width,
@@ -250,7 +242,7 @@ void BUILDING::MILITARYCAMP::spawnNew() {
     // |============|
 
     // make city rect
-    building.iconRect = {
+    building.rect = {
         tempPos.x,
         tempPos.y,
         width,

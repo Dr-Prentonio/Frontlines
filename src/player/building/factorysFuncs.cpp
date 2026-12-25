@@ -30,6 +30,26 @@ int BUILDING::FACTORY::init() {
     return 0;
 }
 
+bool BUILDING::inMouseCollision(const glm::ivec2 mouseGridPos, const std::vector<Building>& buildings) {
+    for (const auto& building : buildings) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, building.rect)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool BUILDING::FACTORY::facMouseCollision(glm::ivec2 mouseGridPos) {
+    for (const auto& fac : factorys) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, fac.facRect)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 void BUILDING::FACTORY::update() {
     // every sec update
     static float timer {};

@@ -12,7 +12,16 @@
 
 int MAIN::WINDOW::init() {
 
-    const toml::table file = toml::parse_file("./config/general.toml");
+    toml::table file {};
+
+    try {
+        file = toml::parse_file("./config/general.toml");
+    }
+    catch (std::exception& e) {
+        LOG::INIT_ERR("Couldnt open general config file: " + std::string(e.what()));
+        return -1;
+    }
+
     title = TOOLBOX::TOML::READ::string(file, "window.title", "Frontlines", true);
     scale = TOOLBOX::TOML::READ::ivec2(file, "window.scale", {1920, 1080}, true);
 
@@ -164,6 +173,12 @@ int MAIN::MAIN::INIT::buildings() {
     // military camp related icons
     if (BUILDING::MILITARYCAMP::init() != 0) {
         LOG::INIT_ERR("Couldnt initialize military camps");
+        return -1;
+    }
+
+    // seaport
+    if (BUILDING::DOCKS::init() != 0) {
+        LOG::INIT_ERR("Couldnt initialize docks");
         return -1;
     }
 

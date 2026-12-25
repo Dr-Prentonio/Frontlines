@@ -1,6 +1,7 @@
 #include "../header/misc/generalClasses.hpp"
 #include "../header/misc/UIClasses.hpp"
 #include "../header/player/buildingsClasses.hpp"
+#include "../header/toolbox/collision.hpp"
 
 void MAIN::MAIN::input(SDL_Event &e) {
 
@@ -48,6 +49,11 @@ void MAIN::MAIN::input(SDL_Event &e) {
             0,
             0
         };
+
+        // DEBUG
+        if (state[SDL_SCANCODE_F1]) {
+            UI::DEBUG::enable = !UI::DEBUG::enable;
+        }
     }();
 
     // |===================|
@@ -105,7 +111,8 @@ void MAIN::MAIN::input(SDL_Event &e) {
                 // check if its the right event, if the tool is selected and if its NOT hitting the ui
                 if (e.button.button == SDL_BUTTON_LEFT) {
                     // war tool
-                    if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::war) {
+                    if (UI::TOOL::SELECT::index == UI::TOOL::SELECT::ToolIndex::war and
+                        !TOOLBOX::COLLISION::checkMouseCollision(newMousePos, UI::TOOL::SELECT::bgRect)) {
 
                         TERRITORY::mouseClick = true;
                         }
@@ -135,7 +142,7 @@ void MAIN::MAIN::input(SDL_Event &e) {
             static Uint32 diff {};
             constexpr Uint32 cooldown {200};
 
-            // temporarly commented
+            // building
             if (e.button.button == SDL_BUTTON_RIGHT) {
 
                 // cooldown per click
@@ -144,7 +151,8 @@ void MAIN::MAIN::input(SDL_Event &e) {
 
                     if (BUILDING::uiBuildingIndex == 8)         BUILDING::MILITARYCAMP::mouseClick();
                     else if (BUILDING::uiBuildingIndex == 7)    BUILDING::CITY::mouseClick();
-                    else                                        BUILDING::FACTORY::mouseClick();
+                    else if (BUILDING::uiBuildingIndex == 8)    BUILDING::FACTORY::mouseClick();
+                    else                                        BUILDING::DOCKS::mouseClick();
 
                     diff = time;
                 }

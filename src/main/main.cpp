@@ -92,6 +92,7 @@ namespace {
             SDL_PIXELFORMAT_RGBA8888);
         if (temp == nullptr) {
             LOG::INIT_ERR("Failed to create surface");
+            return;
         }
 
         SDL_SetRenderTarget(rend, TERRAIN::LOD::LoD3);
@@ -103,7 +104,13 @@ namespace {
 
         if (!fs::exists(dir)) {
             LOG::WARN("Documents dir '" + std::string(dir) + "' doesnt exist, creating");
-            fs::create_directory(dir);
+
+            try {
+                fs::create_directories(dir);
+            } catch (std::exception& e) {
+                LOG::ERR("Couldnt create dir '" + std::string(dir) + "’: " + std::string(e.what()));
+                return;
+            }
         }
 
         if (!fs::is_directory(dir)) {
@@ -169,6 +176,20 @@ void MAIN::MAIN::cleanup() {
     TTF_CloseFont(FONT::terminessNormal);
     TTF_CloseFont(FONT::terminessBold);
     TTF_CloseFont(FONT::robotoMonoBold);
+
+    // cleaning up all the buildings
+    for (const auto& citys : BUILDING::CITY::citys) {
+        SDL_DestroyTexture(citys.levelTex);
+    }
+    for (const auto& camps : BUILDING::MILITARYCAMP::camps) {
+        SDL_DestroyTexture(camps.levelTex);
+    }
+    for (const auto& facs : BUILDING::FACTORY::factorys) {
+        SDL_DestroyTexture(facs.levelTex);
+    }
+    for (const auto& docks : BUILDING::DOCKS::docks) {
+        SDL_DestroyTexture(docks.levelTex);
+    }
 
     SDL_DestroyRenderer(WINDOW::rend);
     SDL_DestroyWindow(WINDOW::win);

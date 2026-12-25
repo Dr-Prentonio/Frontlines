@@ -82,7 +82,7 @@ void MAIN::MAIN::draw(SDL_Event &e) {
     for (const auto city : BUILDING::CITY::citys) {
         SDL_Rect temp {};
 
-        temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.cityRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.rect, mapOffset);
         SDL_RenderCopy(rend, BUILDING::CITY::cityTex, nullptr, &temp);
 
         temp = TOOLBOX::DEFAULT::screenSpaceMapping(city.levelRect, mapOffset);
@@ -93,11 +93,17 @@ void MAIN::MAIN::draw(SDL_Event &e) {
     for (const auto camp : BUILDING::MILITARYCAMP::camps) {
         SDL_Rect temp {};
 
-        temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.iconRect, mapOffset);
+        temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.rect, mapOffset);
         SDL_RenderCopy(rend, BUILDING::MILITARYCAMP::campTex, nullptr, &temp);
 
         temp = TOOLBOX::DEFAULT::screenSpaceMapping(camp.levelRect, mapOffset);
         SDL_RenderCopy(rend, camp.levelTex, nullptr, &temp);
+    }
+
+    // Seadocks textures
+    for (const auto& dock : BUILDING::DOCKS::docks) {
+        SDL_Rect temp = TOOLBOX::DEFAULT::screenSpaceMapping(dock.rect, mapOffset);
+        SDL_RenderCopy(rend, BUILDING::DOCKS::docksTex, nullptr, &temp);
     }
 
     //

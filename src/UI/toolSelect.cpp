@@ -285,8 +285,6 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
         .h = militaryBorderRect.h - offset * 2
     };
 
-    lastRect = militaryBorderRect;
-
     TOOLBOX::DEFAULT::drawBorder(militaryBorderRect, 2);
 
     static bool militaryBool {};
@@ -297,21 +295,57 @@ void UI::TOOL::BUILDTOOL::draw(SDL_Event &e) {
 
 
 
+    const SDL_Rect dockBorderRect {
+        .x = militaryIconRect.x + militaryIconRect.w + offset * 2,
+        .y = baseRect.y + offset,
+        .w = baseRect.h - offset * 2,
+        .h = baseRect.h - offset * 2
+    };
+
+    const SDL_Rect dockIconRect {
+        .x = dockBorderRect.x + offset,
+        .y = dockBorderRect.y + offset,
+        .w = dockBorderRect.w - offset * 2,
+        .h = dockBorderRect.h - offset * 2
+    };
+
+    lastRect = dockBorderRect;
+
+    TOOLBOX::DEFAULT::drawBorder(dockBorderRect, 2);
+    static bool dockBool {};
+    static Uint32 dockTime {};
+    mouseAction(dockBorderRect, dockBool, dockTime, e);
+
+    SDL_RenderCopy(rend, BUILDING::DOCKS::docksTex, nullptr, &dockIconRect);
+
+
+
+
+
     // selection part
     if (SUBPANEL::enableFactory) {
-        cityBool = false;
-        militaryBool = false;
+        cityBool        = false;
+        militaryBool    = false;
+        dockBool        = false;
         SUBPANEL::drawFactorySub(e);
     }
     if (SUBPANEL::enableCity) {
-        facBool = false;
-        militaryBool = false;
+        facBool         = false;
+        militaryBool    = false;
+        dockBool        = false;
         SUBPANEL::drawCitySub(e);
     }
     if (militaryBool) {
-        cityBool = false;
-        facBool = false;
+        cityBool        = false;
+        facBool         = false;
+        dockBool        = false;
         BUILDING::uiBuildingIndex = 8;
+    }
+    if (dockBool) {
+        facBool         = false;
+        militaryBool    = false;
+        cityBool        = false;
+        BUILDING::uiBuildingIndex = 9;
     }
 }
 

@@ -42,6 +42,7 @@ namespace PLAYER {
     struct Military_Def {
         int troops              {5000};
         uint32_t militaryCamps  {};
+        uint32_t docks {};
     };
 
     // TODO: fix wasted padding

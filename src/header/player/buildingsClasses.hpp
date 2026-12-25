@@ -13,7 +13,7 @@
 #include "glm/glm.hpp"
 
 
-
+// TODO: restructure the entier namespace into multiple headers (eg. buildingCost.hpp and buildingFuncs.hpp)
 
 
 namespace BUILDING {
@@ -25,12 +25,28 @@ namespace BUILDING {
         int wood, stone, steel, money;
     };
 
+    struct Building {
+        SDL_Rect rect   {};
+        SDL_Rect hitbox     {};
+
+        int level {1};
+
+        SDL_Texture* levelTex {};
+        SDL_Rect levelRect    {};
+    };
+
     // Transforms building costs into player resources
     PLAYER::Resources_Def costsTransform(BuildingCosts_Def cost);
 
     // compares the cost to the player res
     // true if enough resources
     bool comparePlayerRes(BuildingCosts_Def cost);
+
+    // if a building has collision with the Mouse
+    // true = collision, false = no collision
+    // mouseGridPos = mouse position in the raw world cors (standard 1024 x 512) multiplied with tile size
+    // buildings = vector of all of the buildings type
+    bool inMouseCollision(glm::ivec2 mouseGridPos, const std::vector<Building>& buildings);
 }
 
 
@@ -90,6 +106,11 @@ namespace BUILDING::FACTORY {
     inline Icons icons {};
     inline std::vector<Building> factorys {};
 
+    // checks for collision with mouse cords and a factory
+    // true = collision, false = no collision
+    // mouseGridPos = mouse position in the raw world cors (standard 1024 x 512) multiplied with tile size
+    bool facMouseCollision(glm::ivec2 mouseGridPos);
+
     // Resource Managment
     void removeResources(FactoryType type);
 
@@ -110,17 +131,6 @@ namespace BUILDING::FACTORY {
 
 
 namespace BUILDING::CITY {
-    struct Building {
-
-        SDL_Rect cityRect   {};
-        SDL_Rect hitbox     {};
-
-        int level {1};
-
-        SDL_Texture* levelTex {};
-        SDL_Rect levelRect    {};
-    };
-
     // definition of the buildings cost
     inline BuildingCosts_Def cost {};
 
@@ -142,20 +152,7 @@ namespace BUILDING::CITY {
 
 
 namespace BUILDING::MILITARYCAMP {
-    struct Building {
-        // icon and hitbox rect of building
-        SDL_Rect iconRect       {};
-        SDL_Rect hitbox         {};
-
-        // level
-        int level               {1};
-
-        // level number
-        SDL_Texture* levelTex   {};
-        SDL_Rect levelRect      {};
-    };
-
-    // Building cost
+     // Building cost
     inline BuildingCosts_Def cost {};
 
     // texture of the icon
@@ -168,6 +165,21 @@ namespace BUILDING::MILITARYCAMP {
     void mouseClick();
     void spawnNew();
     void levelUp(auto& curCamp);
+}
+
+
+
+
+
+namespace BUILDING::DOCKS {
+    inline BuildingCosts_Def cost {};
+
+    inline SDL_Texture* docksTex {};
+    inline std::vector<Building> docks {};
+
+    int init();
+    void mouseClick();
+    void spawnNew(glm::ivec2 gridMousePos);
 }
 
 #endif //STRATEGIE_GAME_BUILDINGS_HPP

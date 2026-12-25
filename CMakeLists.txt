@@ -59,6 +59,9 @@ add_executable(strategie_game
         # DEV FUNCS
         src/dev/uiFuncsforDev.cpp
         src/dev/developmentModeFuncs.cpp
+        src/dev/toolboxFuncs.cpp
+        src/player/building/seaport.cpp
+        src/UI/debugOverview.cpp
 
         # unsorted
 )

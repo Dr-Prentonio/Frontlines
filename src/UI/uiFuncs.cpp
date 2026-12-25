@@ -24,6 +24,8 @@ void UI::MINIMAP::draw() {
         .h = drect.h + 6
     };
 
+    position = bgRect;
+
     SDL_SetRenderDrawColor(
         rend,
         COLORS::borderColor.r,
@@ -46,6 +48,10 @@ void UI::UIManager(SDL_Renderer* rend, SDL_Event &e) {
 
     if (TOOL::SELECT::index == TOOL::SELECT::ToolIndex::build) {
         TOOL::BUILDTOOL::draw(e);
+    }
+
+    if (DEBUG::enable) {
+        DEBUG::draw();
     }
 
     // renders the ui part for general overview
