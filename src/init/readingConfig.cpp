@@ -224,6 +224,19 @@ int MAIN::MAIN::INIT::readBuildingConfig() {
         LOG::LOG_DUMPER("done reading military camp costs", LOG::LogType::INFO);
     }
 
+    {
+        namespace DOCKS = BUILDING::DOCKS;
+
+        LOG::LOG_DUMPER("started reading docks configs", LOG::LogType::INFO);
+
+        DOCKS::cost.wood = TOML::int32(file, "docks.cost.wood");
+        DOCKS::cost.stone = TOML::int32(file, "docks.cost.stone");
+        DOCKS::cost.steel = TOML::int32(file, "docks.cost.steel");
+        DOCKS::cost.money = TOML::int32(file, "docks.cost.money");
+
+        LOG::LOG_DUMPER("done reading docks configs", LOG::LogType::INFO);
+    }
+
     LOG::INFO("Done reading building costs configs");
 
     return 0;

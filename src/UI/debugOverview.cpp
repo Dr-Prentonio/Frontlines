@@ -7,7 +7,6 @@
 #include "../header/misc/UIClasses.hpp"
 #include "../header/toolbox/mouse.hpp"
 #include "../header/toolbox/textureRelated.hpp"
-#include "../header/toolbox/uncatagorized.hpp"
 
 void UI::DEBUG::getInfo() {
     namespace INFO = MAIN::DEBUG;
@@ -18,6 +17,14 @@ void UI::DEBUG::getInfo() {
         INFO::seed = ADV_TERRAIN::seed;
 
         runOnce = true;
+    }
+
+    static float timer {};
+    timer += MAIN::MAIN::deltaTime;
+
+    if (timer >= 0.5) {
+        INFO::fps = static_cast<int>( 1.0 / MAIN::MAIN::deltaTime);
+        timer = 0;
     }
 
     INFO::mousePositionRaw = TOOLBOX::MOUSE::findMousePos();
@@ -32,20 +39,22 @@ void UI::DEBUG::draw() {
     getInfo();
 
     const std::string text {
-        "F1 --- DEBUG OVERVIEW\n"
+        "F1 - DEBUG OVERVIEW -\n"
         "WindowSize: " + std::to_string(INFO::windowSize.x) + "x" + std::to_string(INFO::windowSize.y) + "\n"
         "RawMousePos: " + std::to_string(INFO::mousePositionRaw.x) + "x" + std::to_string(INFO::mousePositionRaw.y) + "\n"
         "WorldMousePos: " + std::to_string(INFO::mousePositionWorld.x) + "x" + std::to_string(INFO::mousePositionWorld.y) + "\n"
         "Zoom: " + std::to_string(INFO::zoom) + "\n"
-        "Seed: " + std::to_string(INFO::seed)
+        "Seed: " + std::to_string(INFO::seed) + "\n"
+        "FPS: " + std::to_string(INFO::fps) + "\n"
+        "DebugRendering: " + std::string(INFO::debugRendering ? "true" : "false")
     };
 
     glm::ivec2 size {};
-
     debugText = TOOLBOX::TEX_RELATED::stringToTexture(
         text,
-        (SDL_Color){.r = 255, .a = 255},
-        size
+        (SDL_Color){.r = 255, .g = 255, .a = 255},
+        size,
+        FONTS::terminessBold
     );
 
     const SDL_Rect texRect {

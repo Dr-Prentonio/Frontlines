@@ -178,6 +178,7 @@ namespace BUILDING::DOCKS {
     inline std::vector<Building> docks {};
 
     int init();
+    bool waterTilesNearby(int index);
     void mouseClick();
     void spawnNew(glm::ivec2 gridMousePos);
 }

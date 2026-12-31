@@ -1,3 +1,4 @@
+#include "../header/expansionShip.hpp"
 #include "../header/misc/generalClasses.hpp"
 #include "../header/misc/UIClasses.hpp"
 #include "../header/player/buildingsClasses.hpp"
@@ -13,7 +14,7 @@ void MAIN::MAIN::input(SDL_Event &e) {
     // |    Keyboard    |
     // |================|
 
-    [state]{
+    [state] {
         float shift {1};
         constexpr int baseSpeed {300};
 
@@ -51,8 +52,25 @@ void MAIN::MAIN::input(SDL_Event &e) {
         };
 
         // DEBUG
-        if (state[SDL_SCANCODE_F1]) {
-            UI::DEBUG::enable = !UI::DEBUG::enable;
+        {
+            static float timer {};
+            timer += deltaTime;
+
+            if (state[SDL_SCANCODE_F1] and timer >= 0.2f) {
+                UI::DEBUG::enable = !UI::DEBUG::enable;
+                DEBUG::debugRendering = !DEBUG::debugRendering;
+                timer = 0;
+            }
+        }
+
+        {
+            static float timer {};
+            timer += deltaTime;
+
+            if (state[SDL_SCANCODE_L] and timer >= 0.2f) {
+                EXPANSION_SHIP::spawn();
+                timer = 0;
+            }
         }
     }();
 

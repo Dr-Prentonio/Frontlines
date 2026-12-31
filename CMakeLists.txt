@@ -62,6 +62,8 @@ add_executable(strategie_game
         src/dev/toolboxFuncs.cpp
         src/player/building/seaport.cpp
         src/UI/debugOverview.cpp
+        src/header/expansionShip.hpp
+        src/player/expansionShip.cpp
 
         # unsorted
 )

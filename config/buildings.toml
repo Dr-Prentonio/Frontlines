@@ -26,3 +26,5 @@
     [military.camp]
         cost = { wood = 150, stone = 150, steel = 175, money = 500}
 
+[docks]
+    cost = { wood = 100, stone = 125, steel = 150, money = 600}

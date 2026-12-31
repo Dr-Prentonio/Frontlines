@@ -28,12 +28,15 @@ namespace MAIN {
     inline bool startInMainMenu {false};
 
     // for debug view
+    // are only calculated if the f1 menu is opened
     namespace DEBUG {
         inline glm::ivec2 windowSize {};
         inline glm::ivec2 mousePositionRaw {};
         inline glm::ivec2 mousePositionWorld {};
         inline int seed {};
         inline float zoom {};
+        inline int fps {};
+        inline bool debugRendering {false};
     }
 
     namespace WINDOW {

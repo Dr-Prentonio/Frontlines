@@ -78,22 +78,22 @@ void UI::TOOLTIP::surfaceMode(SDL_Renderer* rend) {
     SDL_SetRenderDrawColor(rend, 100, 100, 100, 255);
     SDL_RenderDrawRect(rend, &bgRect);
 
-    SDL_Rect textDrect {
-        drect.x + padding.x,
-        drect.y + padding.y + 28,
-        textWidth,
-        textHeight
+    const SDL_Rect textDrect {
+        .x = drect.x + padding.x,
+        .y = drect.y + padding.y + 28,
+        .w = textWidth,
+        .h = textHeight
     };
 
-    SDL_Rect boldTextDrect {
-        drect.x + padding.x,
-        drect.y + padding.y,
-        boldTextWidth,
-        boldTextHeight
+    const SDL_Rect boldTextDrect {
+        .x = drect.x + padding.x,
+        .y = drect.y + padding.y,
+        .w = boldTextWidth,
+        .h = boldTextHeight
     };
 
-    SDL_RenderCopy(rend, textTexture, NULL, &textDrect);
-    SDL_RenderCopy(rend, boldTextTexture, NULL, &boldTextDrect);
+    SDL_RenderCopy(rend, textTexture, nullptr, &textDrect);
+    SDL_RenderCopy(rend, boldTextTexture, nullptr, &boldTextDrect);
     SDL_DestroyTexture(textTexture);
     SDL_DestroyTexture(boldTextTexture);
 }
@@ -208,9 +208,6 @@ void UI::TOOLTIP::manager() {
                 default: type = "Unknown"; break;
             }
 
-            glm::ivec2 pos {};
-            SDL_GetMouseState(&pos.x, &pos.y);
-
             title = "Factory";
             text = "Level: " + std::to_string(factory.level) + " | Type: " + type;
             enable = true;
@@ -220,14 +217,11 @@ void UI::TOOLTIP::manager() {
     }
 
     // citys
-    for (const auto factory : BUILDING::CITY::citys) {
+    for (const auto city : BUILDING::CITY::citys) {
         // if click is inside an already existing building
-        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, factory.hitbox)) {
-            glm::ivec2 pos {};
-            SDL_GetMouseState(&pos.x, &pos.y);
-
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, city.hitbox)) {
             title = "City";
-            text = "Level: " + std::to_string(factory.level);
+            text = "Level: " + std::to_string(city.level) + " | Type: Building";
             enable = true;
 
             break;
@@ -237,11 +231,18 @@ void UI::TOOLTIP::manager() {
     // military camps
     for (const auto camp : BUILDING::MILITARYCAMP::camps) {
         if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, camp.hitbox)) {
-            glm::ivec2 pos {};
-            SDL_GetMouseState(&pos.x, &pos.y);
-
             title = "Military camp";
-            text = "Level: " + std::to_string(camp.level) + "        ";
+            text = "Level: " + std::to_string(camp.level) + " | Type: Building";
+            enable = true;
+
+            break;
+        }
+    }
+
+    for (const auto dock : BUILDING::DOCKS::docks) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, dock.hitbox)) {
+            title = "Sea Dock";
+            text = "Level: - | Type: Building";
             enable = true;
 
             break;

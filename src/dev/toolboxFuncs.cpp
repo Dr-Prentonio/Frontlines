@@ -60,6 +60,7 @@ namespace TOOLBOX::COLLISION {
         return false;
     }
 
+    // returns false if the tile isnt out of bouns (related to mapSize)
     bool tileOutOfBounds(const glm::ivec2 tilePos) {
         if (tilePos.x < 0 or
             tilePos.x > ADV_TERRAIN::mapSize.x - 1 or
@@ -135,7 +136,7 @@ namespace TOOLBOX::MOUSE {
 
     // finds index of the tile directly under the mouse
     int findMouseIndex() {
-        glm::ivec2 mousePos = findMouseTile();
+        const glm::ivec2 mousePos = findMouseTile();
 
         // check if tile is inside the world
         if (mousePos.x < 0) {

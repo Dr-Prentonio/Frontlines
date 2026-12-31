@@ -4,6 +4,7 @@
 #include <SDL2/SDL.h>
 
 // own classes
+#include "../header/expansionShip.hpp"
 #include "../header/misc/generalClasses.hpp"
 #include "../header/player/buildingsClasses.hpp"
 #include "../header/dev/devModeClasses.hpp"
@@ -286,14 +287,25 @@ int main() {
     // |=====================|
 
     // buildings init
-    if (MAIN::MAIN::INIT::buildings() != 0) return -1;
-
+    if (MAIN::MAIN::INIT::buildings() != 0) {
+        MAIN::MAIN::cleanup();
+        return -1;
+    }
     // |===============|
     // |    UI Init    |
     // |===============|
 
     // ui inits
-    if (MAIN::MAIN::INIT::ui() != 0) return -1;
+    if (MAIN::MAIN::INIT::ui() != 0) {
+        MAIN::MAIN::cleanup();
+        return -1;
+    }
+
+    // expansion ship
+    if (EXPANSION_SHIP::init() != 0) {
+        MAIN::MAIN::cleanup();
+        return -1;
+    }
 
     MAIN::MAIN::INIT::makePlayerResources();
 
@@ -331,6 +343,9 @@ int main() {
         BUILDING::FACTORY::update();
         BUILDING::CITY::update();
         BUILDING::MILITARYCAMP::update();
+
+        // Misc
+        EXPANSION_SHIP::update();
 
         MAIN::MAIN::draw(event);
 

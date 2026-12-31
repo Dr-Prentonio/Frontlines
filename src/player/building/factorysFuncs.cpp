@@ -9,22 +9,22 @@
 
 int BUILDING::FACTORY::init() {
     // Fabric Init
-    TOOLBOX::TEX_RELATED::loadTexture(icons.clothingTex, "assets/Icon/Fabric.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.clothingTex, "assets/Icon/factory/Fabric.png");
 
     // Metal Init
-    TOOLBOX::TEX_RELATED::loadTexture(icons.steelTex, "assets/Icon/Metal.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.steelTex, "assets/Icon/factory/Metal.png");
 
     // Oil Init
-    TOOLBOX::TEX_RELATED::loadTexture(icons.oilTex, "assets/Icon/Oil.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.oilTex, "assets/Icon/factory/Oil.png");
 
     // Stone Init
-    TOOLBOX::TEX_RELATED::loadTexture(icons.stoneTex, "assets/Icon/Stone.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.stoneTex, "assets/Icon/factory/Stone.png");
 
     // Wood Init
-    TOOLBOX::TEX_RELATED::loadTexture(icons.woodTex, "assets/Icon/Wood.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.woodTex, "assets/Icon/factory/Wood.png");
 
     // Weapon Init
-    TOOLBOX::TEX_RELATED::loadTexture(icons.weaponTex, "assets/Icon/Weapon.png");
+    TOOLBOX::TEX_RELATED::loadTexture(icons.weaponTex, "assets/Icon/factory/Weapon.png");
 
     LOG::INIT_SUCCESS("Loaded factory icons successfully");
     return 0;
@@ -32,7 +32,7 @@ int BUILDING::FACTORY::init() {
 
 bool BUILDING::inMouseCollision(const glm::ivec2 mouseGridPos, const std::vector<Building>& buildings) {
     for (const auto& building : buildings) {
-        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, building.rect)) {
+        if (TOOLBOX::COLLISION::checkMouseCollision(mouseGridPos, building.hitbox)) {
             return true;
         }
     }
