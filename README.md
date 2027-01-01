@@ -1,6 +1,6 @@
 # - Frontlines -
 
-Idea: I thought the game 'Open Front' was very easy and just a fancier clicker game, so I wanted to make a game with way more depth so that it's an actual real-time strategy game.
+I always wanted to make my own real-time strategy game but i didnt know where to start. When i saw [Openfront](https://github.com/libsdl-org/SDL) i got inspired to make my own better game (Without AI). Currently the game is in an Early Beta version and many key game elements are missing but i try to work everyday on it.
 
 ### Map
 This is how the map looks like.
@@ -15,7 +15,7 @@ That's how the game actually looks at the moment
 
 ### Download
 
-Right now you cant download the game you have to use the installer (install.sh) which only works on Ubuntu **non** LTS or you compile it your self
+The installer is like shitty so you have to compile it your self.
 
 ### Developer Dependencies
 
