@@ -53,7 +53,7 @@ bool BUILDING::FACTORY::facMouseCollision(glm::ivec2 mouseGridPos) {
 void BUILDING::FACTORY::update() {
     // every sec update
     static float timer {};
-    timer += MAIN::MAIN::deltaTime;
+    timer += MAIN::CORE::deltaTime;
 
     if (timer >= 1) {
 

@@ -8,7 +8,7 @@
 // HEADER
 #include "../player/playerHeader.hpp"
 
-// MAIN
+// CORE
 #include <SDL2/SDL.h>
 
 namespace TOOLBOX::DEFAULT {

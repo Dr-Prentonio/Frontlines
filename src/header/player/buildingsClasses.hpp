@@ -79,6 +79,7 @@ namespace BUILDING::FACTORY {
     struct Building {
         FactoryType facType {FactoryType::clothing}; // Type of factory
 
+        // TODO: remove a local facTex and instead use facType in renderer to save vram
         SDL_Texture* facTex {}; // fac tex
         SDL_Rect facRect {}; // pos and width of fac tex
 

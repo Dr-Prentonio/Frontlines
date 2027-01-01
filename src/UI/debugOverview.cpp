@@ -20,10 +20,10 @@ void UI::DEBUG::getInfo() {
     }
 
     static float timer {};
-    timer += MAIN::MAIN::deltaTime;
+    timer += MAIN::CORE::deltaTime;
 
     if (timer >= 0.5) {
-        INFO::fps = static_cast<int>( 1.0 / MAIN::MAIN::deltaTime);
+        INFO::fps = static_cast<int>( 1.0 / MAIN::CORE::deltaTime);
         timer = 0;
     }
 
@@ -46,7 +46,7 @@ void UI::DEBUG::draw() {
         "Zoom: " + std::to_string(INFO::zoom) + "\n"
         "Seed: " + std::to_string(INFO::seed) + "\n"
         "FPS: " + std::to_string(INFO::fps) + "\n"
-        "DebugRendering: " + std::string(INFO::debugRendering ? "true" : "false")
+        "DebugRendering: " + std::string(INFO::debugRendering ? "true" : "false") + " (F2)"
     };
 
     glm::ivec2 size {};

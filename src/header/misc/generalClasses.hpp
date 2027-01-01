@@ -52,16 +52,20 @@ namespace MAIN {
         int init();
     }
 
-    namespace MAIN {
+    namespace CORE {
 
         // delta time in seconds
         inline float deltaTime {};
 
         // funcs
-        void draw(SDL_Event &e);
         void input(SDL_Event &e);
-
         void cleanup();
+
+        namespace RENDERING {
+            void manager(SDL_Event &e);
+            void ship(const SDL_Rect &mapOffset, SDL_Renderer* rend);
+            void buildings(const SDL_Rect &mapOffset, SDL_Renderer* rend);
+        }
 
         // initialization funcs for
         // diffrent bs

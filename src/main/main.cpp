@@ -142,7 +142,7 @@ namespace {
 }
 
 // cleanup func
-void MAIN::MAIN::cleanup() {
+void MAIN::CORE::cleanup() {
     LOG::INFO("Cleaning Up");
 
     SDL_DestroyTexture(TERRITORY::layerTexture);
@@ -211,7 +211,7 @@ int main() {
 
     // init the window
     if (MAIN::WINDOW::init() != 0) {
-        LOG::INIT_ERR("Failed to initialize MAIN, aborting");
+        LOG::INIT_ERR("Failed to initialize CORE, aborting");
         return -1;
     }
 
@@ -228,7 +228,7 @@ int main() {
         }
         else if (devReturn == 69) {
             LOG::INFO("Closing game");
-            MAIN::MAIN::cleanup();
+            MAIN::CORE::cleanup();
             return 0;
         }
     }
@@ -241,7 +241,7 @@ int main() {
     if (startInMainMenu) {
         if (MAIN_MENU::loop(MAIN::WINDOW::rend, event) != 0) {
             LOG::INFO("Main menu called closing game");
-            MAIN::MAIN::cleanup();
+            MAIN::CORE::cleanup();
             return 0;
         }
     }
@@ -251,15 +251,15 @@ int main() {
     // |============================|
 
     // reading config files for map systems
-    if (MAIN::MAIN::INIT::readTerrainConfig() != 0) {
+    if (MAIN::CORE::INIT::readTerrainConfig() != 0) {
         LOG::ERR("Failed while reading terrain config");
-        MAIN::MAIN::cleanup();
+        MAIN::CORE::cleanup();
         return -1;
     }
 
-    if (MAIN::MAIN::INIT::readBuildingConfig() != 0) {
+    if (MAIN::CORE::INIT::readBuildingConfig() != 0) {
         LOG::ERR("Failed to read buildings config");
-        MAIN::MAIN::cleanup();
+        MAIN::CORE::cleanup();
         return -1;
     }
 
@@ -268,13 +268,13 @@ int main() {
     // |=================|
 
     // map init (new)
-    MAIN::MAIN::INIT::terrain();
+    MAIN::CORE::INIT::terrain();
 
     // generate random forests etc
-    MAIN::MAIN::INIT::subTerrain();
+    MAIN::CORE::INIT::subTerrain();
 
     // generate lods and minimaps
-    MAIN::MAIN::INIT::lod();
+    MAIN::CORE::INIT::lod();
 
     // creates an png of the maps texture
     if (MAIN::makeTerrainPNG) createTestPNG();
@@ -287,8 +287,8 @@ int main() {
     // |=====================|
 
     // buildings init
-    if (MAIN::MAIN::INIT::buildings() != 0) {
-        MAIN::MAIN::cleanup();
+    if (MAIN::CORE::INIT::buildings() != 0) {
+        MAIN::CORE::cleanup();
         return -1;
     }
     // |===============|
@@ -296,21 +296,21 @@ int main() {
     // |===============|
 
     // ui inits
-    if (MAIN::MAIN::INIT::ui() != 0) {
-        MAIN::MAIN::cleanup();
+    if (MAIN::CORE::INIT::ui() != 0) {
+        MAIN::CORE::cleanup();
         return -1;
     }
 
     // expansion ship
     if (EXPANSION_SHIP::init() != 0) {
-        MAIN::MAIN::cleanup();
+        MAIN::CORE::cleanup();
         return -1;
     }
 
-    MAIN::MAIN::INIT::makePlayerResources();
+    MAIN::CORE::INIT::makePlayerResources();
 
     // total time review
-    LOG::INFO("Init Done, total time took: " RED + std::to_string(MAIN::MAIN::INIT::totalTime) + "ms");
+    LOG::INFO("Init Done, total time took: " RED + std::to_string(MAIN::CORE::INIT::totalTime) + "ms");
 
     // |=================|
     // |    Game Loop    |
@@ -323,7 +323,7 @@ int main() {
 
         // delta frame
         newFrame = SDL_GetPerformanceCounter();
-        MAIN::MAIN::deltaTime = (float)(newFrame - lastFrame) / (float)SDL_GetPerformanceFrequency();
+        MAIN::CORE::deltaTime = (float)(newFrame - lastFrame) / (float)SDL_GetPerformanceFrequency();
         lastFrame = newFrame;
 
         while (SDL_PollEvent(&event)) {
@@ -333,11 +333,11 @@ int main() {
             }
         }
 
-        MAIN::MAIN::input(event);
+        MAIN::CORE::input(event);
 
         // Player Territory
         TERRITORY::updateTerritory();
-        TERRITORY::updateLayer(MAIN::MAIN::deltaTime);
+        TERRITORY::updateLayer(MAIN::CORE::deltaTime);
 
         // Buildings
         BUILDING::FACTORY::update();
@@ -347,12 +347,12 @@ int main() {
         // Misc
         EXPANSION_SHIP::update();
 
-        MAIN::MAIN::draw(event);
+        MAIN::CORE::RENDERING::manager(event);
 
         std::this_thread::sleep_for(std::chrono::milliseconds(8));
     }
 
-    MAIN::MAIN::cleanup();
+    MAIN::CORE::cleanup();
 
     return 0;
 }

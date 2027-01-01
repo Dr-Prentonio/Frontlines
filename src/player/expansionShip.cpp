@@ -70,7 +70,7 @@ void EXPANSION_SHIP::spawn() {
 
 void EXPANSION_SHIP::update() {
     static float timer {};
-    timer += MAIN::MAIN::deltaTime;
+    timer += MAIN::CORE::deltaTime;
 
     if (timer >= 0.2f) {
         for (int x {}; x < ships.size(); x++) {
@@ -91,16 +91,30 @@ void EXPANSION_SHIP::update() {
                         glm::sign(ship.moveVector.x) * glm::min(glm::abs(ship.moveVector.x), movementSpeed),
                         glm::sign(ship.moveVector.y) * glm::min(glm::abs(ship.moveVector.y), movementSpeed)
                     };
+                    } else {
+                        ship.currentPos += (glm::ivec2){
+                            glm::sign(ship.dodgeVector.x) * glm::min(glm::abs(ship.dodgeVector.x), movementSpeed),
+                            glm::sign(ship.dodgeVector.y) * glm::min(glm::abs(ship.dodgeVector.y), movementSpeed)
+                        };
+                    }
                 } else {
-                    ship.currentPos += (glm::ivec2){
-                        glm::sign(ship.dodgeVector.x) * glm::min(glm::abs(ship.dodgeVector.x), movementSpeed),
-                        glm::sign(ship.dodgeVector.y) * glm::min(glm::abs(ship.dodgeVector.y), movementSpeed)
+                    const glm::ivec2 tilePos {
+                        glm::round(ship.targetPos.x / 32),
+                        glm::round(ship.targetPos.y / 32),
                     };
+                    const int index {tilePos.x + tilePos.y * ADV_TERRAIN::mapSize.x};
+
+                    TERRITORY::layer[index].ownerID = 1;
+
+                    PLAYER::OwnedTiles newTile {
+                        .pos = ship.targetPos,
+                        .worldIndex = index
+                    };
+                    PLAYER::playerTiles.push_back(newTile);
+
+                    ships.erase(ships.begin() + x);
+                    continue;
                 }
-            } else {
-                ships.erase(ships.begin() + x);
-                continue;
-            }
 
             // update raycasts
             for (int i {}; i < ship.raycast.size(); ++i) {

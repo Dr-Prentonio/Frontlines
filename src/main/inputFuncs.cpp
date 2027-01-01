@@ -4,7 +4,7 @@
 #include "../header/player/buildingsClasses.hpp"
 #include "../header/toolbox/collision.hpp"
 
-void MAIN::MAIN::input(SDL_Event &e) {
+void MAIN::CORE::input(SDL_Event &e) {
 
     // get key states
     const Uint8 *state = SDL_GetKeyboardState(nullptr);
@@ -58,6 +58,10 @@ void MAIN::MAIN::input(SDL_Event &e) {
 
             if (state[SDL_SCANCODE_F1] and timer >= 0.2f) {
                 UI::DEBUG::enable = !UI::DEBUG::enable;
+                timer = 0;
+            }
+
+            if (state[SDL_SCANCODE_F2] and timer >= 0.2f) {
                 DEBUG::debugRendering = !DEBUG::debugRendering;
                 timer = 0;
             }

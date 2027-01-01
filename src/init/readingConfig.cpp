@@ -7,7 +7,7 @@
 #include "../header/map/advTerrain.hpp"
 #include "../header/toolbox/tomlHelpers.hpp"
 
-int MAIN::MAIN::INIT::readTerrainConfig() {
+int MAIN::CORE::INIT::readTerrainConfig() {
 
     // alias's
     namespace TOML = TOOLBOX::TOML::READ;
@@ -142,7 +142,7 @@ int MAIN::MAIN::INIT::readTerrainConfig() {
     return 0;
 }
 
-int MAIN::MAIN::INIT::readBuildingConfig() {
+int MAIN::CORE::INIT::readBuildingConfig() {
 
     namespace TOML = TOOLBOX::TOML::READ;
 

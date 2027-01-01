@@ -25,13 +25,13 @@ int MAIN::WINDOW::init() {
     title = TOOLBOX::TOML::READ::string(file, "window.title", "Frontlines", true);
     scale = TOOLBOX::TOML::READ::ivec2(file, "window.scale", {1920, 1080}, true);
 
-    // MAIN INIT
-    LOG::INIT_SUCCESS("Begin MAIN init");
+    // CORE INIT
+    LOG::INIT_SUCCESS("Begin CORE init");
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_AUDIO) < 0) {
-        LOG::INIT_ERR("MAIN init error");
+        LOG::INIT_ERR("CORE init error");
         return -1;
     }
-    LOG::INIT_SUCCESS("MAIN init success");
+    LOG::INIT_SUCCESS("CORE init success");
 
     // Init Window
     win = SDL_CreateWindow(
@@ -43,7 +43,7 @@ int MAIN::WINDOW::init() {
         SDL_WINDOW_SHOWN
         );
     if (win == nullptr) {
-        LOG::INIT_ERR("MAIN window couldnt be created");
+        LOG::INIT_ERR("CORE window couldnt be created");
         return -1;
     }
 
@@ -63,12 +63,12 @@ int MAIN::WINDOW::init() {
         SDL_RENDERER_ACCELERATED
         );
     if (rend == nullptr) {
-        LOG::INIT_ERR("MAIN renderer couldnt be created");
+        LOG::INIT_ERR("CORE renderer couldnt be created");
         return -1;
     }
     SDL_SetRenderDrawBlendMode(rend, SDL_BLENDMODE_BLEND);
 
-    LOG::INIT_SUCCESS("MAIN Init success, window and renderer initialized");
+    LOG::INIT_SUCCESS("CORE Init success, window and renderer initialized");
 
     // TTF Init
     if (TTF_Init() < 0) {
@@ -95,7 +95,7 @@ int MAIN::WINDOW::init() {
 }
 
 // map init (eg grass)
-void MAIN::MAIN::INIT::terrain() {
+void MAIN::CORE::INIT::terrain() {
     const uint32_t timeOld = SDL_GetTicks();
 
     ADV_TERRAIN::BASE::createBaseLayer();
@@ -110,7 +110,7 @@ void MAIN::MAIN::INIT::terrain() {
 }
 
 // sub map init (eg forests)
-void MAIN::MAIN::INIT::subTerrain() {
+void MAIN::CORE::INIT::subTerrain() {
     const uint32_t timeOld = SDL_GetTicks();
 
     TERRAIN::FOLIAGE::GENERAL::init(); // load textures
@@ -130,7 +130,7 @@ void MAIN::MAIN::INIT::subTerrain() {
 }
 
 // makes the map lods
-void MAIN::MAIN::INIT::lod() {
+void MAIN::CORE::INIT::lod() {
     const uint32_t timeOld = SDL_GetTicks();
 
     namespace LOD = TERRAIN::LOD;
@@ -155,7 +155,7 @@ void MAIN::MAIN::INIT::lod() {
 }
 
 // init for building icons
-int MAIN::MAIN::INIT::buildings() {
+int MAIN::CORE::INIT::buildings() {
     const uint32_t timeOld = SDL_GetTicks();
 
     // factory icons
@@ -192,7 +192,7 @@ int MAIN::MAIN::INIT::buildings() {
     return 0;
 }
 
-int MAIN::MAIN::INIT::ui() {
+int MAIN::CORE::INIT::ui() {
     const uint32_t timeOld = SDL_GetTicks();
 
     // tool selection bar
@@ -222,7 +222,7 @@ int MAIN::MAIN::INIT::ui() {
 }
 
 // initalizes the resources that the player needs to play the game
-void MAIN::MAIN::INIT::makePlayerResources() {
+void MAIN::CORE::INIT::makePlayerResources() {
     auto& res = PLAYER::resources;
 
     if (res.money <= 0) {

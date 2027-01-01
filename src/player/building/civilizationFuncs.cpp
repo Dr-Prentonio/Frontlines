@@ -131,7 +131,7 @@ void BUILDING::CITY::mouseClick() {
 
 void BUILDING::CITY::update() {
     static float timer {0};
-    timer += MAIN::MAIN::deltaTime;
+    timer += MAIN::CORE::deltaTime;
 
     // every second
     if (timer >= 1) {
@@ -176,7 +176,7 @@ void BUILDING::MILITARYCAMP::levelUp(auto& curCamp) {
 // called 60 times a second
 void BUILDING::MILITARYCAMP::update() {
     static float timer {0};
-    timer += MAIN::MAIN::deltaTime;
+    timer += MAIN::CORE::deltaTime;
 
     // every second
     if (timer >= 1) {
