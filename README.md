@@ -1,6 +1,6 @@
 # - Frontlines -
 
-I always wanted to make my own real-time strategy game but i didnt know where to start. When i saw [Openfront](https://github.com/libsdl-org/SDL) i got inspired to make my own better game (Without AI). Currently the game is in an Early Beta version and many key game elements are missing but i try to work everyday on it.
+I always wanted to make my own real-time strategy game but i didnt know where to start. When i saw [Openfront](https://openfront.io) i got inspired to make my own better game (Without AI). Currently the game is in an Early Beta version and many key game elements are missing but i try to work everyday on it.
 
 ### Map
 This is how the map looks like.
